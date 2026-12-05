@@ -104,14 +104,12 @@
             <div class="small text-muted mb-2" id="leadCarStock"></div>
             <div class="fw-semibold mb-1 d-none" id="leadCarWaitTitle"></div>
             <div class="small mb-2 d-none" id="leadCarTwin"></div>
-            <div class="form-check form-switch mb-2 d-none" id="leadCarNotifyRow">
+            <div class="form-check form-switch mb-0 d-none" id="leadCarNotifyRow">
               <input class="form-check-input" type="checkbox" role="switch" name="car_notify" value="1" id="leadCarNotify" checked>
               <label class="form-check-label" for="leadCarNotify">
                 🔔 <strong>Сообщить при наличии</strong> — когда такая машина появится в продаже, бот напишет в группу, что этому клиенту надо позвонить
               </label>
             </div>
-            <label class="form-label small mb-1" for="leadCarComment">Комментарий по машине</label>
-            <textarea name="car_comment" id="leadCarComment" class="form-control" rows="2" placeholder="Например: готов взять в кредит, бюджет до 300 млн"></textarea>
           </div>
         </div>
         <div class="col-12">
@@ -679,7 +677,8 @@
       const waitBlock = document.getElementById('leadCarUnavailable');
       const twinHint = document.getElementById('leadCarTwin');
       const notifyInput = document.getElementById('leadCarNotify');
-      const commentInput = document.getElementById('leadCarComment');
+      const commentInput = document.querySelector('#leadForm textarea[name="comment"]');
+      const commentPlaceholder = commentInput?.placeholder || '';
       let visible = [];
       let activeIndex = -1;
 
@@ -772,6 +771,12 @@
 
       const showState = (vehicle) => {
         clearButton.classList.toggle('d-none', !vehicle);
+        if (commentInput) {
+          // One comment for the lead and the car: it also goes into the bot's reminder.
+          commentInput.placeholder = vehicle
+            ? 'Например: готов взять в кредит, бюджет до 300 млн — комментарий попадёт и в напоминание бота'
+            : commentPlaceholder;
+        }
         if (!vehicle) {
           status.textContent = '';
           waitBlock.classList.add('d-none');
@@ -883,7 +888,6 @@
       });
       clearButton.addEventListener('click', () => {
         choose(null);
-        commentInput.value = '';
         document.querySelectorAll('#leadForm input[name="car_body_colors"], #leadForm input[name="car_interior_colors"]').forEach((input) => { input.checked = false; });
         search.focus();
       });

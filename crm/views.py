@@ -1459,7 +1459,7 @@ def leads(request, manager_id=None):
                 lead,
                 request.POST.get('vehicle_id'),
                 notify=request.POST.get('car_notify') == '1',
-                comment=request.POST.get('car_comment', '').strip(),
+                comment=comment,
                 contact=contact,
                 employee_id=employee_id,
                 user=request.user,

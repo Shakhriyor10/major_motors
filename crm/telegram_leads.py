@@ -34,8 +34,6 @@ def format_lead_message(lead, contact_type, created=True, car_interest=None):
         colors = wish_colors(car_interest)
         if colors:
             car_line += f'<b>Желаемый цвет:</b> {escape(colors)}\n'
-        if car_interest.comment:
-            car_line += f'<b>Комментарий по машине:</b> {escape(car_interest.comment[:1000])}\n'
     return (
         f'<b>🔔 {heading}</b>\n\n'
         f'<b>Имя:</b> {escape(lead.name)}\n'
