@@ -1,12 +1,17 @@
 {% extends "base.html" %}
 
-{% block title %}Major Motors CRM · Лиды{% endblock %}
+{% block title %}Major Motors CRM · Лиды{% if selected_manager %} · {{ selected_manager }}{% endif %}{% endblock %}
 
 {% block content %}
   <div class="card shadow-sm mb-4">
     <div class="card-body">
-      <h1 class="h3">Лиды</h1>
-      <p class="text-muted mb-4">Фиксируйте посещения и звонки клиентов.</p>
+      {% if selected_manager %}
+        <h1 class="h3">Мои лиды · {{ selected_manager }}</h1>
+        <p class="text-muted mb-4">Добавляйте свои посещения и звонки — ниже только ваши клиенты.</p>
+      {% else %}
+        <h1 class="h3">Лиды</h1>
+        <p class="text-muted mb-4">Фиксируйте посещения и звонки клиентов.</p>
+      {% endif %}
       <form method="post" class="row g-3" id="leadForm">
         {% csrf_token %}
         <div class="col-md-4">

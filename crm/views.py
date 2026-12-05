@@ -1347,6 +1347,9 @@ def leads(request, manager_id=None):
             notify_lead_saved(lead, contact_type, created=created)
         return redirect(get_return_url())
     leads_qs = LeadEntry.objects.select_related('employee')
+    if selected_manager:
+        # A manager's own page shows only the leads they served.
+        leads_qs = leads_qs.filter(employee=selected_manager)
     search_query = request.GET.get('q', '').strip()
     status_filter = request.GET.get('status', 'active')
     period_filter = request.GET.get('period', 'all')
