@@ -146,6 +146,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 # Telegram lead bot (aiogram v3). Keep secrets in environment variables.
 TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
 TELEGRAM_LEADS_CHAT_ID = os.environ.get('TELEGRAM_LEADS_CHAT_ID', '').strip()
+# Date reminders ('Дата покупки или повторного звонка') are sent from this hour, local time.
+TELEGRAM_REMINDER_HOUR = int(os.environ.get('TELEGRAM_REMINDER_HOUR', '9') or 9)
 TELEGRAM_ALLOWED_USER_IDS = {
     int(value.strip())
     for value in os.environ.get('TELEGRAM_ALLOWED_USER_IDS', '').split(',')

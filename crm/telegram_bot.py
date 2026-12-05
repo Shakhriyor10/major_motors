@@ -68,6 +68,9 @@ def _load_upcoming_leads(limit=20):
 
 
 def _load_due_leads():
+    # Wait for the working day: a reminder at midnight is lost in the chat by morning.
+    if timezone.localtime().hour < settings.TELEGRAM_REMINDER_HOUR:
+        return []
     today = timezone.localdate()
     return list(
         LeadEntry.objects.select_related('employee')
