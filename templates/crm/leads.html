@@ -499,6 +499,23 @@
       min-width: 105px;
       max-width: 165px;
     }
+    .leads-table tbody td:first-child {
+      max-width: 200px;
+    }
+    /* Long car labels wrap inside the name cell instead of running into the phone column. */
+    .lead-tag {
+      max-width: 100%;
+    }
+    .lead-tag-car,
+    .lead-tag-car-wait {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.3;
+    }
+    .lead-car-alert > span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
     .leads-table .lead-status-badge {
       font-size: 0.7rem;
       padding: 0.3rem 0.48rem;
