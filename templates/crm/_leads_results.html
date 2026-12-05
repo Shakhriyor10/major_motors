@@ -1,13 +1,15 @@
       <div class="lead-period-chips d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Быстрый фильтр лидов">
         {% for key, label, count in period_options %}
+          {% if count or period_filter == key or key != 'car_ready' and key != 'car_waiting' %}
           <button
             type="button"
             class="btn btn-sm lead-period-chip lead-period-{{ key }} {% if period_filter == key %}active{% endif %}"
             data-period="{{ key }}"
             aria-pressed="{% if period_filter == key %}true{% else %}false{% endif %}"
           >
-            {{ label }} <span class="lead-period-count">{{ count }}</span>
+            {% if key == 'car_ready' %}🚗 {% elif key == 'car_waiting' %}⏳ {% endif %}{{ label }} <span class="lead-period-count">{{ count }}</span>
           </button>
+          {% endif %}
         {% endfor %}
       </div>
       <div class="table-responsive leads-table-wrap">
@@ -30,7 +32,7 @@
           <tbody id="leadsTableBody">
             {% for lead in leads %}
               <tr
-                class="lead-row{% if lead.due and lead.priority != 1 %} lead-row-{{ lead.due.tone }}{% endif %}"
+                class="lead-row{% if lead.cars.need_call %} lead-row-car-ready{% elif lead.due and lead.priority != 1 %} lead-row-{{ lead.due.tone }}{% endif %}"
                 data-lead-id="{{ lead.id }}"
                 data-lead-name="{{ lead.name|escape }}"
                 data-lead-phone="{{ lead.phone|escape }}"
@@ -42,6 +44,18 @@
               >
                 <td class="lead-name-cell">
                   <span class="lead-name">{{ lead.name }}</span>
+                  {% for interest in lead.cars.need_call %}
+                    <div class="lead-car-alert">
+                      <span>📞 <strong>Позвонить!</strong> {{ interest.available_vehicle.name|default:interest.vehicle_label }} в наличии{% if interest.available_vehicle %} · {{ interest.available_vehicle_price }}{% endif %}</span>
+                      <button type="button" class="lead-car-resolve" data-interest-id="{{ interest.id }}" title="Отметить, что клиенту позвонили">✓ Позвонили</button>
+                    </div>
+                  {% endfor %}
+                  {% if lead.cars.waiting or lead.cars.latest %}
+                    <span class="lead-tags">
+                      {% for interest in lead.cars.waiting %}<span class="lead-tag lead-tag-car-wait" title="Сообщить при наличии{% if interest.comment %}: {{ interest.comment }}{% endif %}">⏳ Ждёт: {{ interest.vehicle.name|default:interest.vehicle_label }}</span>{% endfor %}
+                      {% if lead.cars.latest %}<span class="lead-tag lead-tag-car" title="{{ lead.cars.latest.vehicle_label }}{% if lead.cars.latest.comment %} — {{ lead.cars.latest.comment }}{% endif %}">🚗 {{ lead.cars.latest.vehicle.name|default:lead.cars.latest.vehicle_label }}</span>{% endif %}
+                    </span>
+                  {% endif %}
                   {% if lead.history.is_repeat or lead.history.was_in_showroom %}
                     <span class="lead-tags">
                       {% if lead.history.is_repeat %}<button type="button" class="lead-tag lead-tag-repeat lead-history-button" data-lead-id="{{ lead.id }}" title="Показать все обращения">Повторный · {{ lead.history.total_label }} ›</button>{% endif %}

@@ -453,6 +453,71 @@ class ManagerRating(models.Model):
         return f'{self.employee}: {self.score}/10 ({self.rated_on:%d.%m.%Y})'
 
 
+class LeadCarInterest(models.Model):
+    """A car a lead asked about; optionally the bot reminds to call once it is in stock."""
+
+    lead = models.ForeignKey(LeadEntry, on_delete=models.CASCADE, related_name='car_interests')
+    contact = models.ForeignKey(
+        LeadContact, on_delete=models.SET_NULL, null=True, blank=True, related_name='car_interests'
+    )
+    vehicle = models.ForeignKey(
+        'Vehicle',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='lead_interests',
+        verbose_name='Машина',
+    )
+    vehicle_label = models.CharField(max_length=255, blank=True, verbose_name='Машина (как была выбрана)')
+    notify_when_available = models.BooleanField(default=False, verbose_name='Сообщить при наличии')
+    comment = models.TextField(blank=True, verbose_name='Комментарий')
+    available_vehicle = models.ForeignKey(
+        'Vehicle',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='+',
+        verbose_name='Какая машина появилась',
+    )
+    available_since = models.DateTimeField(null=True, blank=True, verbose_name='Появилась в наличии')
+    notified_at = models.DateTimeField(null=True, blank=True, verbose_name='Бот напомнил')
+    resolved_at = models.DateTimeField(null=True, blank=True, verbose_name='Клиенту позвонили')
+    employee = models.ForeignKey(
+        'CashEmployee',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='lead_car_interests',
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='lead_car_interests_created',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at', '-id']
+        indexes = [
+            models.Index(fields=['notify_when_available', 'resolved_at'], name='lead_car_wait_idx'),
+        ]
+        verbose_name = 'Интерес лида к машине'
+        verbose_name_plural = 'Интересы лидов к машинам'
+
+    def __str__(self):
+        return f'{self.lead}: {self.vehicle_label or self.vehicle}'
+
+    @property
+    def is_waiting(self):
+        return self.notify_when_available and not self.resolved_at and not self.available_since
+
+    @property
+    def needs_call(self):
+        return self.notify_when_available and not self.resolved_at and bool(self.available_since)
+
+
 class VehicleOption(models.Model):
     name = models.CharField(max_length=128, unique=True)
 

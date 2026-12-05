@@ -8,7 +8,7 @@ from django.conf import settings
 logger = logging.getLogger(__name__)
 
 
-def format_lead_message(lead, contact_type, created=True):
+def format_lead_message(lead, contact_type, created=True, car_interest=None):
     employee = str(lead.employee) if lead.employee_id else 'Не указан'
     interaction = 'Позвонил' if contact_type == 'call' else 'Посетил автосалон'
     heading = 'Новый лид' if created else 'Новое обращение лида'
@@ -20,6 +20,17 @@ def format_lead_message(lead, contact_type, created=True):
         if lead.next_action_date
         else 'Не указана'
     )
+    car_line = ''
+    if car_interest:
+        if car_interest.notify_when_available:
+            state = 'нет в наличии · сообщить при наличии'
+        elif car_interest.vehicle and car_interest.vehicle.status == 'for_sale':
+            state = 'в наличии'
+        else:
+            state = 'нет в наличии'
+        car_line = f'<b>Интересует машина:</b> {escape(car_interest.vehicle_label)} ({state})\n'
+        if car_interest.comment:
+            car_line += f'<b>Комментарий по машине:</b> {escape(car_interest.comment[:1000])}\n'
     return (
         f'<b>🔔 {heading}</b>\n\n'
         f'<b>Имя:</b> {escape(lead.name)}\n'
@@ -27,6 +38,7 @@ def format_lead_message(lead, contact_type, created=True):
         f'<b>Тип обращения:</b> {interaction}\n'
         f'<b>Кто обслужил:</b> {escape(employee)}\n'
         f'<b>Оценка менеджера:</b> {f"{lead.manager_rating}/10" if lead.manager_rating else "—"}\n'
+        f'{car_line}'
         f'<b>Дата покупки / повторного звонка:</b> {next_action}\n'
         f'<b>Комментарий:</b> {escape(comment)}'
     )
@@ -47,13 +59,13 @@ async def _send_lead_message(text):
         await bot.session.close()
 
 
-def notify_lead_saved(lead, contact_type, created=True):
+def notify_lead_saved(lead, contact_type, created=True, car_interest=None):
     """Notify Telegram without making lead creation depend on Telegram uptime."""
     if not settings.TELEGRAM_BOT_TOKEN or not settings.TELEGRAM_LEADS_CHAT_ID:
         return False
     try:
         async_to_sync(_send_lead_message)(
-            format_lead_message(lead, contact_type, created=created)
+            format_lead_message(lead, contact_type, created=created, car_interest=car_interest)
         )
         return True
     except Exception:

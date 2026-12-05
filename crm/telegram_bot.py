@@ -1,21 +1,26 @@
 import asyncio
 import logging
+from datetime import timedelta
 from html import escape
 
 from asgiref.sync import sync_to_async
 from django.conf import settings
-from django.db.models import F
+from django.db.models import F as DbF
 from django.utils import timezone
 
 from aiogram import F, Router
 from aiogram.filters import Command, CommandStart
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
+from .lead_cars import car_ready_text, mark_notified, sync_car_interests
 from .models import LeadEntry
 
 
 router = Router()
 PAGE_SIZE = 5
+# Older overdue dates stay visible in the CRM list; the group is not flooded with them.
+REMINDER_LOOKBACK_DAYS = 2
+SEND_PAUSE_SECONDS = 1
 logger = logging.getLogger(__name__)
 
 
@@ -67,8 +72,8 @@ def _load_due_leads():
     return list(
         LeadEntry.objects.select_related('employee')
         .exclude(status=LeadEntry.Status.CLOSED)
-        .filter(next_action_date__lte=today)
-        .exclude(next_action_notified_date=F('next_action_date'))
+        .filter(next_action_date__lte=today, next_action_date__gte=today - timedelta(days=REMINDER_LOOKBACK_DAYS))
+        .exclude(next_action_notified_date=DbF('next_action_date'))
         .order_by('next_action_date', 'name')
     )
 
@@ -128,6 +133,17 @@ async def reminder_loop(bot):
                     await sync_to_async(_mark_reminder_sent, thread_sensitive=True)(
                         lead.pk, lead.next_action_date
                     )
+                    await asyncio.sleep(SEND_PAUSE_SECONDS)
+                # One message per waiting client, so each one gets a call.
+                ready = await sync_to_async(sync_car_interests, thread_sensitive=True)()
+                for interest in ready:
+                    await bot.send_message(
+                        chat_id=settings.TELEGRAM_LEADS_CHAT_ID,
+                        text=car_ready_text(interest),
+                        parse_mode='HTML',
+                    )
+                    await sync_to_async(mark_notified, thread_sensitive=True)(interest.pk)
+                    await asyncio.sleep(SEND_PAUSE_SECONDS)
         except asyncio.CancelledError:
             raise
         except Exception:

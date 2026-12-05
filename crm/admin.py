@@ -468,3 +468,11 @@ class LeadContactAdmin(admin.ModelAdmin):
     list_filter = ('contact_type', 'contacted_on', 'employee')
     search_fields = ('lead__name', 'lead__phone', 'comment')
     raw_id_fields = ('lead',)
+
+
+@admin.register(models.LeadCarInterest)
+class LeadCarInterestAdmin(admin.ModelAdmin):
+    list_display = ('lead', 'vehicle_label', 'notify_when_available', 'available_since', 'notified_at', 'resolved_at')
+    list_filter = ('notify_when_available', 'resolved_at', 'available_since')
+    search_fields = ('lead__name', 'lead__phone', 'vehicle_label', 'comment')
+    raw_id_fields = ('lead', 'contact', 'vehicle', 'available_vehicle')

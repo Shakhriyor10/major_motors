@@ -38,6 +38,7 @@ from .models import (
     EmployeeProfile,
     EmployeeSalaryTransaction,
     Lead,
+    LeadCarInterest,
     LeadContact,
     LeadEntry,
     ManagerRating,
@@ -53,6 +54,15 @@ from .models import (
     VehicleOption,
     VehicleExpense,
     VehicleMedia,
+)
+from .lead_cars import (
+    car_call_due_exists,
+    car_waiting_exists,
+    describe_lead_cars,
+    record_car_interest,
+    resolve_called,
+    sync_car_interests,
+    vehicle_picker_options,
 )
 from .telegram_leads import notify_lead_saved
 
@@ -1170,6 +1180,8 @@ LEAD_PERIOD_FILTERS = {
     'fresh': 'Новые за 3 дня',
     'soon': 'Ближайшие 7 дней',
     'overdue_old': 'Давно просроченные',
+    'car_ready': 'Машина в наличии — позвонить',
+    'car_waiting': 'Ждут машину',
 }
 LEAD_RECENT_OVERDUE_DAYS = 3
 LEAD_FRESH_DAYS = 3
@@ -1185,6 +1197,8 @@ def lead_period_conditions(today):
         'fresh': fresh,
         'soon': Q(next_action_date__gt=today, next_action_date__lte=today + timedelta(days=LEAD_SOON_DAYS)) & ~fresh,
         'overdue_old': Q(next_action_date__lt=today - timedelta(days=LEAD_RECENT_OVERDUE_DAYS)) & ~fresh,
+        'car_ready': Q(car_call_due=True),
+        'car_waiting': Q(car_waiting=True),
     }
 
 
@@ -1203,6 +1217,8 @@ def annotate_lead_priority(queryset, today):
             Coalesce('visit_date', date(1900, 1, 1)),
             Coalesce('last_call_at', date(1900, 1, 1)),
         ),
+        car_call_due=car_call_due_exists(),
+        car_waiting=car_waiting_exists(),
     )
     conditions = lead_period_conditions(today)
     queryset = queryset.annotate(
@@ -1288,7 +1304,7 @@ def lead_history(request, lead_id):
     """Modal content: every visit and call of one lead, oldest first."""
     lead = get_object_or_404(LeadEntry, pk=lead_id)
     today = timezone.localdate()
-    contacts = list(lead.contacts.select_related('employee'))
+    contacts = list(lead.contacts.select_related('employee').prefetch_related('car_interests'))
     recorded_visits = sum(1 for c in contacts if c.contact_type == LeadContact.ContactType.VISIT)
     recorded_calls = len(contacts) - recorded_visits
     # Leads added before the history existed only have counters and last dates.
@@ -1377,6 +1393,15 @@ def leads(request, manager_id=None):
                                 }
                             )
             return redirect(get_return_url())
+        if action == 'resolve_car':
+            interest_id = request.POST.get('interest_id')
+            if interest_id:
+                LeadCarInterest.objects.filter(pk=interest_id, resolved_at__isnull=True).update(
+                    resolved_at=timezone.now()
+                )
+            if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+                return JsonResponse({'ok': True})
+            return redirect(get_return_url())
         if action == 'delete':
             lead_id = request.POST.get('lead_id')
             if lead_id:
@@ -1414,7 +1439,9 @@ def leads(request, manager_id=None):
             lead.save()
             if can_rate_manager and manager_rating and employee_id:
                 ManagerRating.objects.create(lead=lead, employee_id=employee_id, score=manager_rating)
-            LeadContact.objects.create(
+            # A new call or visit after the wanted car arrived: the client was reached.
+            resolve_called(lead)
+            contact = LeadContact.objects.create(
                 lead=lead,
                 contact_type=LeadContact.ContactType.CALL if contact_type == 'call' else LeadContact.ContactType.VISIT,
                 contacted_on=lead.last_call_at if contact_type == 'call' else lead.visit_date,
@@ -1424,9 +1451,22 @@ def leads(request, manager_id=None):
                 next_action_date=next_action_date,
                 created_by=request.user if request.user.is_authenticated else None,
             )
-            notify_lead_saved(lead, contact_type, created=created)
+            car_interest = record_car_interest(
+                lead,
+                request.POST.get('vehicle_id'),
+                notify=request.POST.get('car_notify') == '1',
+                comment=request.POST.get('car_comment', '').strip(),
+                contact=contact,
+                employee_id=employee_id,
+                user=request.user,
+            )
+            notify_lead_saved(lead, contact_type, created=created, car_interest=car_interest)
         return redirect(get_return_url())
-    leads_qs = LeadEntry.objects.select_related('employee')
+    # Keep "car is in stock" labels right even if the bot is down.
+    sync_car_interests()
+    leads_qs = LeadEntry.objects.select_related('employee').prefetch_related(
+        Prefetch('car_interests', queryset=LeadCarInterest.objects.select_related('vehicle', 'available_vehicle'))
+    )
     if selected_manager:
         # A manager's own page shows only the leads they served.
         leads_qs = leads_qs.filter(employee=selected_manager)
@@ -1446,10 +1486,19 @@ def leads(request, manager_id=None):
 
     today = timezone.localdate()
     leads_qs = annotate_lead_priority(leads_qs, today)
+    period_conditions = lead_period_conditions(today)
+    car_period_keys = ('car_ready', 'car_waiting')
     period_counts = leads_qs.aggregate(
         all=Count('id'),
-        **{key: Count('id', filter=condition) for key, condition in lead_period_conditions(today).items()},
+        **{
+            key: Count('id', filter=condition)
+            for key, condition in period_conditions.items()
+            if key not in car_period_keys
+        },
     )
+    # Exists() annotations inside one combined aggregate get mixed up, so count them apart.
+    for key in car_period_keys:
+        period_counts[key] = leads_qs.filter(period_conditions[key]).count()
     if period_filter != 'all':
         leads_qs = leads_qs.filter(lead_period_conditions(today)[period_filter])
 
@@ -1460,6 +1509,7 @@ def leads(request, manager_id=None):
         leads_qs = leads_qs.order_by('-status', '-last_interaction_at', '-created_at')
     else:
         leads_qs = leads_qs.order_by(
+            F('car_call_due').desc(),
             'priority',
             F('date_key_desc').desc(nulls_last=True),
             F('date_key_asc').asc(nulls_last=True),
@@ -1472,6 +1522,7 @@ def leads(request, manager_id=None):
     for lead in page_obj:
         lead.due = describe_lead_due(lead.next_action_date, today)
         lead.history = describe_lead_history(lead, today)
+        lead.cars = describe_lead_cars(lead)
 
     template_name = 'crm/_leads_results.html' if request.headers.get('x-requested-with') == 'XMLHttpRequest' else 'crm/leads.html'
     return render(
@@ -1490,6 +1541,7 @@ def leads(request, manager_id=None):
             ],
             'selected_manager': selected_manager,
             'can_rate_manager': can_rate_manager,
+            'vehicle_options': vehicle_picker_options() if template_name == 'crm/leads.html' else [],
         },
     )
 

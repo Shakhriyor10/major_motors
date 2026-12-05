@@ -67,6 +67,42 @@
           <label class="form-label">Дата покупки или повторного звонка</label>
           <input type="date" name="next_action_date" class="form-control">
         </div>
+        <div class="col-md-8 lead-car-picker" id="leadCarPicker">
+          <label class="form-label" for="leadCarSearch">Какая машина интересует <span class="text-muted fw-normal">(необязательно)</span></label>
+          <div class="position-relative">
+            <div class="input-group">
+              <span class="input-group-text" aria-hidden="true">🚗</span>
+              <input
+                type="text"
+                id="leadCarSearch"
+                class="form-control"
+                placeholder="Нажмите, чтобы выбрать, или начните вводить название"
+                autocomplete="off"
+                role="combobox"
+                aria-expanded="false"
+                aria-controls="leadCarList"
+              >
+              <button type="button" class="btn btn-outline-secondary d-none" id="leadCarClear" title="Убрать машину">✕</button>
+            </div>
+            <input type="hidden" name="vehicle_id" id="leadCarId">
+            <ul class="lead-car-list d-none" id="leadCarList" role="listbox"></ul>
+          </div>
+          <div class="form-text" id="leadCarStatus"></div>
+        </div>
+        <div class="col-12 d-none" id="leadCarUnavailable">
+          <div class="lead-car-wait">
+            <div class="fw-semibold mb-1">Этой машины сейчас нет в продаже</div>
+            <div class="small mb-2 d-none" id="leadCarTwin"></div>
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" role="switch" name="car_notify" value="1" id="leadCarNotify" checked>
+              <label class="form-check-label" for="leadCarNotify">
+                🔔 <strong>Сообщить при наличии</strong> — когда машина появится в продаже, бот напишет в группу, что этому клиенту надо позвонить
+              </label>
+            </div>
+            <label class="form-label small mb-1" for="leadCarComment">Комментарий по машине</label>
+            <textarea name="car_comment" id="leadCarComment" class="form-control" rows="2" placeholder="Например: нужен белый цвет, готов взять в кредит, бюджет до 300 млн"></textarea>
+          </div>
+        </div>
         <div class="col-12">
           <label class="form-label">Комментарий</label>
           <textarea name="comment" class="form-control" rows="2" placeholder="Дополнительная информация"></textarea>
@@ -473,10 +509,301 @@
         padding: 0.4rem 0.32rem;
       }
     }
+    .lead-car-list {
+      position: absolute;
+      z-index: 1056;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      max-height: 340px;
+      overflow-y: auto;
+      margin: 0;
+      padding: 0.35rem;
+      list-style: none;
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+    .lead-car-group {
+      padding: 0.45rem 0.6rem 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #6c757d;
+    }
+    .lead-car-option {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .lead-car-option.is-active,
+    .lead-car-option:hover {
+      background: #eef4ff;
+    }
+    .lead-car-option-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .lead-car-option-name {
+      font-weight: 600;
+    }
+    .lead-car-option-details {
+      font-size: 0.78rem;
+      color: #6c757d;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lead-car-option-price {
+      font-weight: 600;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .lead-car-option.is-unavailable .lead-car-option-name,
+    .lead-car-option.is-unavailable .lead-car-option-price {
+      color: #6c757d;
+    }
+    .lead-car-dot {
+      flex: none;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #198754;
+    }
+    .lead-car-option.is-unavailable .lead-car-dot {
+      background: #adb5bd;
+    }
+    .lead-car-empty {
+      padding: 0.6rem;
+      color: #6c757d;
+    }
+    .lead-row-car-ready > td {
+      background: #fff4e5 !important;
+    }
+    .lead-row-car-ready > td:first-child {
+      box-shadow: inset 4px 0 0 #fd7e14;
+    }
+    .lead-car-alert {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0.2rem 0 0.3rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 8px;
+      background: #fd7e14;
+      color: #fff;
+      font-size: 0.8rem;
+      animation: lead-car-pulse 2s ease-in-out infinite;
+    }
+    .lead-car-resolve {
+      border: 0;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #a04800;
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 0.05rem 0.45rem;
+      cursor: pointer;
+    }
+    .lead-car-resolve:hover {
+      background: #fff;
+    }
+    @keyframes lead-car-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(253, 126, 20, 0.45); }
+      50% { box-shadow: 0 0 0 5px rgba(253, 126, 20, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lead-car-alert { animation: none; }
+    }
+    .lead-tag-car-wait {
+      background: #fff3cd;
+      color: #664d03;
+    }
+    .lead-tag-car {
+      background: #e7f1ff;
+      color: #084298;
+    }
+    .lead-period-car_ready.btn {
+      border-color: #fd7e14;
+      color: #a04800;
+    }
+    .lead-period-car_ready.btn.active {
+      background: #fd7e14;
+      color: #fff;
+    }
+    .lead-car-wait {
+      border: 1px solid #ffe69c;
+      background: #fff8e1;
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+    }
   </style>
 {% endblock %}
 
 {% block extra_scripts %}
+  {{ vehicle_options|json_script:"lead-vehicle-options" }}
+  <script>
+    (() => {
+      const picker = document.getElementById('leadCarPicker');
+      const dataNode = document.getElementById('lead-vehicle-options');
+      if (!picker || !dataNode) return;
+      const vehicles = JSON.parse(dataNode.textContent);
+      const byId = new Map(vehicles.map((vehicle) => [String(vehicle.id), vehicle]));
+      const search = document.getElementById('leadCarSearch');
+      const hiddenId = document.getElementById('leadCarId');
+      const list = document.getElementById('leadCarList');
+      const clearButton = document.getElementById('leadCarClear');
+      const status = document.getElementById('leadCarStatus');
+      const waitBlock = document.getElementById('leadCarUnavailable');
+      const twinHint = document.getElementById('leadCarTwin');
+      const notifyInput = document.getElementById('leadCarNotify');
+      const commentInput = document.getElementById('leadCarComment');
+      let visible = [];
+      let activeIndex = -1;
+
+      const normalize = (value) => (value || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+      const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      })[char]);
+
+      const matches = (vehicle, query) => {
+        if (!query) return true;
+        const haystack = normalize(`${vehicle.name} ${vehicle.details} ${vehicle.price}`);
+        return query.split(' ').every((word) => haystack.includes(word));
+      };
+
+      const render = () => {
+        const selected = byId.get(hiddenId.value);
+        // Showing the chosen name in the box should not hide the other cars.
+        const query = selected && search.value === selected.name ? '' : normalize(search.value);
+        visible = vehicles.filter((vehicle) => matches(vehicle, query));
+        activeIndex = visible.length ? Math.max(0, visible.findIndex((v) => String(v.id) === hiddenId.value)) : -1;
+        if (!visible.length) {
+          list.innerHTML = '<li class="lead-car-empty">Ничего не найдено</li>';
+          return;
+        }
+        let html = '';
+        let group = null;
+        visible.forEach((vehicle, index) => {
+          if (vehicle.available !== group) {
+            group = vehicle.available;
+            html += `<li class="lead-car-group" role="presentation">${group ? 'В продаже' : 'Сейчас нет в наличии'}</li>`;
+          }
+          html += `<li class="lead-car-option${vehicle.available ? '' : ' is-unavailable'}${index === activeIndex ? ' is-active' : ''}"
+                       role="option" data-index="${index}" aria-selected="${index === activeIndex}">
+                     <span class="lead-car-dot" title="${escapeHtml(vehicle.status)}"></span>
+                     <span class="lead-car-option-main">
+                       <span class="lead-car-option-name">${escapeHtml(vehicle.name)}</span>
+                       ${vehicle.details ? `<span class="lead-car-option-details d-block">${escapeHtml(vehicle.details)}</span>` : ''}
+                     </span>
+                     <span class="lead-car-option-price">${escapeHtml(vehicle.price || '—')}</span>
+                   </li>`;
+        });
+        list.innerHTML = html;
+      };
+
+      const open = () => {
+        render();
+        list.classList.remove('d-none');
+        search.setAttribute('aria-expanded', 'true');
+        list.querySelector('.is-active')?.scrollIntoView({ block: 'nearest' });
+      };
+      const close = () => {
+        list.classList.add('d-none');
+        search.setAttribute('aria-expanded', 'false');
+      };
+
+      const showState = (vehicle) => {
+        clearButton.classList.toggle('d-none', !vehicle);
+        if (!vehicle) {
+          status.textContent = '';
+          waitBlock.classList.add('d-none');
+          return;
+        }
+        status.innerHTML = vehicle.available
+          ? `<span class="text-success">● В продаже</span> · ${escapeHtml(vehicle.price || 'цена не указана')}`
+          : `<span class="text-secondary">● ${escapeHtml(vehicle.status)}</span> · ${escapeHtml(vehicle.price || 'цена не указана')}`;
+        waitBlock.classList.toggle('d-none', vehicle.available);
+        if (!vehicle.available) {
+          notifyInput.checked = true;
+          const twin = vehicle.twin_id ? byId.get(String(vehicle.twin_id)) : null;
+          twinHint.classList.toggle('d-none', !twin);
+          if (twin) {
+            twinHint.innerHTML = `💡 Такая же модель есть в продаже: <strong>${escapeHtml(twin.name)}</strong> — ${escapeHtml(twin.price || 'цена не указана')}
+              <button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-twin-id="${twin.id}">выбрать её</button>`;
+          }
+        }
+      };
+
+      const choose = (vehicle) => {
+        hiddenId.value = vehicle ? vehicle.id : '';
+        search.value = vehicle ? vehicle.name : '';
+        showState(vehicle);
+        close();
+      };
+
+      search.addEventListener('focus', open);
+      search.addEventListener('click', open);
+      search.addEventListener('input', () => {
+        const selected = byId.get(hiddenId.value);
+        if (selected && search.value !== selected.name) {
+          hiddenId.value = '';
+          showState(null);
+        }
+        open();
+      });
+      search.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          if (list.classList.contains('d-none')) open();
+          if (!visible.length) return;
+          activeIndex = (activeIndex + (event.key === 'ArrowDown' ? 1 : -1) + visible.length) % visible.length;
+          list.querySelectorAll('.lead-car-option').forEach((item) => {
+            const isActive = Number(item.dataset.index) === activeIndex;
+            item.classList.toggle('is-active', isActive);
+            item.setAttribute('aria-selected', String(isActive));
+            if (isActive) item.scrollIntoView({ block: 'nearest' });
+          });
+        } else if (event.key === 'Enter' && !list.classList.contains('d-none')) {
+          event.preventDefault();
+          if (visible[activeIndex]) choose(visible[activeIndex]);
+        } else if (event.key === 'Escape') {
+          close();
+        }
+      });
+      list.addEventListener('mousedown', (event) => event.preventDefault());
+      list.addEventListener('click', (event) => {
+        const option = event.target.closest('.lead-car-option');
+        if (option) choose(visible[Number(option.dataset.index)]);
+      });
+      search.addEventListener('blur', () => {
+        close();
+        // Typed text without picking: take the single exact match, otherwise clear.
+        if (!hiddenId.value && search.value.trim()) {
+          const exact = vehicles.filter((vehicle) => normalize(vehicle.name) === normalize(search.value));
+          if (exact.length === 1) choose(exact[0]);
+        }
+      });
+      clearButton.addEventListener('click', () => {
+        choose(null);
+        commentInput.value = '';
+        search.focus();
+      });
+      twinHint.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-twin-id]');
+        if (button) choose(byId.get(button.dataset.twinId));
+      });
+      document.getElementById('leadForm')?.addEventListener('submit', () => {
+        if (!hiddenId.value) search.value = '';
+      });
+    })();
+  </script>
   <script>
     const leadSearchInput = document.getElementById('leadSearch');
     const leadStatusFilter = document.getElementById('leadStatusFilter');
@@ -658,6 +985,26 @@
     const leadHistoryTitle = document.getElementById('lead-history-title');
     let leadHistoryRequest = null;
 
+    const resolveCarInterest = async (button) => {
+      button.disabled = true;
+      const body = new FormData();
+      body.append('action', 'resolve_car');
+      body.append('interest_id', button.dataset.interestId);
+      body.append('csrfmiddlewaretoken', document.querySelector('#leadForm [name=csrfmiddlewaretoken]').value);
+      try {
+        const response = await fetch(window.location.pathname, {
+          method: 'POST',
+          body,
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        });
+        if (!response.ok) throw new Error('Resolve failed');
+        loadLeads(window.location.href);
+      } catch (error) {
+        button.disabled = false;
+        alert('Не удалось сохранить. Попробуйте ещё раз.');
+      }
+    };
+
     const openLeadHistory = async (button) => {
       const leadId = button.dataset.leadId;
       if (!leadId || !leadHistoryBody) return;
@@ -682,6 +1029,11 @@
     };
 
     leadsResults?.addEventListener('click', (event) => {
+      const resolveButton = event.target.closest('.lead-car-resolve');
+      if (resolveButton) {
+        resolveCarInterest(resolveButton);
+        return;
+      }
       const historyButton = event.target.closest('.lead-history-button');
       if (historyButton) {
         openLeadHistory(historyButton);
