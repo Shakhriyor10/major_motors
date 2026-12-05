@@ -10,7 +10,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
-from django.db.models import Avg, Count, F, Prefetch, Q, Sum
+from django.db.models import Avg, Case, Count, F, IntegerField, Prefetch, Q, Sum, Value, When
 from django.db.models.functions import Coalesce, Greatest
 from django.http import HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -1152,6 +1152,82 @@ def manager_rating_stats(date_from, date_to):
     ]
 
 
+# Quick filters above the leads list; "all" keeps the smart order below.
+LEAD_PERIOD_FILTERS = {
+    'all': 'Все',
+    'urgent': 'Сегодня и просроченные 1–3 дня',
+    'fresh': 'Новые за 3 дня',
+    'soon': 'Ближайшие 7 дней',
+    'overdue_old': 'Давно просроченные',
+}
+LEAD_RECENT_OVERDUE_DAYS = 3
+LEAD_FRESH_DAYS = 3
+LEAD_SOON_DAYS = 7
+
+
+def lead_period_conditions(today):
+    fresh_since = today - timedelta(days=LEAD_FRESH_DAYS - 1)
+    urgent = Q(next_action_date__gte=today - timedelta(days=LEAD_RECENT_OVERDUE_DAYS), next_action_date__lte=today)
+    fresh = (Q(last_interaction_at__gte=fresh_since) | Q(created_at__date__gte=fresh_since)) & ~urgent
+    return {
+        'urgent': urgent,
+        'fresh': fresh,
+        'soon': Q(next_action_date__gt=today, next_action_date__lte=today + timedelta(days=LEAD_SOON_DAYS)) & ~fresh,
+        'overdue_old': Q(next_action_date__lt=today - timedelta(days=LEAD_RECENT_OVERDUE_DAYS)) & ~fresh,
+    }
+
+
+def annotate_lead_priority(queryset, today):
+    """Smart order: what needs action now first, long-forgotten dates last.
+
+    0 — next date is today or 1–3 days overdue (newest date first)
+    1 — added or contacted in the last 3 days
+    2 — next date in the coming 7 days (nearest first)
+    3 — next date later than that (nearest first)
+    4 — no next date (latest contact first)
+    5 — next date overdue by more than 3 days (most recent first)
+    """
+    queryset = queryset.annotate(
+        last_interaction_at=Greatest(
+            Coalesce('visit_date', date(1900, 1, 1)),
+            Coalesce('last_call_at', date(1900, 1, 1)),
+        ),
+    )
+    conditions = lead_period_conditions(today)
+    queryset = queryset.annotate(
+        priority=Case(
+            When(conditions['urgent'], then=Value(0)),
+            When(conditions['fresh'], then=Value(1)),
+            When(conditions['soon'], then=Value(2)),
+            When(next_action_date__gt=today, then=Value(3)),
+            When(next_action_date__isnull=True, then=Value(4)),
+            default=Value(5),
+            output_field=IntegerField(),
+        ),
+    )
+    return queryset.annotate(
+        date_key_desc=Case(When(priority__in=[0, 5], then=F('next_action_date'))),
+        date_key_asc=Case(When(priority__in=[1, 2, 3], then=F('next_action_date'))),
+    )
+
+
+def describe_lead_due(next_action_date, today):
+    """Short label and tone for the "next date" column."""
+    if not next_action_date:
+        return None
+    days = (next_action_date - today).days
+    if days == 0:
+        return {'label': 'сегодня', 'tone': 'today'}
+    if days == 1:
+        return {'label': 'завтра', 'tone': 'soon'}
+    if days < 0:
+        tone = 'overdue' if -days <= LEAD_RECENT_OVERDUE_DAYS else 'overdue-old'
+        return {'label': f'просрочено {-days} дн.', 'tone': tone}
+    if days <= LEAD_SOON_DAYS:
+        return {'label': f'через {days} дн.', 'tone': 'soon'}
+    return {'label': '', 'tone': 'later'}
+
+
 @login_required
 def leads(request, manager_id=None):
     employees_qs = CashEmployee.objects.order_by('last_name', 'first_name')
@@ -1258,6 +1334,9 @@ def leads(request, manager_id=None):
     leads_qs = LeadEntry.objects.select_related('employee')
     search_query = request.GET.get('q', '').strip()
     status_filter = request.GET.get('status', 'active')
+    period_filter = request.GET.get('period', 'all')
+    if period_filter not in LEAD_PERIOD_FILTERS:
+        period_filter = 'all'
     if search_query:
         leads_qs = leads_qs.filter(
             Q(name__icontains=search_query) | Q(phone__icontains=search_query)
@@ -1266,26 +1345,34 @@ def leads(request, manager_id=None):
         leads_qs = leads_qs.exclude(status=LeadEntry.Status.CLOSED)
     elif status_filter in LeadEntry.Status.values:
         leads_qs = leads_qs.filter(status=status_filter)
-    sort = request.GET.get('sort', 'recent')
-    leads_qs = leads_qs.annotate(
-        last_interaction_at=Greatest(
-            Coalesce('visit_date', date(1900, 1, 1)),
-            Coalesce('last_call_at', date(1900, 1, 1)),
-        ),
+
+    today = timezone.localdate()
+    leads_qs = annotate_lead_priority(leads_qs, today)
+    period_counts = leads_qs.aggregate(
+        all=Count('id'),
+        **{key: Count('id', filter=condition) for key, condition in lead_period_conditions(today).items()},
     )
+    if period_filter != 'all':
+        leads_qs = leads_qs.filter(lead_period_conditions(today)[period_filter])
+
+    sort = request.GET.get('sort', 'smart')
     if sort == 'status':
         leads_qs = leads_qs.order_by('status', '-last_interaction_at', '-created_at')
     elif sort == '-status':
         leads_qs = leads_qs.order_by('-status', '-last_interaction_at', '-created_at')
     else:
         leads_qs = leads_qs.order_by(
-            F('next_action_date').asc(nulls_last=True),
+            'priority',
+            F('date_key_desc').desc(nulls_last=True),
+            F('date_key_asc').asc(nulls_last=True),
             '-last_interaction_at',
             '-created_at',
         )
 
     paginator = Paginator(leads_qs, 50)
     page_obj = paginator.get_page(request.GET.get('page'))
+    for lead in page_obj:
+        lead.due = describe_lead_due(lead.next_action_date, today)
 
     template_name = 'crm/_leads_results.html' if request.headers.get('x-requested-with') == 'XMLHttpRequest' else 'crm/leads.html'
     return render(
@@ -1298,6 +1385,10 @@ def leads(request, manager_id=None):
             'sort': sort,
             'search_query': search_query,
             'status_filter': status_filter,
+            'period_filter': period_filter,
+            'period_options': [
+                (key, label, period_counts.get(key, 0)) for key, label in LEAD_PERIOD_FILTERS.items()
+            ],
             'selected_manager': selected_manager,
         },
     )

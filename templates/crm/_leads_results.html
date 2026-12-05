@@ -1,54 +1,136 @@
-<div class="table-responsive leads-table-wrap">
-  <table class="table align-middle mb-0 leads-table">
-    <thead class="table-light">
-      <tr>
-        <th>Имя</th><th>Номер телефона</th><th>Дата посещения</th><th>Посещений</th>
-        <th>Кто обслужил</th><th>Последний звонок</th><th>Звонков</th><th>Следующая дата</th>
-        <th>Комментарий</th><th>Статус</th><th></th>
-      </tr>
-    </thead>
-    <tbody id="leadsTableBody">
-      {% for lead in leads %}
-        <tr data-lead-id="{{ lead.id }}" data-lead-name="{{ lead.name|escape }}"
-            data-lead-phone="{{ lead.phone|escape }}" data-lead-comment="{{ lead.comment|default:''|escape }}"
-            data-lead-status="{{ lead.status }}" data-lead-employee-id="{{ lead.employee_id|default:'' }}"
-            data-lead-manager-rating="{{ lead.manager_rating|default:'' }}"
-            data-lead-next-action-date="{{ lead.next_action_date|date:'Y-m-d' }}">
-          <td>{{ lead.name }}</td><td>{{ lead.phone }}</td><td>{{ lead.visit_date|default:"—" }}</td>
-          <td>{{ lead.visit_count }}</td><td>{{ lead.employee|default:"—" }}{% if lead.manager_rating %} <span class="badge text-bg-light border">{{ lead.manager_rating }}/10</span>{% endif %}</td>
-          <td>{{ lead.last_call_at|default:"—" }}</td><td>{{ lead.call_count }}</td>
-          <td>{% if lead.next_action_date %}<strong>{{ lead.next_action_date|date:"d.m.Y" }}</strong>{% else %}—{% endif %}</td>
-          <td>
-            {% if lead.comment %}
-              <span class="{% if lead.comment|length > 15 %}text-truncate d-inline-block{% endif %}" {% if lead.comment|length > 15 %}style="max-width:150px"{% endif %}>{{ lead.comment }}</span>
-              {% if lead.comment|length > 15 %}
-                <button type="button" class="btn btn-link p-0 lead-comment-button" data-comment="{{ lead.comment|escapejs }}" aria-label="Посмотреть комментарий">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
-                    <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
-                  </svg>
-                </button>
-              {% endif %}
-            {% else %}—{% endif %}
-          </td>
-          <td class="lead-status-cell"><span class="badge rounded-pill lead-status-badge {% if lead.status == 'open' %}lead-status-open{% elif lead.status == 'waiting' %}lead-status-waiting{% else %}lead-status-closed{% endif %}">{{ lead.get_status_display }}</span></td>
-          <td class="text-end"><div class="d-flex gap-3 justify-content-end">
-            <button type="button" class="btn btn-link p-0 text-secondary lead-edit-button">Изм.</button>
-            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="lead_id" value="{{ lead.id }}"><input type="hidden" name="return_url" value="{{ request.get_full_path }}"><button type="submit" class="btn btn-link text-danger p-0 lead-delete-button">Удалить</button></form>
-          </div></td>
-        </tr>
-      {% empty %}
-        <tr><td colspan="11" class="text-muted">Лиды не найдены.</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-{% if page_obj.paginator.num_pages > 1 %}
-  <nav class="mt-3" aria-label="Навигация по лидам"><ul class="pagination mb-0">
-    {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ search_query|urlencode }}&status={{ status_filter }}">Назад</a></li>{% endif %}
-    {% for page_num in page_obj.paginator.page_range %}
-      <li class="page-item {% if page_num == page_obj.number %}active{% endif %}"><a class="page-link" href="?page={{ page_num }}&q={{ search_query|urlencode }}&status={{ status_filter }}">{{ page_num }}</a></li>
-    {% endfor %}
-    {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ search_query|urlencode }}&status={{ status_filter }}">Вперёд</a></li>{% endif %}
-  </ul></nav>
-{% endif %}
+      <div class="lead-period-chips d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Быстрый фильтр лидов">
+        {% for key, label, count in period_options %}
+          <button
+            type="button"
+            class="btn btn-sm lead-period-chip lead-period-{{ key }} {% if period_filter == key %}active{% endif %}"
+            data-period="{{ key }}"
+            aria-pressed="{% if period_filter == key %}true{% else %}false{% endif %}"
+          >
+            {{ label }} <span class="lead-period-count">{{ count }}</span>
+          </button>
+        {% endfor %}
+      </div>
+      <div class="table-responsive leads-table-wrap">
+        <table class="table align-middle mb-0 leads-table">
+          <thead class="table-light">
+            <tr>
+              <th>Имя</th>
+              <th>Номер телефона</th>
+              <th>Дата посещения</th>
+              <th>Посещений</th>
+              <th>Кто обслужил</th>
+              <th>Последний звонок</th>
+              <th>Звонков</th>
+              <th>Следующая дата</th>
+              <th>Комментарий</th>
+              <th>Статус</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody">
+            {% for lead in leads %}
+              <tr
+                class="lead-row{% if lead.due and lead.priority != 1 %} lead-row-{{ lead.due.tone }}{% endif %}"
+                data-lead-id="{{ lead.id }}"
+                data-lead-name="{{ lead.name|escape }}"
+                data-lead-phone="{{ lead.phone|escape }}"
+                data-lead-comment="{{ lead.comment|default:''|escape }}"
+                data-lead-status="{{ lead.status }}"
+                data-lead-employee-id="{{ lead.employee_id|default:'' }}"
+                data-lead-manager-rating="{{ lead.manager_rating|default:'' }}"
+                data-lead-next-action-date="{{ lead.next_action_date|date:'Y-m-d' }}"
+              >
+                <td>{{ lead.name }}</td>
+                <td>{{ lead.phone }}</td>
+                <td>{{ lead.visit_date|default:"—" }}</td>
+                <td>{{ lead.visit_count }}</td>
+                <td>{{ lead.employee|default:"—" }}{% if lead.manager_rating %} <span class="badge text-bg-light border">{{ lead.manager_rating }}/10</span>{% endif %}</td>
+                <td>{{ lead.last_call_at|default:"—" }}</td>
+                <td>{{ lead.call_count }}</td>
+                <td class="lead-due-cell">{% if lead.next_action_date %}<strong>{{ lead.next_action_date|date:"d.m.Y" }}</strong>{% if lead.due.label %}<span class="lead-due-badge lead-due-{{ lead.due.tone }}">{{ lead.due.label }}</span>{% endif %}{% else %}—{% endif %}</td>
+                <td>
+                  {% if lead.comment %}
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                      <div class="flex-grow-1">
+                        {% if lead.comment|length > 15 %}
+                          <span class="text-truncate d-inline-block" style="max-width: 180px;">
+                            {{ lead.comment|slice:":15" }}…
+                          </span>
+                        {% else %}
+                          {{ lead.comment }}
+                        {% endif %}
+                      </div>
+                      {% if lead.comment|length > 15 %}
+                        <button
+                          type="button"
+                          class="btn btn-link p-0 align-baseline lead-comment-button"
+                          data-comment="{{ lead.comment|escapejs }}"
+                          aria-label="Посмотреть комментарий"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                            <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                          </svg>
+                        </button>
+                      {% endif %}
+                    </div>
+                  {% else %}
+                    —
+                  {% endif %}
+                </td>
+                <td class="lead-status-cell">
+                  <span class="badge rounded-pill lead-status-badge {% if lead.status == 'open' %}lead-status-open{% elif lead.status == 'waiting' %}lead-status-waiting{% else %}lead-status-closed{% endif %}">
+                    {{ lead.get_status_display }}
+                  </span>
+                </td>
+                <td class="text-end">
+                  <div class="d-flex align-items-center justify-content-end gap-3">
+                    <button
+                      type="button"
+                      class="btn btn-link p-0 text-secondary lead-edit-button"
+                      aria-label="Редактировать лид"
+                      title="Редактировать"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2.147-2.147L13.355.5a.5.5 0 0 1 .707 0z"/>
+                        <path d="M13.752 4.396 11.606 2.25 4.939 8.917a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12z"/>
+                        <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11A1.5 1.5 0 0 0 15 13.5V6a.5.5 0 0 0-1 0v7.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+                      </svg>
+                    </button>
+                    <form method="post">
+                      {% csrf_token %}
+                      <input type="hidden" name="action" value="delete">
+                      <input type="hidden" name="lead_id" value="{{ lead.id }}">
+                      <input type="hidden" name="return_url" value="{{ request.get_full_path }}">
+                      <button type="submit" class="btn btn-link text-danger p-0 lead-delete-button">
+                        Удалить
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="11" class="text-muted">Лиды не найдены.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="mt-3" aria-label="Навигация по лидам">
+          <ul class="pagination mb-0">
+            <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
+              <a class="page-link" href="?page={% if page_obj.has_previous %}{{ page_obj.previous_page_number }}{% else %}1{% endif %}&q={{ search_query|urlencode }}&status={{ status_filter }}&period={{ period_filter }}">Назад</a>
+            </li>
+            {% for page_num in page_obj.paginator.page_range %}
+              <li class="page-item {% if page_num == page_obj.number %}active{% endif %}">
+                <a class="page-link" href="?page={{ page_num }}&q={{ search_query|urlencode }}&status={{ status_filter }}&period={{ period_filter }}">{{ page_num }}</a>
+              </li>
+            {% endfor %}
+            <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
+              <a class="page-link" href="?page={% if page_obj.has_next %}{{ page_obj.next_page_number }}{% else %}{{ page_obj.paginator.num_pages }}{% endif %}&q={{ search_query|urlencode }}&status={{ status_filter }}&period={{ period_filter }}">Вперёд</a>
+            </li>
+          </ul>
+        </nav>
+      {% endif %}
