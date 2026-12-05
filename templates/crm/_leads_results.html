@@ -40,13 +40,21 @@
                 data-lead-manager-rating="{{ lead.manager_rating|default:'' }}"
                 data-lead-next-action-date="{{ lead.next_action_date|date:'Y-m-d' }}"
               >
-                <td>{{ lead.name }}</td>
+                <td class="lead-name-cell">
+                  <span class="lead-name">{{ lead.name }}</span>
+                  {% if lead.history.is_repeat or lead.history.was_in_showroom %}
+                    <span class="lead-tags">
+                      {% if lead.history.is_repeat %}<span class="lead-tag lead-tag-repeat" title="Клиент обращался несколько раз">Повторный · {{ lead.history.total_label }}</span>{% endif %}
+                      {% if lead.history.was_in_showroom %}<span class="lead-tag lead-tag-visited" title="Клиент приходил в автосалон">Был в салоне</span>{% endif %}
+                    </span>
+                  {% endif %}
+                </td>
                 <td>{{ lead.phone }}</td>
-                <td>{{ lead.visit_date|default:"—" }}</td>
-                <td>{{ lead.visit_count }}</td>
+                <td>{% if lead.visit_date %}{{ lead.visit_date|date:"d.m.Y" }}<span class="lead-ago">{{ lead.history.visit_ago }}</span>{% else %}—{% endif %}</td>
+                <td>{% if lead.history.visits_label %}<span class="lead-count lead-count-{{ lead.history.visits_level }}" title="Сколько раз клиент приходил в салон">{{ lead.history.visits_label }}</span>{% else %}<span class="text-muted">—</span>{% endif %}</td>
                 <td>{{ lead.employee|default:"—" }}{% if lead.manager_rating %} <span class="badge text-bg-light border">{{ lead.manager_rating }}/10</span>{% endif %}</td>
-                <td>{{ lead.last_call_at|default:"—" }}</td>
-                <td>{{ lead.call_count }}</td>
+                <td>{% if lead.last_call_at %}{{ lead.last_call_at|date:"d.m.Y" }}<span class="lead-ago">{{ lead.history.call_ago }}</span>{% else %}—{% endif %}</td>
+                <td>{% if lead.history.calls_label %}<span class="lead-count lead-count-{{ lead.history.calls_level }}" title="Сколько раз звонили этому клиенту">{{ lead.history.calls_label }}</span>{% else %}<span class="text-muted">—</span>{% endif %}</td>
                 <td class="lead-due-cell">{% if lead.next_action_date %}<strong>{{ lead.next_action_date|date:"d.m.Y" }}</strong>{% if lead.due.label %}<span class="lead-due-badge lead-due-{{ lead.due.tone }}">{{ lead.due.label }}</span>{% endif %}{% else %}—{% endif %}</td>
                 <td>
                   {% if lead.comment %}

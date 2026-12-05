@@ -1221,6 +1221,50 @@ def annotate_lead_priority(queryset, today):
     )
 
 
+def russian_plural(number, one, few, many):
+    number = abs(number)
+    if number % 10 == 1 and number % 100 != 11:
+        return one
+    if 2 <= number % 10 <= 4 and not 12 <= number % 100 <= 14:
+        return few
+    return many
+
+
+def describe_days_ago(day, today):
+    if not day:
+        return ''
+    days = (today - day).days
+    if days == 0:
+        return 'сегодня'
+    if days == 1:
+        return 'вчера'
+    if days > 1:
+        return f'{days} {russian_plural(days, "день", "дня", "дней")} назад'
+    return ''
+
+
+def describe_lead_history(lead, today):
+    """Labels that show at a glance how often the client called or came in."""
+    visits = lead.visit_count or 0
+    calls = lead.call_count or 0
+
+    def level(count):
+        return 'none' if count == 0 else 'one' if count == 1 else 'two' if count == 2 else 'many'
+
+    total = visits + calls
+    return {
+        'visits_label': f'{visits} {russian_plural(visits, "раз", "раза", "раз")}' if visits else '',
+        'visits_level': level(visits),
+        'visit_ago': describe_days_ago(lead.visit_date, today),
+        'calls_label': f'{calls} {russian_plural(calls, "звонок", "звонка", "звонков")}' if calls else '',
+        'calls_level': level(calls),
+        'call_ago': describe_days_ago(lead.last_call_at, today),
+        'is_repeat': total >= 2,
+        'total_label': f'{total} {russian_plural(total, "обращение", "обращения", "обращений")}',
+        'was_in_showroom': visits >= 1,
+    }
+
+
 def describe_lead_due(next_action_date, today):
     """Short label and tone for the "next date" column."""
     if not next_action_date:
@@ -1391,6 +1435,7 @@ def leads(request, manager_id=None):
     page_obj = paginator.get_page(request.GET.get('page'))
     for lead in page_obj:
         lead.due = describe_lead_due(lead.next_action_date, today)
+        lead.history = describe_lead_history(lead, today)
 
     template_name = 'crm/_leads_results.html' if request.headers.get('x-requested-with') == 'XMLHttpRequest' else 'crm/leads.html'
     return render(
