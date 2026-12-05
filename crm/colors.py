@@ -24,6 +24,7 @@ INTERIOR_COLORS = [
     ('white', 'Белый', '#ffffff'),
     ('red', 'Красный', '#c62828'),
     ('blue', 'Синий', '#1f4fa3'),
+    ('orange', 'Оранжевый', '#ef6c00'),
     ('other', 'Другой', 'conic-gradient(#e53935, #fdd835, #43a047, #1e88e5, #8e24aa, #e53935)'),
 ]
 
@@ -42,6 +43,7 @@ _SYNONYMS = [
     ('red', r'красн|бордо|вишн|qizil|red'),
     ('green', r'зел[её]н|yashil|green'),
     ('brown', r'коричн|jigar|brown'),
+    ('orange', r'оранж|apelsin|to.?q sariq|orange'),
     ('beige', r'беж|beige|krem'),
 ]
 

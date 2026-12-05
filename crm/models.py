@@ -631,7 +631,7 @@ class Vehicle(TimeStampedModel):
     @property
     def body_color_list(self):
         from .colors import BODY_LABELS, infer_from_text, parse_keys
-        return parse_keys(self.body_colors, BODY_LABELS) or infer_from_text(self.color)
+        return parse_keys(self.body_colors, BODY_LABELS) or [k for k in infer_from_text(self.color) if k in BODY_LABELS]
 
     @property
     def interior_color_list(self):
