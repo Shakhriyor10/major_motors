@@ -232,6 +232,16 @@ def _is_accountant(user):
     return not user.is_superuser and profile.is_active and profile.role.name == Role.RoleName.ACCOUNTANT
 
 
+def _is_sales_manager(user):
+    if not user.is_authenticated or user.is_superuser:
+        return False
+    try:
+        profile = user.employee_profile
+    except EmployeeProfile.DoesNotExist:
+        return False
+    return profile.role.name == Role.RoleName.MANAGER
+
+
 def _accountant_ledger_balance():
     certificate_income, expenses = _accountant_ledger_totals()
     return certificate_income - expenses
@@ -1232,6 +1242,8 @@ def describe_lead_due(next_action_date, today):
 def leads(request, manager_id=None):
     employees_qs = CashEmployee.objects.order_by('last_name', 'first_name')
     selected_manager = get_object_or_404(CashEmployee, pk=manager_id) if manager_id else None
+    # A manager adding leads on their own page (/leads/<id>/) must not rate themselves.
+    can_rate_manager = not manager_id and not _is_sales_manager(request.user)
 
     def get_return_url():
         return_url = request.POST.get('return_url', '').strip()
@@ -1260,9 +1272,10 @@ def leads(request, manager_id=None):
                     'phone': request.POST.get('phone', '').strip(),
                     'comment': request.POST.get('comment', '').strip(),
                     'employee_id': request.POST.get('employee') or None,
-                    'manager_rating': parse_manager_rating(request.POST.get('manager_rating')),
                     'next_action_date': next_action_date,
                 }
+                if can_rate_manager:
+                    update_data['manager_rating'] = parse_manager_rating(request.POST.get('manager_rating'))
                 current_lead = LeadEntry.objects.only('next_action_date').filter(pk=lead_id).first()
                 if current_lead and current_lead.next_action_date != next_action_date:
                     update_data['next_action_notified_date'] = None
@@ -1271,9 +1284,10 @@ def leads(request, manager_id=None):
                     update_data['status'] = status_value
                 if update_data['name'] and update_data['phone']:
                     LeadEntry.objects.filter(pk=lead_id).update(**update_data)
-                    sync_latest_manager_rating(
-                        lead_id, update_data['employee_id'], update_data['manager_rating']
-                    )
+                    if can_rate_manager:
+                        sync_latest_manager_rating(
+                            lead_id, update_data['employee_id'], update_data['manager_rating']
+                        )
                     if request.headers.get('x-requested-with') == 'XMLHttpRequest':
                         lead = LeadEntry.objects.select_related('employee').filter(pk=lead_id).first()
                         if lead:
@@ -1325,9 +1339,10 @@ def leads(request, manager_id=None):
                 lead.visit_count = (lead.visit_count or 0) + 1
                 lead.visit_date = date.today()
                 lead.employee_id = employee_id
-            lead.manager_rating = manager_rating
+            if can_rate_manager:
+                lead.manager_rating = manager_rating
             lead.save()
-            if manager_rating and employee_id:
+            if can_rate_manager and manager_rating and employee_id:
                 ManagerRating.objects.create(lead=lead, employee_id=employee_id, score=manager_rating)
             notify_lead_saved(lead, contact_type, created=created)
         return redirect(get_return_url())
@@ -1390,6 +1405,7 @@ def leads(request, manager_id=None):
                 (key, label, period_counts.get(key, 0)) for key, label in LEAD_PERIOD_FILTERS.items()
             ],
             'selected_manager': selected_manager,
+            'can_rate_manager': can_rate_manager,
         },
     )
 
