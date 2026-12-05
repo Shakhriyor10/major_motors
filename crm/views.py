@@ -38,6 +38,7 @@ from .models import (
     EmployeeProfile,
     EmployeeSalaryTransaction,
     Lead,
+    LeadContact,
     LeadEntry,
     ManagerRating,
     LeadSource,
@@ -1283,6 +1284,31 @@ def describe_lead_due(next_action_date, today):
 
 
 @login_required
+def lead_history(request, lead_id):
+    """Modal content: every visit and call of one lead, oldest first."""
+    lead = get_object_or_404(LeadEntry, pk=lead_id)
+    today = timezone.localdate()
+    contacts = list(lead.contacts.select_related('employee'))
+    recorded_visits = sum(1 for c in contacts if c.contact_type == LeadContact.ContactType.VISIT)
+    recorded_calls = len(contacts) - recorded_visits
+    # Leads added before the history existed only have counters and last dates.
+    legacy_visits = max((lead.visit_count or 0) - recorded_visits, 0)
+    legacy_calls = max((lead.call_count or 0) - recorded_calls, 0)
+    for number, contact in enumerate(contacts, start=legacy_visits + legacy_calls + 1):
+        contact.number = number
+        contact.ago = describe_days_ago(contact.contacted_on, today)
+    return render(request, 'crm/_lead_history.html', {
+        'lead': lead,
+        'history': describe_lead_history(lead, today),
+        'contacts': contacts,
+        'legacy_visits': legacy_visits,
+        'legacy_calls': legacy_calls,
+        'legacy_visit_date': lead.visit_date if legacy_visits and not recorded_visits else None,
+        'legacy_call_date': lead.last_call_at if legacy_calls and not recorded_calls else None,
+    })
+
+
+@login_required
 def leads(request, manager_id=None):
     employees_qs = CashEmployee.objects.order_by('last_name', 'first_name')
     selected_manager = get_object_or_404(CashEmployee, pk=manager_id) if manager_id else None
@@ -1388,6 +1414,16 @@ def leads(request, manager_id=None):
             lead.save()
             if can_rate_manager and manager_rating and employee_id:
                 ManagerRating.objects.create(lead=lead, employee_id=employee_id, score=manager_rating)
+            LeadContact.objects.create(
+                lead=lead,
+                contact_type=LeadContact.ContactType.CALL if contact_type == 'call' else LeadContact.ContactType.VISIT,
+                contacted_on=lead.last_call_at if contact_type == 'call' else lead.visit_date,
+                employee_id=employee_id,
+                comment=comment,
+                manager_rating=manager_rating if can_rate_manager else None,
+                next_action_date=next_action_date,
+                created_by=request.user if request.user.is_authenticated else None,
+            )
             notify_lead_saved(lead, contact_type, created=created)
         return redirect(get_return_url())
     leads_qs = LeadEntry.objects.select_related('employee')

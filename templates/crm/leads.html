@@ -102,6 +102,18 @@
     </div>
   </div>
 
+  <div class="modal fade" id="lead-history-modal" tabindex="-1" aria-labelledby="lead-history-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="lead-history-title">История обращений</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body" id="lead-history-body"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="modal fade" id="lead-comment-modal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-content">
@@ -270,6 +282,84 @@
       font-size: 0.66rem;
       font-weight: 700;
       white-space: nowrap;
+    }
+    button.lead-tag,
+    button.lead-count {
+      border: 0;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    button.lead-tag:hover,
+    button.lead-count:hover {
+      filter: brightness(0.94);
+      text-decoration: underline;
+    }
+    .lead-history-summary {
+      margin-bottom: 0.9rem;
+    }
+    .lead-history-legacy {
+      background: #f8f9fa;
+      border: 1px dashed #ced4da;
+      border-radius: 10px;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.9rem;
+    }
+    .lead-history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    .lead-history-item {
+      display: flex;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      position: relative;
+    }
+    .lead-history-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 32px;
+      bottom: 0;
+      width: 2px;
+      background: #e3e7ea;
+    }
+    .lead-history-number {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .lead-history-visit .lead-history-number {
+      background: rgba(25, 135, 84, 0.14);
+      color: #146c43;
+    }
+    .lead-history-call .lead-history-number {
+      background: rgba(13, 110, 253, 0.12);
+      color: #0a58ca;
+    }
+    .lead-history-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .lead-history-type {
+      font-size: 0.8rem;
+      color: #495057;
+    }
+    .lead-history-comment {
+      margin-top: 0.3rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      background: #f8f9fa;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
     }
     .lead-tag-repeat {
       background: rgba(111, 66, 193, 0.12);
@@ -561,7 +651,42 @@
       leadStatusFilter.addEventListener('change', () => loadLeads());
     }
 
+    const leadHistoryUrlTemplate = "{% url 'lead-history' 0 %}";
+    const leadHistoryModalElement = document.getElementById('lead-history-modal');
+    const leadHistoryModal = leadHistoryModalElement ? new bootstrap.Modal(leadHistoryModalElement) : null;
+    const leadHistoryBody = document.getElementById('lead-history-body');
+    const leadHistoryTitle = document.getElementById('lead-history-title');
+    let leadHistoryRequest = null;
+
+    const openLeadHistory = async (button) => {
+      const leadId = button.dataset.leadId;
+      if (!leadId || !leadHistoryBody) return;
+      const leadName = button.closest('tr')?.dataset.leadName || '';
+      if (leadHistoryTitle) leadHistoryTitle.textContent = leadName ? `История обращений · ${leadName}` : 'История обращений';
+      leadHistoryBody.innerHTML = '<p class="text-muted mb-0">Загрузка…</p>';
+      leadHistoryModal?.show();
+      leadHistoryRequest?.abort();
+      leadHistoryRequest = new AbortController();
+      try {
+        const response = await fetch(leadHistoryUrlTemplate.replace('/0/', `/${leadId}/`), {
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+          signal: leadHistoryRequest.signal,
+        });
+        if (!response.ok) throw new Error('History request failed');
+        leadHistoryBody.innerHTML = await response.text();
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          leadHistoryBody.innerHTML = '<p class="text-danger mb-0">Не удалось загрузить историю. Попробуйте ещё раз.</p>';
+        }
+      }
+    };
+
     leadsResults?.addEventListener('click', (event) => {
+      const historyButton = event.target.closest('.lead-history-button');
+      if (historyButton) {
+        openLeadHistory(historyButton);
+        return;
+      }
       const chip = event.target.closest('.lead-period-chip');
       if (chip) {
         leadPeriod = chip.dataset.period || 'all';

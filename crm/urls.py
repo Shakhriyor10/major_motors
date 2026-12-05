@@ -28,6 +28,7 @@ urlpatterns = [
     path('customers/', views.customers, name='customers'),
     path('leads/', views.leads, name='leads'),
     path('leads/phone-history/', views.lead_phone_history, name='lead-phone-history'),
+    path('leads/history/<int:lead_id>/', views.lead_history, name='lead-history'),
     path('leads/<int:manager_id>/', views.leads, name='leads-by-manager'),
     path('autosalon/', views.autosalon, name='autosalon'),
     path('inventory/', views.inventory, name='inventory'),

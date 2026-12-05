@@ -1,0 +1,52 @@
+<div class="lead-history">
+  <div class="lead-history-summary">
+    <div><span class="text-muted">Телефон:</span> {{ lead.phone }}</div>
+    <div class="d-flex flex-wrap gap-2 mt-1">
+      <span class="lead-count lead-count-{{ history.visits_level }}">{% if history.visits_label %}Посещений: {{ history.visits_label }}{% else %}Не был в салоне{% endif %}</span>
+      <span class="lead-count lead-count-{{ history.calls_level }}">{% if history.calls_label %}{{ history.calls_label }}{% else %}Звонков не было{% endif %}</span>
+    </div>
+  </div>
+
+  {% if legacy_visits or legacy_calls %}
+    <div class="lead-history-legacy">
+      <div class="fw-semibold">Ранее, до ведения истории</div>
+      <div class="small text-muted">
+        {% if legacy_visits %}
+          Посещений: {{ legacy_visits }}{% if legacy_visit_date %} · последнее {{ legacy_visit_date|date:"d.m.Y" }}{% endif %}
+        {% endif %}
+        {% if legacy_visits and legacy_calls %}<br>{% endif %}
+        {% if legacy_calls %}
+          Звонков: {{ legacy_calls }}{% if legacy_call_date %} · последний {{ legacy_call_date|date:"d.m.Y" }}{% endif %}
+        {% endif %}
+      </div>
+      <div class="small text-muted mt-1">Подробности по этим обращениям не сохранялись.</div>
+    </div>
+  {% endif %}
+
+  {% if contacts %}
+    <ol class="lead-history-list">
+      {% for contact in contacts %}
+        <li class="lead-history-item lead-history-{{ contact.contact_type }}">
+          <span class="lead-history-number" aria-hidden="true">{{ contact.number }}</span>
+          <div class="lead-history-body">
+            <div class="lead-history-head">
+              <span class="fw-semibold">{{ contact.number }}-е обращение</span>
+              <span class="lead-history-type">{% if contact.contact_type == 'call' %}📞 Звонок{% else %}🏢 Посещение салона{% endif %}</span>
+            </div>
+            <div class="small">
+              <strong>{{ contact.contacted_on|date:"d.m.Y" }}</strong>
+              {% if contact.ago %}<span class="text-muted">· {{ contact.ago }}</span>{% endif %}
+            </div>
+            <div class="small text-muted">
+              Кто обслужил: {{ contact.employee|default:"не указан" }}{% if contact.manager_rating %} · оценка {{ contact.manager_rating }}/10{% endif %}
+              {% if contact.next_action_date %}<br>Следующая дата: {{ contact.next_action_date|date:"d.m.Y" }}{% endif %}
+            </div>
+            {% if contact.comment %}<div class="lead-history-comment">{{ contact.comment }}</div>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  {% elif not legacy_visits and not legacy_calls %}
+    <p class="text-muted mb-0">Обращений пока нет.</p>
+  {% endif %}
+</div>

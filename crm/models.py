@@ -387,6 +387,45 @@ class LeadEntry(TimeStampedModel):
         return f'{self.name} ({self.phone})'
 
 
+class LeadContact(models.Model):
+    """One visit or call of a lead, so the full contact history can be shown."""
+
+    class ContactType(models.TextChoices):
+        VISIT = 'visit', 'Посещение'
+        CALL = 'call', 'Звонок'
+
+    lead = models.ForeignKey(LeadEntry, on_delete=models.CASCADE, related_name='contacts')
+    contact_type = models.CharField(max_length=16, choices=ContactType.choices, verbose_name='Тип обращения')
+    contacted_on = models.DateField(default=timezone.localdate, verbose_name='Дата обращения')
+    employee = models.ForeignKey(
+        'CashEmployee',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='lead_contacts',
+        verbose_name='Кто обслужил',
+    )
+    comment = models.TextField(blank=True, verbose_name='Комментарий')
+    manager_rating = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name='Оценка менеджера')
+    next_action_date = models.DateField(null=True, blank=True, verbose_name='Следующая дата')
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='lead_contacts_created',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['contacted_on', 'created_at', 'id']
+        verbose_name = 'Обращение лида'
+        verbose_name_plural = 'Обращения лидов'
+
+    def __str__(self):
+        return f'{self.lead}: {self.get_contact_type_display()} {self.contacted_on:%d.%m.%Y}'
+
+
 class ManagerRating(models.Model):
     """One manager rating per lead contact, so monthly points keep their history."""
 
