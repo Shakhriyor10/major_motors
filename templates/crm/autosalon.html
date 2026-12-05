@@ -146,14 +146,14 @@
               <input id="gross_weight" name="gross_weight" type="number" min="0" step="1" class="form-control" placeholder="Необязательно">
             </div>
             <div class="col-12">
-              <input type="hidden" name="colors_present" value="1">
+              <input type="hidden" name="colors_present" value="1" data-colors-complete="0">
               <div class="row g-3">
                 <div class="col-12 col-lg-6">
-                  <label class="form-label">Цвет кузова <span class="text-muted fw-normal small">(можно несколько — какие есть в наличии)</span></label>
+                  <label class="form-label">Цвет кузова <span class="text-danger">*</span> <span class="text-muted fw-normal small">(можно несколько — какие есть в наличии)</span></label>
                   {% include 'crm/_color_chips.html' with field='body_colors' options=body_color_options selected='' prefix='create' label='Цвет кузова' %}
                 </div>
                 <div class="col-12 col-lg-6">
-                  <label class="form-label">Цвет салона <span class="text-muted fw-normal small">(необязательно)</span></label>
+                  <label class="form-label">Цвет салона <span class="text-danger">*</span> <span class="text-muted fw-normal small">(можно несколько)</span></label>
                   {% include 'crm/_color_chips.html' with field='interior_colors' options=interior_color_options selected='' prefix='create' label='Цвет салона' %}
                 </div>
               </div>
@@ -516,14 +516,14 @@
                       <input id="edit-color-{{ vehicle.id }}" name="color" type="text" class="form-control" value="{{ vehicle.color }}">
                     </div>
                     <div class="col-12">
-                      <input type="hidden" name="colors_present" value="1">
+                      <input type="hidden" name="colors_present" value="1" data-colors-complete="{% if vehicle.colors_complete %}1{% else %}0{% endif %}">
                       <div class="row g-3">
                         <div class="col-12 col-lg-6">
-                          <label class="form-label">Цвет кузова в наличии <span class="text-muted fw-normal small">(можно несколько)</span></label>
+                          <label class="form-label">Цвет кузова в наличии <span class="text-danger">*</span> <span class="text-muted fw-normal small">(можно несколько)</span></label>
                           {% include 'crm/_color_chips.html' with field='body_colors' options=body_color_options selected=vehicle.body_color_list prefix=vehicle.id label='Цвет кузова' %}
                         </div>
                         <div class="col-12 col-lg-6">
-                          <label class="form-label">Цвет салона в наличии <span class="text-muted fw-normal small">(необязательно)</span></label>
+                          <label class="form-label">Цвет салона в наличии <span class="text-danger">*</span> <span class="text-muted fw-normal small">(можно несколько)</span></label>
                           {% include 'crm/_color_chips.html' with field='interior_colors' options=interior_color_options selected=vehicle.interior_color_list prefix=vehicle.id label='Цвет салона' %}
                         </div>
                       </div>
@@ -683,6 +683,64 @@
 
 {% block extra_scripts %}
   <script>
+    // Colours decide the status: body + interior chosen -> on sale, otherwise inactive.
+    (() => {
+      const HOLD_STATUSES = ['sold', 'reserved'];
+      document.querySelectorAll('input[name="colors_present"]').forEach((marker) => {
+        const form = marker.closest('form');
+        if (!form) return;
+        const statusSelect = form.querySelector('select[name="status"]');
+        const wasComplete = marker.dataset.colorsComplete === '1';
+        const groups = {
+          body: form.querySelectorAll('input[name="body_colors"]'),
+          interior: form.querySelectorAll('input[name="interior_colors"]'),
+        };
+        const chipsBox = (part) => groups[part][0]?.closest('.color-chips');
+        const errors = {};
+        ['body', 'interior'].forEach((part) => {
+          const box = chipsBox(part);
+          if (!box) return;
+          errors[part] = document.createElement('div');
+          errors[part].className = 'invalid-feedback d-block d-none';
+          errors[part].textContent = part === 'body'
+            ? 'Выберите цвет кузова — без него машина не может быть в продаже'
+            : 'Выберите цвет салона — он обязателен вместе с цветом кузова';
+          box.after(errors[part]);
+        });
+        const hint = document.createElement('div');
+        hint.className = 'form-text mt-2';
+        (chipsBox('interior')?.closest('.row') || marker).after(hint);
+
+        const count = (part) => [...groups[part]].filter((input) => input.checked).length;
+        const refresh = (fromUser) => {
+          const body = count('body');
+          const interior = count('interior');
+          const complete = body > 0 && interior > 0;
+          const partial = (body > 0) !== (interior > 0);
+          errors.body?.classList.toggle('d-none', !partial || body > 0);
+          errors.interior?.classList.toggle('d-none', !partial || interior > 0);
+          if (statusSelect && fromUser && !HOLD_STATUSES.includes(statusSelect.value)) {
+            if (!complete) statusSelect.value = 'inactive';
+            else if (!wasComplete) statusSelect.value = 'for_sale';
+          }
+          hint.innerHTML = complete
+            ? '<span class="text-success">● Цвета указаны — машина может быть в продаже.</span>'
+            : '<span class="text-secondary">● Пока не выбраны цвет кузова и цвет салона, машина будет <strong>неактивной</strong>.</span>';
+        };
+        [...groups.body, ...groups.interior].forEach((input) => input.addEventListener('change', () => refresh(true)));
+        refresh(false);
+        form.addEventListener('submit', (event) => {
+          const body = count('body');
+          const interior = count('interior');
+          if ((body > 0) !== (interior > 0)) {
+            event.preventDefault();
+            refresh(false);
+            (body ? chipsBox('interior') : chipsBox('body'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      });
+    })();
+
     const conditionSelects = document.querySelectorAll('.js-condition-select');
     const inventoryList = document.getElementById('inventory-list');
     const inventoryItems = inventoryList ? Array.from(inventoryList.querySelectorAll('[data-inventory-item]')) : [];

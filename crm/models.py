@@ -639,6 +639,27 @@ class Vehicle(TimeStampedModel):
         return parse_keys(self.interior_colors, INTERIOR_LABELS)
 
     @property
+    def colors_complete(self):
+        """A car is ready for sale only with both body and interior colours chosen."""
+        from .colors import BODY_LABELS, INTERIOR_LABELS, parse_keys
+        return bool(parse_keys(self.body_colors, BODY_LABELS) and parse_keys(self.interior_colors, INTERIOR_LABELS))
+
+    @classmethod
+    def status_for_colors(cls, status, complete, was_complete):
+        """No colours -> inactive; colours just added -> on sale. Sold / reserved stay as they are."""
+        if status in (cls.VehicleStatus.SOLD, cls.VehicleStatus.RESERVED):
+            return status
+        if not complete:
+            return cls.VehicleStatus.INACTIVE
+        if not was_complete:
+            return cls.VehicleStatus.FOR_SALE
+        return status
+
+    def available_status(self):
+        """Status for a car that comes back to the showroom."""
+        return self.VehicleStatus.FOR_SALE if self.colors_complete else self.VehicleStatus.INACTIVE
+
+    @property
     def engine_type_list(self):
         if not self.engine_type:
             return []

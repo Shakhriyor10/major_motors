@@ -932,7 +932,7 @@ def customers(request):
                     if vehicle.stock_count == 0:
                         vehicle.stock_count = 1
                     if vehicle.status != Vehicle.VehicleStatus.RESERVED:
-                        vehicle.status = Vehicle.VehicleStatus.FOR_SALE
+                        vehicle.status = vehicle.available_status()
                     vehicle.save(update_fields=['stock_count', 'status'])
             return redirect('customers')
         if action == 'update_customer':
@@ -1616,7 +1616,11 @@ def _create_vehicle_from_form(request, options_qs):
         description=request.POST.get('description', '').strip(),
         body_colors=clean_keys(request.POST.getlist('body_colors'), BODY_LABELS),
         interior_colors=clean_keys(request.POST.getlist('interior_colors'), INTERIOR_LABELS),
-        status=request.POST.get('status') or Vehicle.VehicleStatus.FOR_SALE,
+        status=Vehicle.status_for_colors(
+            request.POST.get('status') or Vehicle.VehicleStatus.FOR_SALE,
+            complete=bool(request.POST.getlist('body_colors') and request.POST.getlist('interior_colors')),
+            was_complete=True,
+        ),
         acquisition_type=request.POST.get('acquisition_type') or Vehicle.AcquisitionType.PURCHASE,
         counterparty_name=request.POST.get('counterparty_name', '').strip(),
     )
@@ -1666,7 +1670,7 @@ def _sync_vehicle_stock(vehicle):
         if vehicle.stock_count == 0:
             vehicle.status = Vehicle.VehicleStatus.SOLD
         elif vehicle.status != Vehicle.VehicleStatus.RESERVED:
-            vehicle.status = Vehicle.VehicleStatus.FOR_SALE
+            vehicle.status = vehicle.available_status()
         vehicle.save(update_fields=['stock_count', 'status'])
 
 
@@ -1699,6 +1703,7 @@ def _update_vehicle_from_form(request, vehicle, options_qs):
         return name in request.POST
 
     update_fields = []
+    was_complete = vehicle.colors_complete
     if has_field('colors_present'):
         # Unchecked boxes are not sent, so a marker tells "all cleared" from "not on this form".
         vehicle.body_colors = clean_keys(request.POST.getlist('body_colors'), BODY_LABELS)
@@ -1807,6 +1812,12 @@ def _update_vehicle_from_form(request, vehicle, options_qs):
     if has_field('notes'):
         vehicle.notes = request.POST.get('notes', '').strip()
         update_fields.append('notes')
+    if has_field('colors_present'):
+        new_status = Vehicle.status_for_colors(vehicle.status, vehicle.colors_complete, was_complete)
+        if new_status != vehicle.status:
+            vehicle.status = new_status
+            if 'status' not in update_fields:
+                update_fields.append('status')
 
     if update_fields:
         vehicle.save(update_fields=update_fields)
@@ -2199,7 +2210,7 @@ def autosalon(request):
                     if vehicle.stock_count == 0:
                         vehicle.status = Vehicle.VehicleStatus.SOLD
                     elif vehicle.status != Vehicle.VehicleStatus.RESERVED:
-                        vehicle.status = Vehicle.VehicleStatus.FOR_SALE
+                        vehicle.status = vehicle.available_status()
                     vehicle.save(update_fields=['stock_count', 'status'])
                 Reservation.objects.filter(
                     vehicle=vehicle,
@@ -2302,7 +2313,7 @@ def autosalon(request):
                         status=Reservation.ReservationStatus.ACTIVE,
                     ).exists()
                     if not has_active:
-                        reservation.vehicle.status = Vehicle.VehicleStatus.FOR_SALE
+                        reservation.vehicle.status = reservation.vehicle.available_status()
                         reservation.vehicle.save(update_fields=['status'])
             return redirect('autosalon')
 
@@ -2617,7 +2628,7 @@ def inventory(request):
                 vehicle = Vehicle.objects.get(pk=vehicle_id)
                 if vehicle.stock_count == 0:
                     vehicle.stock_count = 1
-                vehicle.status = Vehicle.VehicleStatus.FOR_SALE
+                vehicle.status = vehicle.available_status()
                 vehicle.save(update_fields=['stock_count', 'status'])
             return redirect('inventory')
         if action == 'delete_vehicle':
