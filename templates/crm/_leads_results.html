@@ -46,14 +46,14 @@
                   <span class="lead-name">{{ lead.name }}</span>
                   {% for interest in lead.cars.need_call %}
                     <div class="lead-car-alert">
-                      <span>📞 <strong>Позвонить!</strong> {{ interest.available_vehicle.name|default:interest.vehicle_label }} в наличии{% if interest.available_vehicle %} · {{ interest.available_vehicle_price }}{% endif %}</span>
+                      <span>📞 <strong>Позвонить!</strong> {{ interest.available_vehicle.name|default:interest.vehicle_label }}{% if interest.colors_label %} ({{ interest.colors_label }}){% endif %} в наличии{% if interest.available_vehicle %} · {{ interest.available_vehicle_price }}{% endif %}</span>
                       <button type="button" class="lead-car-resolve" data-interest-id="{{ interest.id }}" title="Отметить, что клиенту позвонили">✓ Позвонили</button>
                     </div>
                   {% endfor %}
                   {% if lead.cars.waiting or lead.cars.latest %}
                     <span class="lead-tags">
-                      {% for interest in lead.cars.waiting %}<span class="lead-tag lead-tag-car-wait" title="Сообщить при наличии{% if interest.comment %}: {{ interest.comment }}{% endif %}">⏳ Ждёт: {{ interest.vehicle.name|default:interest.vehicle_label }}</span>{% endfor %}
-                      {% if lead.cars.latest %}<span class="lead-tag lead-tag-car" title="{{ lead.cars.latest.vehicle_label }}{% if lead.cars.latest.comment %} — {{ lead.cars.latest.comment }}{% endif %}">🚗 {{ lead.cars.latest.vehicle.name|default:lead.cars.latest.vehicle_label }}</span>{% endif %}
+                      {% for interest in lead.cars.waiting %}<span class="lead-tag lead-tag-car-wait" title="Сообщить при наличии{% if interest.comment %}: {{ interest.comment }}{% endif %}">⏳ Ждёт: {{ interest.vehicle.name|default:interest.vehicle_label }}{% if interest.colors_label %} · {{ interest.colors_label }}{% endif %}</span>{% endfor %}
+                      {% if lead.cars.latest %}<span class="lead-tag lead-tag-car" title="{{ lead.cars.latest.vehicle_label }}{% if lead.cars.latest.comment %} — {{ lead.cars.latest.comment }}{% endif %}">🚗 {{ lead.cars.latest.vehicle.name|default:lead.cars.latest.vehicle_label }}{% if lead.cars.latest.colors_label %} · {{ lead.cars.latest.colors_label }}{% endif %}</span>{% endif %}
                     </span>
                   {% endif %}
                   {% if lead.history.is_repeat or lead.history.was_in_showroom %}

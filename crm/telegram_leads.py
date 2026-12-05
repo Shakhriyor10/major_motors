@@ -22,13 +22,18 @@ def format_lead_message(lead, contact_type, created=True, car_interest=None):
     )
     car_line = ''
     if car_interest:
+        from .lead_cars import wish_colors
+
+        on_sale = bool(car_interest.vehicle and car_interest.vehicle.status == 'for_sale')
         if car_interest.notify_when_available:
-            state = 'нет в наличии · сообщить при наличии'
-        elif car_interest.vehicle and car_interest.vehicle.status == 'for_sale':
-            state = 'в наличии'
+            state = 'нет в нужном цвете' if on_sale else 'нет в наличии'
+            state += ' · сообщить при наличии'
         else:
-            state = 'нет в наличии'
+            state = 'в наличии' if on_sale else 'нет в наличии'
         car_line = f'<b>Интересует машина:</b> {escape(car_interest.vehicle_label)} ({state})\n'
+        colors = wish_colors(car_interest)
+        if colors:
+            car_line += f'<b>Желаемый цвет:</b> {escape(colors)}\n'
         if car_interest.comment:
             car_line += f'<b>Комментарий по машине:</b> {escape(car_interest.comment[:1000])}\n'
     return (

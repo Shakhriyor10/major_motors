@@ -1,0 +1,6 @@
+<div class="color-chips" role="group" aria-label="{{ label }}">
+  {% for key, name, swatch in options %}
+    <input type="checkbox" class="btn-check" name="{{ field }}" value="{{ key }}" id="{{ prefix }}-{{ field }}-{{ key }}" autocomplete="off"{% if key in selected %} checked{% endif %}>
+    <label class="color-chip" for="{{ prefix }}-{{ field }}-{{ key }}" data-color="{{ key }}"><span class="color-chip-dot" style="background: {{ swatch }}"></span>{{ name }}</label>
+  {% endfor %}
+</div>

@@ -55,6 +55,7 @@ from .models import (
     VehicleExpense,
     VehicleMedia,
 )
+from .colors import BODY_COLORS, BODY_LABELS, INTERIOR_COLORS, INTERIOR_LABELS, clean_keys
 from .lead_cars import (
     car_call_due_exists,
     car_waiting_exists,
@@ -63,6 +64,7 @@ from .lead_cars import (
     resolve_called,
     sync_car_interests,
     vehicle_picker_options,
+    wish_colors,
 )
 from .telegram_leads import notify_lead_saved
 
@@ -1313,6 +1315,8 @@ def lead_history(request, lead_id):
     for number, contact in enumerate(contacts, start=legacy_visits + legacy_calls + 1):
         contact.number = number
         contact.ago = describe_days_ago(contact.contacted_on, today)
+        for interest in contact.car_interests.all():
+            interest.colors_label = wish_colors(interest)
     return render(request, 'crm/_lead_history.html', {
         'lead': lead,
         'history': describe_lead_history(lead, today),
@@ -1459,6 +1463,8 @@ def leads(request, manager_id=None):
                 contact=contact,
                 employee_id=employee_id,
                 user=request.user,
+                body_colors=request.POST.getlist('car_body_colors'),
+                interior_colors=request.POST.getlist('car_interior_colors'),
             )
             notify_lead_saved(lead, contact_type, created=created, car_interest=car_interest)
         return redirect(get_return_url())
@@ -1542,6 +1548,9 @@ def leads(request, manager_id=None):
             'selected_manager': selected_manager,
             'can_rate_manager': can_rate_manager,
             'vehicle_options': vehicle_picker_options() if template_name == 'crm/leads.html' else [],
+            'body_color_options': BODY_COLORS,
+            'interior_color_options': INTERIOR_COLORS,
+            'color_labels': {'body': BODY_LABELS, 'interior': INTERIOR_LABELS},
         },
     )
 
@@ -1605,6 +1614,8 @@ def _create_vehicle_from_form(request, options_qs):
         engine_number=engine_number,
         gross_weight=to_int(request.POST.get('gross_weight')),
         description=request.POST.get('description', '').strip(),
+        body_colors=clean_keys(request.POST.getlist('body_colors'), BODY_LABELS),
+        interior_colors=clean_keys(request.POST.getlist('interior_colors'), INTERIOR_LABELS),
         status=request.POST.get('status') or Vehicle.VehicleStatus.FOR_SALE,
         acquisition_type=request.POST.get('acquisition_type') or Vehicle.AcquisitionType.PURCHASE,
         counterparty_name=request.POST.get('counterparty_name', '').strip(),
@@ -1688,6 +1699,11 @@ def _update_vehicle_from_form(request, vehicle, options_qs):
         return name in request.POST
 
     update_fields = []
+    if has_field('colors_present'):
+        # Unchecked boxes are not sent, so a marker tells "all cleared" from "not on this form".
+        vehicle.body_colors = clean_keys(request.POST.getlist('body_colors'), BODY_LABELS)
+        vehicle.interior_colors = clean_keys(request.POST.getlist('interior_colors'), INTERIOR_LABELS)
+        update_fields += ['body_colors', 'interior_colors']
     if has_field('vin'):
         vehicle.vin = request.POST.get('vin', '').strip() or None
         update_fields.append('vin')
@@ -2640,6 +2656,8 @@ def inventory(request):
             'vehicles_for_sale': Vehicle.objects.filter(status=Vehicle.VehicleStatus.FOR_SALE).count(),
             'inventory_models': inventory_models,
             'vehicles_for_unit': Vehicle.objects.order_by('name', 'model'),
+            'body_color_options': BODY_COLORS,
+            'interior_color_options': INTERIOR_COLORS,
         },
     )
 

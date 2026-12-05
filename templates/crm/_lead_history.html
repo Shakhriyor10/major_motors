@@ -44,7 +44,7 @@
             {% if contact.comment %}<div class="lead-history-comment">{{ contact.comment }}</div>{% endif %}
             {% for interest in contact.car_interests.all %}
               <div class="lead-history-comment">
-                🚗 Интересовала: <strong>{{ interest.vehicle_label }}</strong>
+                🚗 Интересовала: <strong>{{ interest.vehicle_label }}</strong>{% if interest.colors_label %}<br>🎨 Цвет: {{ interest.colors_label }}{% endif %}
                 {% if interest.notify_when_available %}
                   <br>{% if interest.resolved_at %}✅ Позвонили {{ interest.resolved_at|date:"d.m.Y" }}{% elif interest.available_since %}📞 В наличии с {{ interest.available_since|date:"d.m.Y" }} — надо позвонить{% else %}⏳ Ждёт, сообщить при наличии{% endif %}
                 {% endif %}

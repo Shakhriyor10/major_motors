@@ -470,6 +470,10 @@ class LeadCarInterest(models.Model):
     )
     vehicle_label = models.CharField(max_length=255, blank=True, verbose_name='Машина (как была выбрана)')
     notify_when_available = models.BooleanField(default=False, verbose_name='Сообщить при наличии')
+    body_colors = models.CharField(max_length=128, blank=True, verbose_name='Желаемый цвет кузова')
+    interior_colors = models.CharField(max_length=128, blank=True, verbose_name='Желаемый цвет салона')
+    # Same-name cars already on sale when the wish was saved (None for old wishes).
+    seen_vehicle_ids = models.TextField(null=True, blank=True, editable=False)
     comment = models.TextField(blank=True, verbose_name='Комментарий')
     available_vehicle = models.ForeignKey(
         'Vehicle',
@@ -575,6 +579,8 @@ class Vehicle(TimeStampedModel):
     model_year = models.PositiveIntegerField(null=True, blank=True)
     mileage = models.PositiveIntegerField(null=True, blank=True)
     color = models.CharField(max_length=64, blank=True)
+    body_colors = models.CharField(max_length=128, blank=True, verbose_name='Цвета кузова в наличии')
+    interior_colors = models.CharField(max_length=128, blank=True, verbose_name='Цвета салона в наличии')
     body_type = models.CharField(max_length=128, blank=True)
     engine_number = models.CharField(max_length=128, blank=True)
     purchase_price = models.DecimalField(max_digits=12, decimal_places=2)
@@ -621,6 +627,16 @@ class Vehicle(TimeStampedModel):
     def __str__(self):
         vin_display = self.vin or '—'
         return f'{self.name} ({vin_display})'
+
+    @property
+    def body_color_list(self):
+        from .colors import BODY_LABELS, infer_from_text, parse_keys
+        return parse_keys(self.body_colors, BODY_LABELS) or infer_from_text(self.color)
+
+    @property
+    def interior_color_list(self):
+        from .colors import INTERIOR_LABELS, parse_keys
+        return parse_keys(self.interior_colors, INTERIOR_LABELS)
 
     @property
     def engine_type_list(self):

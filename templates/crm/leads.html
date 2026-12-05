@@ -90,17 +90,28 @@
           <div class="form-text" id="leadCarStatus"></div>
         </div>
         <div class="col-12 d-none" id="leadCarUnavailable">
-          <div class="lead-car-wait">
-            <div class="fw-semibold mb-1">Этой машины сейчас нет в продаже</div>
+          <div class="lead-car-wait" id="leadCarBox">
+            <div class="row g-3 mb-2">
+              <div class="col-12 col-lg-6">
+                <label class="form-label small fw-semibold mb-1">Цвет кузова <span class="text-muted fw-normal">(необязательно)</span></label>
+                {% include 'crm/_color_chips.html' with field='car_body_colors' options=body_color_options selected='' prefix='lead' label='Желаемый цвет кузова' %}
+              </div>
+              <div class="col-12 col-lg-6">
+                <label class="form-label small fw-semibold mb-1">Цвет салона <span class="text-muted fw-normal">(необязательно)</span></label>
+                {% include 'crm/_color_chips.html' with field='car_interior_colors' options=interior_color_options selected='' prefix='lead' label='Желаемый цвет салона' %}
+              </div>
+            </div>
+            <div class="small text-muted mb-2" id="leadCarStock"></div>
+            <div class="fw-semibold mb-1 d-none" id="leadCarWaitTitle"></div>
             <div class="small mb-2 d-none" id="leadCarTwin"></div>
-            <div class="form-check form-switch mb-2">
+            <div class="form-check form-switch mb-2 d-none" id="leadCarNotifyRow">
               <input class="form-check-input" type="checkbox" role="switch" name="car_notify" value="1" id="leadCarNotify" checked>
               <label class="form-check-label" for="leadCarNotify">
-                🔔 <strong>Сообщить при наличии</strong> — когда машина появится в продаже, бот напишет в группу, что этому клиенту надо позвонить
+                🔔 <strong>Сообщить при наличии</strong> — когда такая машина появится в продаже, бот напишет в группу, что этому клиенту надо позвонить
               </label>
             </div>
             <label class="form-label small mb-1" for="leadCarComment">Комментарий по машине</label>
-            <textarea name="car_comment" id="leadCarComment" class="form-control" rows="2" placeholder="Например: нужен белый цвет, готов взять в кредит, бюджет до 300 млн"></textarea>
+            <textarea name="car_comment" id="leadCarComment" class="form-control" rows="2" placeholder="Например: готов взять в кредит, бюджет до 300 млн"></textarea>
           </div>
         </div>
         <div class="col-12">
@@ -637,6 +648,10 @@
       background: #fd7e14;
       color: #fff;
     }
+    .lead-car-wait.is-ok {
+      border-color: #dee2e6;
+      background: #f8f9fa;
+    }
     .lead-car-wait {
       border: 1px solid #ffe69c;
       background: #fff8e1;
@@ -648,6 +663,7 @@
 
 {% block extra_scripts %}
   {{ vehicle_options|json_script:"lead-vehicle-options" }}
+  {{ color_labels|json_script:"lead-color-labels" }}
   <script>
     (() => {
       const picker = document.getElementById('leadCarPicker');
@@ -719,27 +735,102 @@
         search.setAttribute('aria-expanded', 'false');
       };
 
+      const colorLabels = JSON.parse(document.getElementById('lead-color-labels').textContent);
+      const waitTitle = document.getElementById('leadCarWaitTitle');
+      const notifyRow = document.getElementById('leadCarNotifyRow');
+      const stockLine = document.getElementById('leadCarStock');
+      const box = document.getElementById('leadCarBox');
+      let lastMode = null;
+
+      const checkedKeys = (field) => [...document.querySelectorAll(`#leadForm input[name="${field}"]:checked`)].map((input) => input.value);
+      const colorText = (keys, part) => keys.map((key) => (colorLabels[part][key] || key).toLowerCase()).join('/');
+      const describeColors = (body, interior) => [
+        body.length ? `кузов ${colorText(body, 'body')}` : '',
+        interior.length ? `салон ${colorText(interior, 'interior')}` : '',
+      ].filter(Boolean).join(' · ');
+      // Same rule as the server: 'yes', 'no', or 'unknown' when the card has no colour.
+      const colorMatch = (vehicle, body, interior) => {
+        const results = [[body, vehicle.body], [interior, vehicle.interior]].map(([wanted, have]) => {
+          if (!wanted.length) return 'yes';
+          if (!have.length) return 'unknown';
+          return wanted.some((key) => have.includes(key)) ? 'yes' : 'no';
+        });
+        if (results.includes('no')) return 'no';
+        return results.includes('unknown') ? 'unknown' : 'yes';
+      };
+
+      const markChips = (field, part, candidates) => {
+        const known = candidates.filter((vehicle) => vehicle[part].length);
+        const inStock = new Set(known.flatMap((vehicle) => vehicle[part]));
+        document.querySelectorAll(`#leadForm input[name="${field}"]`).forEach((input) => {
+          const chip = input.nextElementSibling;
+          const missing = known.length > 0 && !inStock.has(input.value);
+          chip.classList.toggle('is-missing', missing);
+          chip.title = missing ? 'Сейчас нет в наличии' : (known.length ? 'Есть в наличии' : '');
+        });
+      };
+
       const showState = (vehicle) => {
         clearButton.classList.toggle('d-none', !vehicle);
         if (!vehicle) {
           status.textContent = '';
           waitBlock.classList.add('d-none');
+          lastMode = null;
           return;
         }
+        waitBlock.classList.remove('d-none');
+        const body = checkedKeys('car_body_colors');
+        const interior = checkedKeys('car_interior_colors');
+        const candidates = vehicles.filter((item) => item.available && item.name_key === vehicle.name_key);
+        markChips('car_body_colors', 'body', candidates);
+        markChips('car_interior_colors', 'interior', candidates);
+        const stock = candidates.map((item) => describeColors(item.body, item.interior) || 'цвет не указан');
+        stockLine.textContent = candidates.length
+          ? `В продаже сейчас ${candidates.length} шт.: ${[...new Set(stock)].join('; ')}`
+          : '';
+
+        const ranked = [...candidates].sort((a, b) => (a.id === vehicle.id ? -1 : b.id === vehicle.id ? 1 : 0));
+        const yes = ranked.find((item) => colorMatch(item, body, interior) === 'yes');
+        const unknown = ranked.find((item) => colorMatch(item, body, interior) === 'unknown');
+        const wish = describeColors(body, interior);
+        let mode;
+        let title = '';
+        if (yes && yes.id === vehicle.id) {
+          mode = 'ok';
+        } else if (yes) {
+          mode = 'twin';
+        } else if (unknown) {
+          mode = 'unknown';
+          title = `⚠️ У этой машины в карточке не указан цвет — уточните, есть ли ${wish}`;
+        } else {
+          mode = 'wait';
+          title = vehicle.available || candidates.length
+            ? `Такая машина есть, но не в нужном цвете (${wish})`
+            : 'Этой машины сейчас нет в продаже';
+        }
+
         status.innerHTML = vehicle.available
           ? `<span class="text-success">● В продаже</span> · ${escapeHtml(vehicle.price || 'цена не указана')}`
           : `<span class="text-secondary">● ${escapeHtml(vehicle.status)}</span> · ${escapeHtml(vehicle.price || 'цена не указана')}`;
-        waitBlock.classList.toggle('d-none', vehicle.available);
-        if (!vehicle.available) {
-          notifyInput.checked = true;
-          const twin = vehicle.twin_id ? byId.get(String(vehicle.twin_id)) : null;
-          twinHint.classList.toggle('d-none', !twin);
-          if (twin) {
-            twinHint.innerHTML = `💡 Такая же модель есть в продаже: <strong>${escapeHtml(twin.name)}</strong> — ${escapeHtml(twin.price || 'цена не указана')}
-              <button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-twin-id="${twin.id}">выбрать её</button>`;
-          }
+        waitTitle.textContent = title;
+        waitTitle.classList.toggle('d-none', !title);
+        twinHint.classList.toggle('d-none', mode !== 'twin');
+        if (mode === 'twin') {
+          twinHint.innerHTML = `💡 ${wish ? `В нужном цвете (${escapeHtml(wish)})` : 'Такая же модель'} есть в продаже: <strong>${escapeHtml(yes.name)}</strong> — ${escapeHtml(yes.price || 'цена не указана')}
+            <button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-twin-id="${yes.id}">выбрать её</button>`;
         }
+        const canNotify = mode === 'wait' || mode === 'unknown';
+        notifyRow.classList.toggle('d-none', !canNotify);
+        notifyInput.disabled = !canNotify;
+        // Switch on by default when the car is surely missing; leave it to the manager when unsure.
+        if (mode !== lastMode && canNotify) notifyInput.checked = mode === 'wait';
+        box.classList.toggle('is-ok', !canNotify);
+        lastMode = mode;
       };
+
+      document.querySelectorAll('#leadForm input[name="car_body_colors"], #leadForm input[name="car_interior_colors"]').forEach((input) => {
+        input.addEventListener('change', () => showState(byId.get(hiddenId.value) || null));
+      });
 
       const choose = (vehicle) => {
         hiddenId.value = vehicle ? vehicle.id : '';
@@ -793,6 +884,7 @@
       clearButton.addEventListener('click', () => {
         choose(null);
         commentInput.value = '';
+        document.querySelectorAll('#leadForm input[name="car_body_colors"], #leadForm input[name="car_interior_colors"]').forEach((input) => { input.checked = false; });
         search.focus();
       });
       twinHint.addEventListener('click', (event) => {

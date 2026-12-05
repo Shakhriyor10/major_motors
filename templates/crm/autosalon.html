@@ -145,6 +145,19 @@
               <label for="gross_weight" class="form-label">Полная масса (кг)</label>
               <input id="gross_weight" name="gross_weight" type="number" min="0" step="1" class="form-control" placeholder="Необязательно">
             </div>
+            <div class="col-12">
+              <input type="hidden" name="colors_present" value="1">
+              <div class="row g-3">
+                <div class="col-12 col-lg-6">
+                  <label class="form-label">Цвет кузова <span class="text-muted fw-normal small">(можно несколько — какие есть в наличии)</span></label>
+                  {% include 'crm/_color_chips.html' with field='body_colors' options=body_color_options selected='' prefix='create' label='Цвет кузова' %}
+                </div>
+                <div class="col-12 col-lg-6">
+                  <label class="form-label">Цвет салона <span class="text-muted fw-normal small">(необязательно)</span></label>
+                  {% include 'crm/_color_chips.html' with field='interior_colors' options=interior_color_options selected='' prefix='create' label='Цвет салона' %}
+                </div>
+              </div>
+            </div>
             <div class="col-12 col-md-6 col-lg-4">
               <label for="status" class="form-label">Статус</label>
               <select id="status" name="status" class="form-select">
@@ -499,8 +512,21 @@
                       <input id="edit-model-year-{{ vehicle.id }}" name="model_year" type="number" min="1900" step="1" class="form-control" value="{{ vehicle.model_year|default:'' }}">
                     </div>
                     <div class="col-12 col-md-6 col-lg-4">
-                      <label class="form-label" for="edit-color-{{ vehicle.id }}">Цвет</label>
+                      <label class="form-label" for="edit-color-{{ vehicle.id }}">Цвет (для документов)</label>
                       <input id="edit-color-{{ vehicle.id }}" name="color" type="text" class="form-control" value="{{ vehicle.color }}">
+                    </div>
+                    <div class="col-12">
+                      <input type="hidden" name="colors_present" value="1">
+                      <div class="row g-3">
+                        <div class="col-12 col-lg-6">
+                          <label class="form-label">Цвет кузова в наличии <span class="text-muted fw-normal small">(можно несколько)</span></label>
+                          {% include 'crm/_color_chips.html' with field='body_colors' options=body_color_options selected=vehicle.body_color_list prefix=vehicle.id label='Цвет кузова' %}
+                        </div>
+                        <div class="col-12 col-lg-6">
+                          <label class="form-label">Цвет салона в наличии <span class="text-muted fw-normal small">(необязательно)</span></label>
+                          {% include 'crm/_color_chips.html' with field='interior_colors' options=interior_color_options selected=vehicle.interior_color_list prefix=vehicle.id label='Цвет салона' %}
+                        </div>
+                      </div>
                     </div>
                     <div class="col-12 col-md-6 col-lg-4">
                       <label class="form-label" for="edit-body-type-{{ vehicle.id }}">Тип кузова</label>
