@@ -15,17 +15,18 @@ class Command(BaseCommand):
 
     async def _run(self):
         from aiogram import Bot, Dispatcher
-        from crm.telegram_bot import reminder_loop, router
+        from crm.telegram_bot import meta_leads_loop, reminder_loop, router
 
         bot = Bot(token=settings.TELEGRAM_BOT_TOKEN)
         dispatcher = Dispatcher()
         dispatcher.include_router(router)
-        reminder_task = asyncio.create_task(reminder_loop(bot))
+        tasks = [asyncio.create_task(reminder_loop(bot)), asyncio.create_task(meta_leads_loop())]
         self.stdout.write(self.style.SUCCESS('Telegram bot started'))
         try:
             await dispatcher.start_polling(bot)
         finally:
-            reminder_task.cancel()
-            with suppress(asyncio.CancelledError):
-                await reminder_task
+            for task in tasks:
+                task.cancel()
+                with suppress(asyncio.CancelledError):
+                    await task
             await bot.session.close()

@@ -165,7 +165,7 @@ TELEGRAM_REMINDER_HOUR = int(os.environ.get('TELEGRAM_REMINDER_HOUR', '9') or 9)
 META_VERIFY_TOKEN = os.environ.get('META_VERIFY_TOKEN', '').strip()
 META_APP_SECRET = os.environ.get('META_APP_SECRET', '').strip()
 META_PAGE_ACCESS_TOKEN = os.environ.get('META_PAGE_ACCESS_TOKEN', '').strip()
-META_GRAPH_VERSION = os.environ.get('META_GRAPH_VERSION', 'v21.0').strip() or 'v21.0'
+META_GRAPH_VERSION = os.environ.get('META_GRAPH_VERSION', 'v27.0').strip() or 'v27.0'
 # Any other service (Make, Zapier, a site form) posts to /webhooks/leads/<LEADS_WEBHOOK_TOKEN>/.
 LEADS_WEBHOOK_TOKEN = os.environ.get('LEADS_WEBHOOK_TOKEN', '').strip()
 TELEGRAM_ALLOWED_USER_IDS = {

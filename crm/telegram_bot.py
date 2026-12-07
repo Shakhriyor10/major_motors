@@ -154,6 +154,20 @@ async def reminder_loop(bot):
         await asyncio.sleep(60)
 
 
+async def meta_leads_loop():
+    """Pull Instagram/Facebook form leads every minute, in case Meta does not call the webhook."""
+    from .lead_intake import poll_meta_leads
+
+    while True:
+        try:
+            await sync_to_async(poll_meta_leads, thread_sensitive=True)()
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            logger.exception('Meta lead polling failed')
+        await asyncio.sleep(60)
+
+
 def _keyboard(page, total):
     buttons = []
     if page > 0:

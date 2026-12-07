@@ -3,6 +3,7 @@
 Two entry points:
 - /webhooks/meta/ — Meta Lead Ads (instant forms in Instagram and Facebook ads).
   Meta sends only the lead id; the answers are fetched from the Graph API with the page token.
+  As a backup the Telegram bot process also pulls new form leads every minute (poll_meta_leads).
 - /webhooks/leads/<token>/ — any other service (Make, Zapier, a site form) posts name and phone.
 
 Each request becomes an "Онлайн-заявка" contact of the lead with the same phone (or a new lead),
@@ -16,6 +17,7 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import timedelta
 
 from django.conf import settings
 from django.db import transaction
@@ -232,16 +234,23 @@ def meta_lead_to_request(data):
     return {'name': name, 'phone': phone, 'source': source, 'detail': detail, 'comment': '\n'.join(extra)}
 
 
-def handle_meta_leadgen(leadgen_id):
+_failed_meta_leads = set()
+
+
+def handle_meta_leadgen(leadgen_id, data=None):
+    """Save one Meta lead; data is the Graph lead object when the caller already has it."""
     external_id = f'meta:{leadgen_id}'
-    if LeadContact.objects.filter(external_id=external_id).exists():
+    if leadgen_id in _failed_meta_leads or LeadContact.objects.filter(external_id=external_id).exists():
         return
     try:
-        data = fetch_meta_lead(leadgen_id)
+        if data is None:
+            data = fetch_meta_lead(leadgen_id)
         request_data = meta_lead_to_request(data)
         lead, created, contact = save_incoming_lead(external_id=external_id, **request_data)
     except Exception as error:  # noqa: BLE001 — the group must learn about a lost request
         logger.exception('Could not save Meta lead %s', leadgen_id)
+        # Polling sees the same lead every minute: alert about it once per process.
+        _failed_meta_leads.add(leadgen_id)
         notify_text(
             '⚠️ <b>Пришла заявка из рекламы Instagram/Facebook, но CRM не смогла её сохранить.</b>\n'
             f'ID заявки: {leadgen_id}\nОшибка: {type(error).__name__}\n'
@@ -249,6 +258,44 @@ def handle_meta_leadgen(leadgen_id):
         )
         return
     _deliver(lead, created, contact, request_data['source'], request_data['detail'], request_data['comment'])
+
+
+META_POLL_LOOKBACK = timedelta(days=3)
+
+
+def _form_leads(form_id, since):
+    params = {
+        'limit': 100,
+        'filtering': json.dumps([
+            {'field': 'time_created', 'operator': 'GREATER_THAN', 'value': int(since.timestamp())},
+        ]),
+    }
+    full = 'id,created_time,field_data,platform,ad_name,adset_name,campaign_name'
+    try:
+        return _graph_get(f'{form_id}/leads', {**params, 'fields': full}).get('data') or []
+    except urllib.error.HTTPError as error:
+        if error.code != 400:
+            raise
+    return _graph_get(f'{form_id}/leads', {**params, 'fields': 'id,created_time,field_data,platform'}).get('data') or []
+
+
+def poll_meta_leads():
+    """Pull recent instant-form leads of the page; already saved ones are skipped.
+
+    Meta does not always deliver the leadgen webhook, so the bot runs this every minute.
+    Returns how many leads were looked at.
+    """
+    if not settings.META_PAGE_ACCESS_TOKEN:
+        return 0
+    since = timezone.now() - META_POLL_LOOKBACK
+    # With a page token, "me" is the page itself.
+    forms = _graph_get('me/leadgen_forms', {'fields': 'id', 'limit': 100}).get('data') or []
+    seen = 0
+    for form in forms:
+        for item in _form_leads(form['id'], since):
+            seen += 1
+            handle_meta_leadgen(str(item['id']), data=item)
+    return seen
 
 
 @csrf_exempt
