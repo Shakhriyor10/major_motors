@@ -30,6 +30,18 @@ DEBUG = False
 
 ALLOWED_HOSTS = ["*"]
 
+# nginx terminates HTTPS for major-motors-sam.uz and passes the scheme in X-Forwarded-Proto,
+# so Django knows the request is secure and accepts form posts from the https:// pages.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        'CSRF_TRUSTED_ORIGINS',
+        'https://major-motors-sam.uz,https://www.major-motors-sam.uz',
+    ).split(',')
+    if origin.strip()
+]
+
 
 # Application definition
 
