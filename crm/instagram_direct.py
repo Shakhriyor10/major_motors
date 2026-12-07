@@ -1,7 +1,12 @@
-"""Instagram Direct inside the CRM (Instagram API with Instagram Login).
+"""Instagram Direct inside the CRM.
+
+Two ways to connect, the first one configured wins:
+- Instagram Login: INSTAGRAM_ACCESS_TOKEN, calls go to graph.instagram.com, the token is refreshed weekly.
+- The Facebook page linked to the Instagram account: META_PAGE_ACCESS_TOKEN (with instagram_basic and
+  instagram_manage_messages), calls go to graph.facebook.com; the page token does not expire.
 
 - Meta posts every Direct event to /webhooks/meta/ (object "instagram"); handle_instagram_webhook saves it.
-- Managers read and answer on /direct/; answers go out through graph.instagram.com/<version>/me/messages.
+- Managers read and answer on /direct/; answers go out through <host>/<version>/me/messages.
 - A phone number written in the chat turns the person into a lead with the Instagram source.
 - The salon's token lives in InstagramAccount and is refreshed by the bot every week (tokens last 60 days).
 """
@@ -49,9 +54,12 @@ def _version():
     return settings.INSTAGRAM_GRAPH_VERSION
 
 
-def _request(method, path, token, params=None, body=None, timeout=10):
-    """Call graph.instagram.com; the token goes in a header so it never shows up in URLs or logs."""
-    url = f'https://graph.instagram.com/{_version()}/{path.lstrip("/")}'
+def _request(method, path, token, params=None, body=None, timeout=10, via_page=False):
+    """Call the Graph API; the token goes in a header so it never shows up in URLs or logs."""
+    if via_page:
+        url = f'https://graph.facebook.com/{settings.META_GRAPH_VERSION}/{path.lstrip("/")}'
+    else:
+        url = f'https://graph.instagram.com/{_version()}/{path.lstrip("/")}'
     if params:
         url += '?' + urllib.parse.urlencode(params)
     data = None
@@ -81,23 +89,49 @@ def _token_sha(token):
     return hashlib.sha256(token.encode()).hexdigest()
 
 
+def _env_token():
+    """(token, via_page) from .env: Instagram Login first, then the Facebook page token."""
+    if settings.INSTAGRAM_ACCESS_TOKEN:
+        return settings.INSTAGRAM_ACCESS_TOKEN, False
+    if settings.META_PAGE_ACCESS_TOKEN:
+        return settings.META_PAGE_ACCESS_TOKEN, True
+    return '', False
+
+
+def _load_profile(token, via_page):
+    if via_page:
+        page = _request(
+            'GET', 'me', token, {'fields': 'instagram_business_account{id,username,name,profile_picture_url}'},
+            via_page=True,
+        )
+        me = page.get('instagram_business_account') or {}
+        if not me.get('id'):
+            raise InstagramError(
+                'К странице Facebook не привязан Instagram, или у токена страницы нет разрешения instagram_basic.'
+            )
+        return str(me['id']), me
+    me = _request('GET', 'me', token, {'fields': 'user_id,username,name,profile_picture_url'})
+    ig_user_id = str(me.get('user_id') or me.get('id') or '')
+    if not ig_user_id:
+        raise InstagramError('Instagram не вернул ID аккаунта')
+    return ig_user_id, me
+
+
 def get_account():
-    """The connected account; picks up a new token put in INSTAGRAM_ACCESS_TOKEN."""
-    env_token = settings.INSTAGRAM_ACCESS_TOKEN
+    """The connected account; picks up a new token put in .env."""
+    token, via_page = _env_token()
     account = InstagramAccount.objects.order_by('-updated_at').first()
-    if env_token and (account is None or account.env_token_sha != _token_sha(env_token)):
-        me = _request('GET', 'me', env_token, {'fields': 'user_id,username,name,profile_picture_url'})
-        ig_user_id = str(me.get('user_id') or me.get('id') or '')
-        if not ig_user_id:
-            raise InstagramError('Instagram не вернул ID аккаунта')
+    if token and (account is None or account.env_token_sha != _token_sha(token)):
+        ig_user_id, me = _load_profile(token, via_page)
         account, _ = InstagramAccount.objects.update_or_create(
             ig_user_id=ig_user_id,
             defaults={
                 'username': me.get('username') or '',
                 'name': me.get('name') or '',
                 'profile_pic': me.get('profile_picture_url') or '',
-                'access_token': env_token,
-                'env_token_sha': _token_sha(env_token),
+                'access_token': token,
+                'env_token_sha': _token_sha(token),
+                'via_page': via_page,
                 'token_refreshed_at': timezone.now(),
             },
         )
@@ -105,13 +139,20 @@ def get_account():
     return account
 
 
+def _api(account, method, path, params=None, body=None, timeout=10):
+    return _request(method, path, account.access_token, params, body, timeout, via_page=account.via_page)
+
+
 def is_configured():
-    return bool(settings.INSTAGRAM_ACCESS_TOKEN or InstagramAccount.objects.exists())
+    return bool(_env_token()[0] or InstagramAccount.objects.exists())
 
 
 def refresh_token_if_needed():
+    """Instagram Login tokens live 60 days; page tokens do not expire."""
+    if not settings.INSTAGRAM_ACCESS_TOKEN:
+        return False
     account = get_account()
-    if account is None or timezone.now() - account.token_refreshed_at < TOKEN_REFRESH_EVERY:
+    if account is None or account.via_page or timezone.now() - account.token_refreshed_at < TOKEN_REFRESH_EVERY:
         return False
     url = 'https://graph.instagram.com/refresh_access_token?' + urllib.parse.urlencode(
         {'grant_type': 'ig_refresh_token', 'access_token': account.access_token}
@@ -135,11 +176,11 @@ def update_profile(conversation, force=False):
         timezone.now() - conversation.profile_fetched_at < PROFILE_REFRESH_EVERY
     ):
         return
-    account = get_account()
-    if account is None:
-        return
     try:
-        info = _request('GET', conversation.igsid, account.access_token, {'fields': 'name,username,profile_pic'}, timeout=5)
+        account = get_account()
+        if account is None:
+            return
+        info = _api(account, 'GET', conversation.igsid, {'fields': 'name,username,profile_pic'}, timeout=5)
     except InstagramError as error:
         logger.info('Instagram profile %s not loaded: %s', conversation.igsid, error)
         info = {}
@@ -387,8 +428,8 @@ def _send(conversation, message_body, user, text='', attachments=None):
         raise InstagramError('Instagram не подключён')
     if not can_reply(conversation):
         raise InstagramError('Прошло больше 24 часов после последнего сообщения клиента — ответьте из приложения Instagram.')
-    result = _request(
-        'POST', 'me/messages', account.access_token,
+    result = _api(
+        account, 'POST', 'me/messages',
         body={'recipient': {'id': conversation.igsid}, 'message': message_body},
         timeout=15,
     )
@@ -425,13 +466,13 @@ def mark_seen(conversation):
     if account is None or not can_reply(conversation):
         return
 
-    def run(token, igsid):
+    def run(account, igsid):
         try:
-            _request('POST', 'me/messages', token, body={'recipient': {'id': igsid}, 'sender_action': 'mark_seen'}, timeout=5)
+            _api(account, 'POST', 'me/messages', body={'recipient': {'id': igsid}, 'sender_action': 'mark_seen'}, timeout=5)
         except InstagramError:
             pass
 
-    _in_background(run, account.access_token, conversation.igsid)
+    _in_background(run, account, conversation.igsid)
 
 
 # --- History --------------------------------------------------------------------------------
@@ -444,10 +485,10 @@ def sync_history(conversations=50, messages=30):
     message_fields = f'messages.limit({messages}){{id,created_time,from,to,message,attachments}}'
     params = {'platform': 'instagram', 'limit': conversations, 'fields': f'id,updated_time,participants,{message_fields}'}
     try:
-        data = _request('GET', 'me/conversations', account.access_token, params, timeout=30)
+        data = _api(account, 'GET', 'me/conversations', params, timeout=30)
     except InstagramError:
         params['fields'] = f'id,updated_time,participants,messages.limit({messages}){{id,created_time,from,to,message}}'
-        data = _request('GET', 'me/conversations', account.access_token, params, timeout=30)
+        data = _api(account, 'GET', 'me/conversations', params, timeout=30)
     business_ids = {account.ig_user_id}
     chats = saved = 0
     for chat in data.get('data') or []:

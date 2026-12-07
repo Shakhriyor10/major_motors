@@ -1355,15 +1355,18 @@ class ServiceItem(TimeStampedModel):
 
 
 class InstagramAccount(models.Model):
-    """The salon's Instagram account connected with Instagram Login; its token is refreshed by the bot."""
+    """The salon's Instagram account for Direct in the CRM."""
 
     ig_user_id = models.CharField(max_length=64, unique=True, verbose_name='ID Instagram')
     username = models.CharField(max_length=128, blank=True)
     name = models.CharField(max_length=255, blank=True)
     profile_pic = models.URLField(max_length=1000, blank=True)
     access_token = models.TextField(verbose_name='Токен')
-    # Hash of INSTAGRAM_ACCESS_TOKEN this row came from: a new token in .env replaces it.
+    # Hash of the .env token this row came from: a new token in .env replaces it.
     env_token_sha = models.CharField(max_length=64, blank=True)
+    # True: connected through the Facebook page (page token, graph.facebook.com);
+    # False: Instagram Login (Instagram user token, graph.instagram.com).
+    via_page = models.BooleanField(default=False)
     token_refreshed_at = models.DateTimeField(default=timezone.now)
     updated_at = models.DateTimeField(auto_now=True)
 
