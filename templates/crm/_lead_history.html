@@ -31,14 +31,14 @@
           <div class="lead-history-body">
             <div class="lead-history-head">
               <span class="fw-semibold">{{ contact.number }}-е обращение</span>
-              <span class="lead-history-type">{% if contact.contact_type == 'call' %}📞 Звонок{% else %}🏢 Посещение салона{% endif %}</span>
+              <span class="lead-history-type">{% if contact.contact_type == 'call' %}📞 Звонок{% elif contact.contact_type == 'request' %}{{ contact.source_label|default:"📥" }} — онлайн-заявка{% else %}🏢 Посещение салона{% endif %}</span>
             </div>
             <div class="small">
               <strong>{{ contact.contacted_on|date:"d.m.Y" }}</strong>
               {% if contact.ago %}<span class="text-muted">· {{ contact.ago }}</span>{% endif %}
             </div>
             <div class="small text-muted">
-              Кто обслужил: {{ contact.employee|default:"не указан" }}{% if contact.manager_rating %} · оценка {{ contact.manager_rating }}/10{% endif %}
+              {% if contact.contact_type == 'request' %}Заявка пришла автоматически из рекламы{% else %}Кто обслужил: {{ contact.employee|default:"не указан" }}{% endif %}{% if contact.manager_rating %} · оценка {{ contact.manager_rating }}/10{% endif %}
               {% if contact.next_action_date %}<br>Следующая дата: {{ contact.next_action_date|date:"d.m.Y" }}{% endif %}
             </div>
             {% if contact.comment %}<div class="lead-history-comment">{{ contact.comment }}</div>{% endif %}

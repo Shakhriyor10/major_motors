@@ -10,7 +10,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
-from django.db.models import Avg, Case, Count, F, IntegerField, Prefetch, Q, Sum, Value, When
+from django.db.models import Avg, BooleanField, Case, Count, F, IntegerField, Prefetch, Q, Sum, Value, When
 from django.db.models.functions import Coalesce, Greatest
 from django.http import HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -56,6 +56,7 @@ from .models import (
     VehicleMedia,
 )
 from .colors import BODY_COLORS, BODY_LABELS, INTERIOR_COLORS, INTERIOR_LABELS, clean_keys
+from .lead_intake import source_label
 from .lead_cars import (
     car_call_due_exists,
     car_waiting_exists,
@@ -1184,6 +1185,8 @@ LEAD_PERIOD_FILTERS = {
     'overdue_old': 'Давно просроченные',
     'car_ready': 'Машина в наличии — позвонить',
     'car_waiting': 'Ждут машину',
+    'online_new': 'Новые заявки — позвонить',
+    'online': 'Из рекламы',
 }
 LEAD_RECENT_OVERDUE_DAYS = 3
 LEAD_FRESH_DAYS = 3
@@ -1201,6 +1204,8 @@ def lead_period_conditions(today):
         'overdue_old': Q(next_action_date__lt=today - timedelta(days=LEAD_RECENT_OVERDUE_DAYS)) & ~fresh,
         'car_ready': Q(car_call_due=True),
         'car_waiting': Q(car_waiting=True),
+        'online_new': Q(online_new=True),
+        'online': ~Q(source=''),
     }
 
 
@@ -1221,6 +1226,15 @@ def annotate_lead_priority(queryset, today):
         ),
         car_call_due=car_call_due_exists(),
         car_waiting=car_waiting_exists(),
+        # Came from an ad form and nobody has called or met the client yet.
+        online_new=Case(
+            When(
+                ~Q(source='') & Q(call_count=0, visit_count=0) & ~Q(status=LeadEntry.Status.CLOSED),
+                then=Value(True),
+            ),
+            default=Value(False),
+            output_field=BooleanField(),
+        ),
     )
     conditions = lead_period_conditions(today)
     queryset = queryset.annotate(
@@ -1318,13 +1332,14 @@ def lead_history(request, lead_id):
     today = timezone.localdate()
     contacts = list(lead.contacts.select_related('employee').prefetch_related('car_interests'))
     recorded_visits = sum(1 for c in contacts if c.contact_type == LeadContact.ContactType.VISIT)
-    recorded_calls = len(contacts) - recorded_visits
+    recorded_calls = sum(1 for c in contacts if c.contact_type == LeadContact.ContactType.CALL)
     # Leads added before the history existed only have counters and last dates.
     legacy_visits = max((lead.visit_count or 0) - recorded_visits, 0)
     legacy_calls = max((lead.call_count or 0) - recorded_calls, 0)
     for number, contact in enumerate(contacts, start=legacy_visits + legacy_calls + 1):
         contact.number = number
         contact.ago = describe_days_ago(contact.contacted_on, today)
+        contact.source_label = source_label(contact.source)
         for interest in contact.car_interests.all():
             interest.colors_label = wish_colors(interest)
     return render(request, 'crm/_lead_history.html', {
@@ -1509,7 +1524,7 @@ def leads(request, manager_id=None):
     today = timezone.localdate()
     leads_qs = annotate_lead_priority(leads_qs, today)
     period_conditions = lead_period_conditions(today)
-    car_period_keys = ('car_ready', 'car_waiting')
+    car_period_keys = ('car_ready', 'car_waiting', 'online_new')
     period_counts = leads_qs.aggregate(
         all=Count('id'),
         **{
@@ -1532,6 +1547,7 @@ def leads(request, manager_id=None):
     else:
         leads_qs = leads_qs.order_by(
             F('car_call_due').desc(),
+            F('online_new').desc(),
             'priority',
             F('date_key_desc').desc(nulls_last=True),
             F('date_key_asc').asc(nulls_last=True),
@@ -1546,6 +1562,7 @@ def leads(request, manager_id=None):
         lead.history = describe_lead_history(lead, today)
         lead.cars = describe_lead_cars(lead)
         lead.tel_href = phone_tel_href(lead.phone)
+        lead.source_label = source_label(lead.source)
 
     template_name = 'crm/_leads_results.html' if request.headers.get('x-requested-with') == 'XMLHttpRequest' else 'crm/leads.html'
     return render(

@@ -234,16 +234,18 @@ class LeadEntryAdmin(admin.ModelAdmin):
         'last_call_at',
         'call_count',
         'status',
+        'source',
         'employee',
         'next_action_date',
     )
-    list_filter = ('status', 'employee', 'next_action_date')
+    list_filter = ('status', 'source', 'employee', 'next_action_date')
     search_fields = ('name', 'phone')
     ordering = ('next_action_date', '-updated_at')
     date_hierarchy = 'next_action_date'
     readonly_fields = ('next_action_notified_date', 'created_at', 'updated_at')
     fieldsets = (
         ('Клиент', {'fields': ('name', 'phone', 'employee', 'manager_rating', 'status')}),
+        ('Источник', {'fields': ('source', 'source_detail')}),
         ('Следующее действие', {'fields': ('next_action_date', 'next_action_notified_date')}),
         ('История обращений', {'fields': (('visit_date', 'visit_count'), ('last_call_at', 'call_count'))}),
         ('Комментарий', {'fields': ('comment',)}),
@@ -464,8 +466,8 @@ class ManagerRatingAdmin(admin.ModelAdmin):
 
 @admin.register(models.LeadContact)
 class LeadContactAdmin(admin.ModelAdmin):
-    list_display = ('lead', 'contact_type', 'contacted_on', 'employee', 'manager_rating')
-    list_filter = ('contact_type', 'contacted_on', 'employee')
+    list_display = ('lead', 'contact_type', 'source', 'contacted_on', 'employee', 'manager_rating')
+    list_filter = ('contact_type', 'source', 'contacted_on', 'employee')
     search_fields = ('lead__name', 'lead__phone', 'comment')
     raw_id_fields = ('lead',)
 

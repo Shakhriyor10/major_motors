@@ -1,13 +1,13 @@
       <div class="lead-period-chips d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Быстрый фильтр лидов">
         {% for key, label, count in period_options %}
-          {% if count or period_filter == key or key != 'car_ready' and key != 'car_waiting' %}
+          {% if count or period_filter == key or key == 'all' or key == 'urgent' or key == 'fresh' or key == 'soon' or key == 'overdue_old' %}
           <button
             type="button"
             class="btn btn-sm lead-period-chip lead-period-{{ key }} {% if period_filter == key %}active{% endif %}"
             data-period="{{ key }}"
             aria-pressed="{% if period_filter == key %}true{% else %}false{% endif %}"
           >
-            {% if key == 'car_ready' %}🚗 {% elif key == 'car_waiting' %}⏳ {% endif %}{{ label }} <span class="lead-period-count">{{ count }}</span>
+            {% if key == 'car_ready' %}🚗 {% elif key == 'car_waiting' %}⏳ {% elif key == 'online_new' %}🔥 {% elif key == 'online' %}📸 {% endif %}{{ label }} <span class="lead-period-count">{{ count }}</span>
           </button>
           {% endif %}
         {% endfor %}
@@ -32,7 +32,7 @@
           <tbody id="leadsTableBody">
             {% for lead in leads %}
               <tr
-                class="lead-row{% if lead.cars.need_call %} lead-row-car-ready{% elif lead.due and lead.priority != 1 %} lead-row-{{ lead.due.tone }}{% endif %}"
+                class="lead-row{% if lead.cars.need_call %} lead-row-car-ready{% elif lead.online_new %} lead-row-online-new{% elif lead.due and lead.priority != 1 %} lead-row-{{ lead.due.tone }}{% endif %}"
                 data-lead-id="{{ lead.id }}"
                 data-lead-name="{{ lead.name|escape }}"
                 data-lead-phone="{{ lead.phone|escape }}"
@@ -44,6 +44,12 @@
               >
                 <td class="lead-name-cell">
                   <span class="lead-name">{{ lead.name }}</span>
+                  {% if lead.online_new %}
+                    <div class="lead-online-alert" title="Заявка пришла сама из рекламы. Когда позвоните — внесите звонок через форму «Добавить лид» с этим номером.">🔥 <strong>Новая заявка</strong> — позвонить</div>
+                  {% endif %}
+                  {% if lead.source_label %}
+                    <span class="lead-tags"><span class="lead-tag lead-tag-source lead-tag-source-{{ lead.source }}" title="Источник: {{ lead.get_source_display }}{% if lead.source_detail %} · {{ lead.source_detail }}{% endif %}">{{ lead.source_label }}{% if lead.source_detail %} · {{ lead.source_detail|truncatechars:32 }}{% endif %}</span></span>
+                  {% endif %}
                   {% for interest in lead.cars.need_call %}
                     <div class="lead-car-alert">
                       <span>📞 <strong>Позвонить!</strong> {{ interest.available_vehicle.name|default:interest.vehicle_label }}{% if interest.colors_label %} ({{ interest.colors_label }}){% endif %} в наличии{% if interest.available_vehicle %} · {{ interest.available_vehicle_price }}{% endif %}</span>

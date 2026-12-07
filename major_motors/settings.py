@@ -148,6 +148,14 @@ TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
 TELEGRAM_LEADS_CHAT_ID = os.environ.get('TELEGRAM_LEADS_CHAT_ID', '').strip()
 # Date reminders ('Дата покупки или повторного звонка') are sent from this hour, local time.
 TELEGRAM_REMINDER_HOUR = int(os.environ.get('TELEGRAM_REMINDER_HOUR', '9') or 9)
+# Incoming leads from ads.
+# Meta Lead Ads (Instagram / Facebook instant forms) call /webhooks/meta/.
+META_VERIFY_TOKEN = os.environ.get('META_VERIFY_TOKEN', '').strip()
+META_APP_SECRET = os.environ.get('META_APP_SECRET', '').strip()
+META_PAGE_ACCESS_TOKEN = os.environ.get('META_PAGE_ACCESS_TOKEN', '').strip()
+META_GRAPH_VERSION = os.environ.get('META_GRAPH_VERSION', 'v21.0').strip() or 'v21.0'
+# Any other service (Make, Zapier, a site form) posts to /webhooks/leads/<LEADS_WEBHOOK_TOKEN>/.
+LEADS_WEBHOOK_TOKEN = os.environ.get('LEADS_WEBHOOK_TOKEN', '').strip()
 TELEGRAM_ALLOWED_USER_IDS = {
     int(value.strip())
     for value in os.environ.get('TELEGRAM_ALLOWED_USER_IDS', '').split(',')

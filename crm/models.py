@@ -350,8 +350,24 @@ class LeadEntry(TimeStampedModel):
         WAITING = 'waiting', 'В ожидании'
         CLOSED = 'closed', 'Закрытый'
 
+    class Source(models.TextChoices):
+        # Empty value: the lead was added by hand in the CRM.
+        INSTAGRAM = 'instagram', 'Instagram'
+        FACEBOOK = 'facebook', 'Facebook'
+        WEBSITE = 'website', 'Сайт'
+        TELEGRAM = 'telegram', 'Telegram'
+        OTHER = 'other', 'Другое'
+
     name = models.CharField(max_length=255)
     phone = models.CharField(max_length=32)
+    source = models.CharField(
+        max_length=16,
+        choices=Source.choices,
+        blank=True,
+        default='',
+        verbose_name='Источник',
+    )
+    source_detail = models.CharField(max_length=255, blank=True, verbose_name='Реклама / форма')
     comment = models.TextField(blank=True)
     visit_date = models.DateField(null=True, blank=True)
     visit_count = models.PositiveIntegerField(default=0)
@@ -393,9 +409,19 @@ class LeadContact(models.Model):
     class ContactType(models.TextChoices):
         VISIT = 'visit', 'Посещение'
         CALL = 'call', 'Звонок'
+        REQUEST = 'request', 'Онлайн-заявка'
 
     lead = models.ForeignKey(LeadEntry, on_delete=models.CASCADE, related_name='contacts')
     contact_type = models.CharField(max_length=16, choices=ContactType.choices, verbose_name='Тип обращения')
+    source = models.CharField(
+        max_length=16,
+        choices=LeadEntry.Source.choices,
+        blank=True,
+        default='',
+        verbose_name='Источник',
+    )
+    # Id of the request in the ad platform, so a repeated webhook does not create a second contact.
+    external_id = models.CharField(max_length=64, blank=True, db_index=True, verbose_name='Внешний id заявки')
     contacted_on = models.DateField(default=timezone.localdate, verbose_name='Дата обращения')
     employee = models.ForeignKey(
         'CashEmployee',

@@ -2,6 +2,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import path
 
 from . import views
+from . import lead_intake
 from . import checkers as checkers_views
 from . import snake as snake_views
 from . import battleship as battleship_views
@@ -9,6 +10,8 @@ from . import classic_snake as classic_snake_views
 from . import game_2048 as game_2048_views
 
 urlpatterns = [
+    path('webhooks/meta/', lead_intake.meta_webhook, name='webhook-meta'),
+    path('webhooks/leads/<str:token>/', lead_intake.incoming_lead_webhook, name='webhook-leads'),
     path('accountant/login/', views.accountant_login, name='accountant-login'),
     path('accountant/logout/', views.accountant_logout, name='accountant-logout'),
     path('accountant/', views.accountant, name='accountant'),

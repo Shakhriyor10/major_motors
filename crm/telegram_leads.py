@@ -8,7 +8,33 @@ from django.conf import settings
 logger = logging.getLogger(__name__)
 
 
-def format_lead_message(lead, contact_type, created=True, car_interest=None):
+def format_request_message(lead, created, request_info):
+    """A request from an ad form: who, from where, the answers, and a call-now nudge."""
+    from .lead_intake import source_label
+
+    label = source_label(request_info.get('source')) or '📥 Онлайн'
+    heading = f'Новая заявка · {label}' if created else f'Повторная заявка · {label}'
+    lines = [
+        f'<b>🔥 {escape(heading)}</b>\n',
+        f'<b>Имя:</b> {escape(lead.name)}',
+        f'<b>Телефон:</b> {escape(lead.phone)}',
+    ]
+    if request_info.get('detail'):
+        lines.append(f'<b>Реклама:</b> {escape(request_info["detail"])}')
+    comment = request_info.get('comment') or ''
+    if comment:
+        if len(comment) > 2500:
+            comment = comment[:2499] + '…'
+        lines.append(f'<b>Ответы:</b>\n{escape(comment)}')
+    if not created:
+        lines.append(f'<b>Уже был в базе:</b> {escape(str(lead.employee) if lead.employee_id else "менеджер не указан")}')
+    lines.append('\n📞 Позвоните клиенту как можно скорее.')
+    return '\n'.join(lines)
+
+
+def format_lead_message(lead, contact_type, created=True, car_interest=None, request_info=None):
+    if request_info is not None:
+        return format_request_message(lead, created, request_info)
     employee = str(lead.employee) if lead.employee_id else 'Не указан'
     interaction = 'Позвонил' if contact_type == 'call' else 'Посетил автосалон'
     heading = 'Новый лид' if created else 'Новое обращение лида'
@@ -62,13 +88,27 @@ async def _send_lead_message(text):
         await bot.session.close()
 
 
-def notify_lead_saved(lead, contact_type, created=True, car_interest=None):
+def notify_text(text):
+    """Send ready HTML text to the leads group; never raises."""
+    if not settings.TELEGRAM_BOT_TOKEN or not settings.TELEGRAM_LEADS_CHAT_ID:
+        return False
+    try:
+        async_to_sync(_send_lead_message)(text)
+        return True
+    except Exception:
+        logger.exception('Could not send a message to Telegram')
+        return False
+
+
+def notify_lead_saved(lead, contact_type, created=True, car_interest=None, request_info=None):
     """Notify Telegram without making lead creation depend on Telegram uptime."""
     if not settings.TELEGRAM_BOT_TOKEN or not settings.TELEGRAM_LEADS_CHAT_ID:
         return False
     try:
         async_to_sync(_send_lead_message)(
-            format_lead_message(lead, contact_type, created=created, car_interest=car_interest)
+            format_lead_message(
+                lead, contact_type, created=created, car_interest=car_interest, request_info=request_info
+            )
         )
         return True
     except Exception:
