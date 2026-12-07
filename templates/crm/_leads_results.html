@@ -63,7 +63,7 @@
                     </span>
                   {% endif %}
                 </td>
-                <td>{{ lead.phone }}</td>
+                <td>{% if lead.tel_href %}<a href="{{ lead.tel_href }}" class="lead-phone-link" title="Позвонить">📞 <span class="lead-phone-text">{{ lead.phone }}</span></a>{% else %}{{ lead.phone }}{% endif %}</td>
                 <td>{% if lead.visit_date %}{{ lead.visit_date|date:"d.m.Y" }}<span class="lead-ago">{{ lead.history.visit_ago }}</span>{% else %}—{% endif %}</td>
                 <td>{% if lead.history.visits_label %}<button type="button" class="lead-count lead-count-{{ lead.history.visits_level }} lead-history-button" data-lead-id="{{ lead.id }}" title="Показать все обращения">{{ lead.history.visits_label }}</button>{% else %}<span class="text-muted">—</span>{% endif %}</td>
                 <td>{{ lead.employee|default:"—" }}{% if lead.manager_rating %} <span class="badge text-bg-light border">{{ lead.manager_rating }}/10</span>{% endif %}</td>
@@ -119,7 +119,7 @@
                         <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11A1.5 1.5 0 0 0 15 13.5V6a.5.5 0 0 0-1 0v7.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
                       </svg>
                     </button>
-                    <form method="post">
+                    <form method="post" class="lead-delete-form">
                       {% csrf_token %}
                       <input type="hidden" name="action" value="delete">
                       <input type="hidden" name="lead_id" value="{{ lead.id }}">

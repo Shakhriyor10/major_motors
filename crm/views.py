@@ -1240,6 +1240,16 @@ def annotate_lead_priority(queryset, today):
     )
 
 
+def phone_tel_href(phone):
+    """'+998 93-333-44-55' -> 'tel:+998933334455', so a tap on the number starts a call."""
+    digits = re.sub(r'\D', '', phone or '')
+    if not digits:
+        return ''
+    if len(digits) == 9:
+        digits = '998' + digits
+    return f'tel:+{digits}' if digits.startswith('998') or (phone or '').strip().startswith('+') else f'tel:{digits}'
+
+
 def russian_plural(number, one, few, many):
     number = abs(number)
     if number % 10 == 1 and number % 100 != 11:
@@ -1372,6 +1382,9 @@ def leads(request, manager_id=None):
                 status_value = request.POST.get('status')
                 if status_value in LeadEntry.Status.values:
                     update_data['status'] = status_value
+                if not (update_data['name'] and update_data['phone']):
+                    if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+                        return JsonResponse({'error': 'Укажите имя и номер телефона.'}, status=400)
                 if update_data['name'] and update_data['phone']:
                     LeadEntry.objects.filter(pk=lead_id).update(**update_data)
                     if can_rate_manager:
@@ -1408,8 +1421,11 @@ def leads(request, manager_id=None):
             return redirect(get_return_url())
         if action == 'delete':
             lead_id = request.POST.get('lead_id')
+            deleted = 0
             if lead_id:
-                LeadEntry.objects.filter(pk=lead_id).delete()
+                deleted, _ = LeadEntry.objects.filter(pk=lead_id).delete()
+            if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+                return JsonResponse({'deleted': bool(deleted)})
             return redirect(get_return_url())
         name = request.POST.get('name', '').strip()
         phone = request.POST.get('phone', '').strip()
@@ -1529,6 +1545,7 @@ def leads(request, manager_id=None):
         lead.due = describe_lead_due(lead.next_action_date, today)
         lead.history = describe_lead_history(lead, today)
         lead.cars = describe_lead_cars(lead)
+        lead.tel_href = phone_tel_href(lead.phone)
 
     template_name = 'crm/_leads_results.html' if request.headers.get('x-requested-with') == 'XMLHttpRequest' else 'crm/leads.html'
     return render(

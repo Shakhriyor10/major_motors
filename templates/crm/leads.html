@@ -245,8 +245,9 @@
             </div>
           </div>
           <div class="modal-footer">
+            <div class="text-danger small me-auto d-none" id="leadEditError" role="alert"></div>
             <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
-            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <button type="submit" class="btn btn-primary" id="leadEditSave">Сохранить</button>
           </div>
         </form>
       </div>
@@ -662,6 +663,23 @@
     .lead-period-car_ready.btn.active {
       background: #fd7e14;
       color: #fff;
+    }
+    .lead-phone-link {
+      color: inherit;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .lead-phone-link:hover {
+      color: #0d6efd;
+      text-decoration: underline;
+    }
+    .lead-row-saved > td {
+      background: #e8f5e9 !important;
+      transition: background-color 0.4s;
+    }
+    .lead-row-removing {
+      opacity: 0.35;
+      transition: opacity 0.25s;
     }
     .lead-car-wait.is-ok {
       border-color: #dee2e6;
@@ -1189,10 +1207,10 @@
     const normalizeLeadRows = () => (leadsTableBody ? Array.from(leadsTableBody.querySelectorAll('tr')) : []).forEach((row) => {
       const cells = row.querySelectorAll('td');
       if (cells.length > 1) {
-        const phoneCell = cells[1];
-        const normalized = normalizeLeadPhone(phoneCell.textContent || '');
+        const phoneTarget = cells[1].querySelector('.lead-phone-text') || cells[1];
+        const normalized = normalizeLeadPhone(phoneTarget.textContent || '');
         if (normalized) {
-          phoneCell.textContent = normalized;
+          phoneTarget.textContent = normalized;
         }
       }
     });
@@ -1306,63 +1324,62 @@
           leadEditPhone.value = formattedPhone;
         }
         formData.set('phone', formattedPhone);
+        const errorBox = document.getElementById('leadEditError');
+        const saveButton = document.getElementById('leadEditSave');
+        const showEditError = (message) => {
+          if (!errorBox) return;
+          errorBox.textContent = message;
+          errorBox.classList.toggle('d-none', !message);
+        };
+        showEditError('');
+        if (saveButton) saveButton.disabled = true;
         try {
-          const response = await fetch(window.location.href, {
+          const response = await fetch(window.location.pathname, {
             method: 'POST',
-            headers: {
-              'X-Requested-With': 'XMLHttpRequest',
-            },
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
             body: formData,
           });
-          if (!response.ok) {
-            throw new Error('Failed to save lead');
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.id) {
+            throw new Error(data.error || 'Не удалось сохранить. Проверьте данные и попробуйте ещё раз.');
           }
-          const data = await response.json();
-          const row = leadsTableBody?.querySelector(`tr[data-lead-id="${data.id}"]`);
-          if (!row) {
-            throw new Error('Lead row not found');
-          }
-          row.dataset.leadName = data.name || '';
-          row.dataset.leadPhone = normalizeLeadPhone(data.phone || '');
-          row.dataset.leadComment = data.comment || '';
-          row.dataset.leadStatus = data.status || 'open';
-          row.dataset.leadEmployeeId = data.employee_id || '';
-          row.dataset.leadManagerRating = data.manager_rating || '';
-          row.dataset.leadNextActionDate = data.next_action_date || '';
-
-          const cells = row.querySelectorAll('td');
-          if (cells[0]) cells[0].textContent = data.name || '';
-          if (cells[1]) cells[1].textContent = normalizeLeadPhone(data.phone || '');
-          if (cells[4]) {
-            cells[4].textContent = data.employee_name || '—';
-            if (data.manager_rating) {
-              const ratingBadge = document.createElement('span');
-              ratingBadge.className = 'badge text-bg-light border';
-              ratingBadge.textContent = `${data.manager_rating}/10`;
-              cells[4].append(' ', ratingBadge);
-            }
-          }
-          if (cells[7]) cells[7].textContent = data.next_action_display || '—';
-          if (cells[8]) {
-            cells[8].innerHTML = renderCommentCell(data.comment || '');
-          }
-          updateStatusBadge(row, data.status || 'open');
-          bindCommentButtons();
           editModal?.hide();
-          loadLeads(window.location.href);
+          // Re-render the current page of the list: labels, order and counters stay correct.
+          await loadLeads(window.location.href);
+          const row = leadsTableBody?.querySelector(`tr[data-lead-id="${data.id}"]`);
+          row?.classList.add('lead-row-saved');
+          window.setTimeout(() => row?.classList.remove('lead-row-saved'), 1600);
         } catch (error) {
-          leadEditForm.submit();
+          showEditError(error.message);
+        } finally {
+          if (saveButton) saveButton.disabled = false;
         }
       });
     }
 
-    const bindDeleteButtons = () => document.querySelectorAll('.lead-delete-button').forEach((button) => {
-      if (button.dataset.boundDelete === '1') return;
-      button.dataset.boundDelete = '1';
-      button.addEventListener('click', (event) => {
-        const confirmed = window.confirm('Вы точно хотите удалить этот лид?');
-        if (!confirmed) {
-          event.preventDefault();
+    const bindDeleteButtons = () => document.querySelectorAll('.lead-delete-form').forEach((form) => {
+      if (form.dataset.boundDelete === '1') return;
+      form.dataset.boundDelete = '1';
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const row = form.closest('tr');
+        const name = row?.dataset.leadName || '';
+        if (!window.confirm(name ? `Удалить лид «${name}»?` : 'Вы точно хотите удалить этот лид?')) return;
+        const button = form.querySelector('button[type="submit"]');
+        if (button) button.disabled = true;
+        row?.classList.add('lead-row-removing');
+        try {
+          const response = await fetch(window.location.pathname, {
+            method: 'POST',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            body: new FormData(form),
+          });
+          if (!response.ok) throw new Error('Delete failed');
+          await loadLeads(window.location.href);
+        } catch (error) {
+          row?.classList.remove('lead-row-removing');
+          if (button) button.disabled = false;
+          window.alert('Не удалось удалить лид. Попробуйте ещё раз.');
         }
       });
     });
