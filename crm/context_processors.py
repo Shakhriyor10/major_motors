@@ -1,6 +1,6 @@
 from django.db import OperationalError, ProgrammingError
 
-from .models import BankAccount, CashAccount, CurrencyRate, SiteTheme
+from .models import BankAccount, CashAccount, CurrencyRate, DirectConversation, SiteTheme
 
 
 def cash_account(request):
@@ -33,3 +33,14 @@ def site_theme(request):
         'site_primary_color': theme.primary_color if theme else '#b4232f',
         'site_palette': palette,
     }
+
+
+def direct_unread(request):
+    """Unread Instagram Direct chats for the menu badge."""
+    if not getattr(request, 'user', None) or not request.user.is_authenticated:
+        return {}
+    try:
+        count = DirectConversation.objects.filter(unread_count__gt=0).count()
+    except (OperationalError, ProgrammingError):
+        count = 0
+    return {'direct_unread_chats': count}

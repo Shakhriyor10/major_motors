@@ -80,6 +80,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'crm.context_processors.cash_account',
                 'crm.context_processors.site_theme',
+                'crm.context_processors.direct_unread',
             ],
         },
     },
@@ -166,6 +167,12 @@ META_VERIFY_TOKEN = os.environ.get('META_VERIFY_TOKEN', '').strip()
 META_APP_SECRET = os.environ.get('META_APP_SECRET', '').strip()
 META_PAGE_ACCESS_TOKEN = os.environ.get('META_PAGE_ACCESS_TOKEN', '').strip()
 META_GRAPH_VERSION = os.environ.get('META_GRAPH_VERSION', 'v27.0').strip() or 'v27.0'
+# Instagram Direct in the CRM (Instagram API with Instagram Login). Webhook: /webhooks/meta/ as well.
+INSTAGRAM_ACCESS_TOKEN = os.environ.get('INSTAGRAM_ACCESS_TOKEN', '').strip()
+INSTAGRAM_APP_SECRET = os.environ.get('INSTAGRAM_APP_SECRET', '').strip()
+INSTAGRAM_GRAPH_VERSION = os.environ.get('INSTAGRAM_GRAPH_VERSION', 'v23.0').strip() or 'v23.0'
+# Public address of the CRM, for links in Telegram and photos sent to Instagram.
+SITE_URL = os.environ.get('SITE_URL', 'https://major-motors-sam.uz').strip().rstrip('/')
 # Any other service (Make, Zapier, a site form) posts to /webhooks/leads/<LEADS_WEBHOOK_TOKEN>/.
 LEADS_WEBHOOK_TOKEN = os.environ.get('LEADS_WEBHOOK_TOKEN', '').strip()
 TELEGRAM_ALLOWED_USER_IDS = {

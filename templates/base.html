@@ -164,6 +164,9 @@
           <li class="nav-item"><a class="nav-link" href="/dashboard/">Дашборд</a></li>
           <li class="nav-item"><a class="nav-link" href="/customers/">Клиенты</a></li>
           <li class="nav-item"><a class="nav-link" href="/leads/">Лиды</a></li>
+          {% if request.user.is_authenticated %}
+            <li class="nav-item"><a class="nav-link d-flex align-items-center gap-1" href="{% url 'direct' %}">Директ <span id="nav-direct-badge" class="badge rounded-pill bg-danger{% if not direct_unread_chats %} d-none{% endif %}">{{ direct_unread_chats|default:'' }}</span></a></li>
+          {% endif %}
           {% if request.user.is_superuser or not perms.crm.blocked_from_autosalon %}
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Автосалон</a>
@@ -469,6 +472,25 @@
     window.cashStore = cashStore;
     window.formatCurrency = formatCurrency;
   </script>
+  {% if request.user.is_authenticated %}
+  <script>
+    // Menu badge: unread Instagram Direct chats, refreshed without reloading the page.
+    (function () {
+      const badge = document.getElementById('nav-direct-badge');
+      if (!badge || window.DIRECT_PAGE) return;
+      async function refresh() {
+        try {
+          const response = await fetch('{% url "direct-unread" %}', {headers: {'X-Requested-With': 'XMLHttpRequest'}});
+          if (!response.ok) return;
+          const data = await response.json();
+          badge.textContent = data.unread_total || '';
+          badge.classList.toggle('d-none', !data.unread_total);
+        } catch (e) { /* offline: try again later */ }
+      }
+      setInterval(() => { if (!document.hidden) refresh(); }, 20000);
+    })();
+  </script>
+  {% endif %}
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>

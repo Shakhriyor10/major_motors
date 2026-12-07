@@ -478,3 +478,28 @@ class LeadCarInterestAdmin(admin.ModelAdmin):
     list_filter = ('notify_when_available', 'resolved_at', 'available_since')
     search_fields = ('lead__name', 'lead__phone', 'vehicle_label', 'comment')
     raw_id_fields = ('lead', 'contact', 'vehicle', 'available_vehicle')
+
+
+@admin.register(models.InstagramAccount)
+class InstagramAccountAdmin(admin.ModelAdmin):
+    list_display = ('username', 'name', 'ig_user_id', 'token_refreshed_at')
+    exclude = ('access_token', 'env_token_sha')
+    readonly_fields = ('ig_user_id', 'username', 'name', 'profile_pic', 'token_refreshed_at')
+
+
+class DirectMessageInline(admin.TabularInline):
+    model = models.DirectMessage
+    extra = 0
+    fields = ('created_at', 'direction', 'text', 'sent_by', 'is_deleted')
+    readonly_fields = fields
+    can_delete = False
+    show_change_link = False
+
+
+@admin.register(models.DirectConversation)
+class DirectConversationAdmin(admin.ModelAdmin):
+    list_display = ('title', 'username', 'lead', 'last_message_at', 'unread_count')
+    search_fields = ('username', 'name', 'igsid')
+    raw_id_fields = ('lead',)
+    readonly_fields = ('igsid', 'profile_fetched_at', 'last_message_at', 'last_incoming_at', 'client_seen_at', 'notified_at')
+    inlines = [DirectMessageInline]

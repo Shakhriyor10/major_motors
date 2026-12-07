@@ -1352,3 +1352,87 @@ class ServiceItem(TimeStampedModel):
 
     def __str__(self):
         return f'Работа {self.service_order_id}'
+
+
+class InstagramAccount(models.Model):
+    """The salon's Instagram account connected with Instagram Login; its token is refreshed by the bot."""
+
+    ig_user_id = models.CharField(max_length=64, unique=True, verbose_name='ID Instagram')
+    username = models.CharField(max_length=128, blank=True)
+    name = models.CharField(max_length=255, blank=True)
+    profile_pic = models.URLField(max_length=1000, blank=True)
+    access_token = models.TextField(verbose_name='Токен')
+    # Hash of INSTAGRAM_ACCESS_TOKEN this row came from: a new token in .env replaces it.
+    env_token_sha = models.CharField(max_length=64, blank=True)
+    token_refreshed_at = models.DateTimeField(default=timezone.now)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = 'Instagram-аккаунт'
+        verbose_name_plural = 'Instagram-аккаунты'
+
+    def __str__(self):
+        return f'@{self.username or self.ig_user_id}'
+
+
+class DirectConversation(models.Model):
+    """A chat with one person in Instagram Direct."""
+
+    igsid = models.CharField(max_length=64, unique=True, verbose_name='ID собеседника')
+    username = models.CharField(max_length=128, blank=True)
+    name = models.CharField(max_length=255, blank=True)
+    profile_pic = models.URLField(max_length=1000, blank=True)
+    profile_fetched_at = models.DateTimeField(null=True, blank=True)
+    lead = models.ForeignKey(
+        LeadEntry, on_delete=models.SET_NULL, null=True, blank=True, related_name='direct_conversations',
+    )
+    last_message_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    last_message_text = models.CharField(max_length=255, blank=True)
+    last_message_outgoing = models.BooleanField(default=False)
+    # Meta allows answering from the API only within 24 hours after the client's last message.
+    last_incoming_at = models.DateTimeField(null=True, blank=True)
+    unread_count = models.PositiveIntegerField(default=0)
+    # Everything we sent up to this moment was seen by the client.
+    client_seen_at = models.DateTimeField(null=True, blank=True)
+    notified_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-last_message_at']
+        verbose_name = 'Переписка в Директ'
+        verbose_name_plural = 'Переписки в Директ'
+
+    def __str__(self):
+        return self.title
+
+    @property
+    def title(self):
+        return self.name or (f'@{self.username}' if self.username else f'Instagram {self.igsid[-6:]}')
+
+
+class DirectMessage(models.Model):
+    class Direction(models.TextChoices):
+        IN = 'in', 'Входящее'
+        OUT = 'out', 'Исходящее'
+
+    conversation = models.ForeignKey(DirectConversation, on_delete=models.CASCADE, related_name='messages')
+    mid = models.CharField(max_length=255, unique=True)
+    direction = models.CharField(max_length=3, choices=Direction.choices)
+    text = models.TextField(blank=True)
+    # [{'type': 'image', 'url': '...'}]
+    attachments = models.JSONField(default=list, blank=True)
+    sent_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='direct_messages',
+    )
+    created_at = models.DateTimeField(db_index=True)
+    is_deleted = models.BooleanField(default=False)
+    # Bumped by edits and deletes, so open chats pick up the change.
+    updated_at = models.DateTimeField(auto_now=True, db_index=True)
+
+    class Meta:
+        ordering = ['created_at', 'id']
+        verbose_name = 'Сообщение в Директ'
+        verbose_name_plural = 'Сообщения в Директ'
+
+    def __str__(self):
+        return f'{self.get_direction_display()}: {self.text[:40]}'

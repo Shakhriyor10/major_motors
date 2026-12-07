@@ -155,7 +155,11 @@ async def reminder_loop(bot):
 
 
 async def meta_leads_loop():
-    """Pull Instagram/Facebook form leads every minute, in case Meta does not call the webhook."""
+    """Pull Instagram/Facebook form leads every minute, in case Meta does not call the webhook.
+
+    Also keeps the Instagram Direct token alive (it expires after 60 days without a refresh).
+    """
+    from .instagram_direct import is_configured, refresh_token_if_needed
     from .lead_intake import poll_meta_leads
 
     while True:
@@ -165,6 +169,13 @@ async def meta_leads_loop():
             raise
         except Exception:
             logger.exception('Meta lead polling failed')
+        try:
+            if await sync_to_async(is_configured, thread_sensitive=True)():
+                await sync_to_async(refresh_token_if_needed, thread_sensitive=True)()
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            logger.exception('Instagram token refresh failed')
         await asyncio.sleep(60)
 
 

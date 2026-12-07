@@ -1,0 +1,580 @@
+{% extends "base.html" %}
+
+{% block title %}Major Motors CRM · Директ{% endblock %}
+
+{% block extra_styles %}
+<style>
+  main.container:has(.dm-app) { max-width: 1400px; padding-top: 1rem !important; padding-bottom: .5rem !important; }
+  body:has(.dm-app) footer { display: none; }
+  .dm-app { --dm-blue: #3797f0; --dm-line: color-mix(in srgb, var(--theme-text) 12%, transparent); --dm-soft: color-mix(in srgb, var(--theme-text) 6%, var(--theme-surface));
+    display: grid; grid-template-columns: 360px 1fr; height: calc(100vh - 110px); min-height: 480px; background: var(--theme-surface); color: var(--theme-text);
+    border: 1px solid var(--dm-line); border-radius: var(--card-radius); overflow: hidden; }
+  .dm-side { border-right: 1px solid var(--dm-line); display: flex; flex-direction: column; min-height: 0; }
+  .dm-side-head { padding: 16px 18px 10px; display: flex; align-items: center; gap: 10px; }
+  .dm-side-head h1 { font-size: 1.2rem; margin: 0; font-weight: 700; flex: 1; }
+  .dm-search { margin: 0 14px 10px; border-radius: 10px; border: 0; background: var(--dm-soft); padding: 8px 12px; color: var(--theme-text); outline: none; }
+  .dm-list { overflow-y: auto; flex: 1; }
+  .dm-item { display: flex; gap: 12px; align-items: center; padding: 9px 18px; cursor: pointer; border: 0; background: none; width: 100%; text-align: left; color: inherit; }
+  .dm-item:hover { background: var(--dm-soft); }
+  .dm-item.active { background: color-mix(in srgb, var(--dm-blue) 12%, var(--theme-surface)); }
+  .dm-item-body { flex: 1; min-width: 0; }
+  .dm-item-title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dm-item-sub { font-size: .85rem; color: var(--theme-muted); display: flex; gap: 6px; min-width: 0; }
+  .dm-item-sub .txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dm-item.unread .dm-item-title, .dm-item.unread .dm-item-sub .txt { font-weight: 700; color: var(--theme-text); }
+  .dm-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--dm-blue); flex: none; }
+  .dm-tag { font-size: .68rem; padding: 1px 6px; border-radius: 6px; background: #e1306c1a; color: #c13584; font-weight: 600; flex: none; }
+  .dm-ava { width: 52px; height: 52px; border-radius: 50%; flex: none; object-fit: cover; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1.1rem;
+    background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5); overflow: hidden; }
+  .dm-ava.sm { width: 28px; height: 28px; font-size: .7rem; }
+  .dm-ava.md { width: 40px; height: 40px; font-size: .9rem; }
+  .dm-chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; }
+  .dm-chat-head { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--dm-line); min-height: 64px; }
+  .dm-chat-head .who { flex: 1; min-width: 0; }
+  .dm-chat-head .who .t { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dm-chat-head .who a { font-size: .82rem; color: var(--theme-muted); text-decoration: none; }
+  .dm-back { display: none; border: 0; background: none; font-size: 1.4rem; color: inherit; padding: 0 6px 0 0; }
+  .dm-msgs { flex: 1; overflow-y: auto; padding: 16px 18px 8px; display: flex; flex-direction: column; gap: 2px; }
+  .dm-day { text-align: center; font-size: .75rem; color: var(--theme-muted); margin: 14px 0 8px; }
+  .dm-row { display: flex; align-items: flex-end; gap: 8px; max-width: 100%; }
+  .dm-row.out { justify-content: flex-end; }
+  .dm-row .dm-ava { visibility: hidden; }
+  .dm-row.tail .dm-ava { visibility: visible; }
+  .dm-row.gap { margin-top: 8px; }
+  .dm-stack { display: flex; flex-direction: column; gap: 2px; max-width: min(560px, 72%); min-width: 0; }
+  .dm-row.out .dm-stack { align-items: flex-end; }
+  .dm-row.in .dm-stack { align-items: flex-start; }
+  .dm-bubble { max-width: 100%; padding: 8px 13px; border-radius: 20px; background: var(--dm-soft); white-space: pre-wrap; overflow-wrap: break-word; word-break: break-word; line-height: 1.35; position: relative; }
+  .dm-row.out .dm-bubble { background: var(--dm-blue); color: #fff; }
+  .dm-row.out .dm-bubble a { color: #fff; text-decoration: underline; }
+  .dm-row.in:not(.tail) .dm-bubble { border-bottom-left-radius: 6px; }
+  .dm-row.in:not(.head) .dm-bubble { border-top-left-radius: 6px; }
+  .dm-row.out:not(.tail) .dm-bubble { border-bottom-right-radius: 6px; }
+  .dm-row.out:not(.head) .dm-bubble { border-top-right-radius: 6px; }
+  .dm-bubble.media { padding: 0; background: none !important; overflow: hidden; }
+  .dm-bubble.media img, .dm-bubble.media video { display: block; max-width: 280px; max-height: 360px; border-radius: 18px; cursor: zoom-in; background: var(--dm-soft); }
+  .dm-bubble .note { font-size: .78rem; opacity: .75; display: block; margin-bottom: 3px; }
+  .dm-bubble.deleted { font-style: italic; opacity: .6; background: none; border: 1px solid var(--dm-line); color: var(--theme-text) !important; }
+  .dm-row.pending .dm-bubble { opacity: .6; }
+  .dm-row.failed .dm-bubble { background: #dc3545 !important; color: #fff; }
+  .dm-meta { font-size: .72rem; color: var(--theme-muted); text-align: right; margin: 2px 4px 4px; }
+  .dm-meta.in { text-align: left; margin-left: 40px; }
+  .dm-meta button { border: 0; background: none; color: #dc3545; font-size: .72rem; padding: 0; text-decoration: underline; }
+  .dm-compose { padding: 10px 16px 14px; }
+  .dm-compose-box { display: flex; align-items: flex-end; gap: 8px; border: 1px solid var(--dm-line); border-radius: 24px; padding: 6px 8px 6px 16px; background: var(--theme-surface); }
+  .dm-compose textarea { flex: 1; border: 0; outline: none; resize: none; background: none; color: var(--theme-text); max-height: 140px; padding: 6px 0; line-height: 1.35; }
+  .dm-icon { border: 0; background: none; color: var(--theme-text); padding: 6px; border-radius: 50%; display: grid; place-items: center; }
+  .dm-icon:hover { background: var(--dm-soft); }
+  .dm-send { border: 0; background: none; color: var(--dm-blue); font-weight: 700; padding: 6px 10px; }
+  .dm-send:disabled { opacity: .4; }
+  .dm-closed { margin: 0 16px 14px; padding: 10px 14px; border-radius: 12px; background: var(--dm-soft); font-size: .85rem; color: var(--theme-muted); }
+  .dm-empty { flex: 1; display: grid; place-items: center; text-align: center; color: var(--theme-muted); padding: 24px; }
+  .dm-empty .ring { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--theme-text); display: grid; place-items: center; margin: 0 auto 14px; font-size: 2.6rem; color: var(--theme-text); }
+  .dm-new { position: absolute; left: 50%; transform: translateX(-50%); bottom: 86px; border: 0; border-radius: 20px; padding: 6px 14px; background: var(--dm-blue); color: #fff; font-size: .85rem; box-shadow: 0 4px 14px #0003; }
+  .dm-lead-chip { font-size: .8rem; border-radius: 10px; padding: 4px 10px; background: #e1306c14; color: #c13584; text-decoration: none; white-space: nowrap; }
+  .dm-lead-form { position: absolute; right: 14px; top: 62px; z-index: 5; width: 290px; background: var(--theme-surface); border: 1px solid var(--dm-line); border-radius: 14px; padding: 14px; box-shadow: 0 10px 30px #0002; }
+  .dm-lightbox { position: fixed; inset: 0; background: #000d; z-index: 2000; display: grid; place-items: center; cursor: zoom-out; }
+  .dm-lightbox img { max-width: 94vw; max-height: 92vh; border-radius: 6px; }
+  .dm-older { align-self: center; font-size: .8rem; color: var(--theme-muted); margin: 4px 0 10px; }
+  @media (max-width: 860px) {
+    main.container:has(.dm-app) { padding: 0 !important; }
+    .dm-app { grid-template-columns: 1fr; height: calc(100vh - 56px); border-radius: 0; border: 0; }
+    .dm-app.chat-open .dm-side { display: none; }
+    .dm-app:not(.chat-open) .dm-chat { display: none; }
+    .dm-back { display: block; }
+    .dm-stack { max-width: 80%; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dm-app" id="dm-app">
+  <aside class="dm-side">
+    <div class="dm-side-head">
+      <h1>{% if account %}{{ account.username|default:'Директ' }}{% else %}Директ{% endif %}</h1>
+      {% if account %}
+        <button class="dm-icon" id="dm-sync" type="button" title="Загрузить старые переписки из Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
+      {% endif %}
+    </div>
+    <input class="dm-search" id="dm-search" type="search" placeholder="Поиск" autocomplete="off">
+    <div class="dm-list" id="dm-list"></div>
+  </aside>
+
+  <section class="dm-chat" id="dm-chat">
+    <div class="dm-empty" id="dm-empty">
+      <div>
+        <div class="ring">✈</div>
+        {% if account %}
+          <h5 class="mb-1">Ваши сообщения</h5>
+          <div>Выберите переписку слева. Новые сообщения из Instagram появляются здесь сами.</div>
+        {% else %}
+          <h5 class="mb-1">Instagram ещё не подключён</h5>
+          <div>{% if account_error %}Ошибка: {{ account_error }}{% else %}Добавьте токен Instagram на сервер — после этого здесь появятся сообщения из Директ.{% endif %}</div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+
+<template id="dm-chat-tpl">
+  <div class="dm-chat-head">
+    <button class="dm-back" type="button" data-back aria-label="Назад">‹</button>
+    <div data-ava></div>
+    <div class="who">
+      <div class="t" data-title></div>
+      <a data-username target="_blank" rel="noopener"></a>
+    </div>
+    <div data-lead></div>
+  </div>
+  <div class="dm-msgs" data-msgs></div>
+  <button class="dm-new d-none" type="button" data-new>↓ Новые сообщения</button>
+  <div class="dm-closed d-none" data-closed>Ответить отсюда можно в течение 24 часов после последнего сообщения клиента. Теперь — только из приложения Instagram.</div>
+  <form class="dm-compose" data-form>
+    <div class="dm-compose-box">
+      <textarea rows="1" placeholder="Напишите сообщение…" data-text maxlength="1000"></textarea>
+      <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="d-none" data-file>
+      <button class="dm-icon" type="button" data-photo title="Отправить фото">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="m21 15-5-5L5 21"/></svg>
+      </button>
+      <button class="dm-send" type="submit" data-send disabled>Отправить</button>
+    </div>
+  </form>
+</template>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+window.DIRECT_PAGE = true;
+(function () {
+  const URLS = {
+    updates: '{% url "direct-updates" %}',
+    sync: '{% url "direct-sync" %}',
+    send: (id) => `/direct/api/${id}/send/`,
+    lead: (id) => `/direct/api/${id}/lead/`,
+  };
+  const CSRF = '{{ csrf_token }}';
+  const TZ = 'Asia/Tashkent';
+  const app = document.getElementById('dm-app');
+  const listEl = document.getElementById('dm-list');
+  const chatEl = document.getElementById('dm-chat');
+  const emptyEl = document.getElementById('dm-empty');
+  const searchEl = document.getElementById('dm-search');
+  const navBadge = document.getElementById('nav-direct-badge');
+
+  const state = {
+    conversations: [],
+    openId: Number('{{ open_id|escapejs }}') || null,
+    chat: null,
+    messages: new Map(),
+    pending: [],
+    cursor: null,
+    hasMore: false,
+    loadingOlder: false,
+    stick: true,
+    polling: false,
+    unread: 0,
+    tmp: 0,
+  };
+  let ui = null;
+
+  // ---------- helpers ----------
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const fmtTime = (iso) => new Intl.DateTimeFormat('ru-RU', {hour: '2-digit', minute: '2-digit', timeZone: TZ}).format(new Date(iso));
+  const dayKey = (iso) => new Intl.DateTimeFormat('ru-RU', {year: 'numeric', month: '2-digit', day: '2-digit', timeZone: TZ}).format(new Date(iso));
+  function fmtDay(iso) {
+    const key = dayKey(iso);
+    if (key === dayKey(new Date().toISOString())) return 'Сегодня';
+    if (key === dayKey(new Date(Date.now() - 864e5).toISOString())) return 'Вчера';
+    return new Intl.DateTimeFormat('ru-RU', {day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ}).format(new Date(iso));
+  }
+  function fmtAgo(iso) {
+    if (!iso) return '';
+    const diff = (Date.now() - new Date(iso)) / 1000;
+    if (diff < 60) return 'сейчас';
+    if (diff < 3600) return `${Math.floor(diff / 60)} мин`;
+    if (diff < 86400) return `${Math.floor(diff / 3600)} ч`;
+    if (diff < 7 * 86400) return `${Math.floor(diff / 86400)} дн`;
+    return `${Math.floor(diff / 604800)} нед`;
+  }
+  function avatar(conv, size) {
+    if (conv.pic) {
+      const img = el('img', `dm-ava ${size || ''}`);
+      img.src = conv.pic; img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+      img.onerror = () => img.replaceWith(initials(conv, size));
+      return img;
+    }
+    return initials(conv, size);
+  }
+  function initials(conv, size) {
+    const base = (conv.name || conv.username || '?').replace('@', '').trim();
+    return el('div', `dm-ava ${size || ''}`, base.slice(0, 1).toUpperCase());
+  }
+  function linkify(parent, text) {
+    const re = /(https?:\/\/[^\s]+)/g;
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) parent.append(text.slice(last, m.index));
+      const a = el('a', null, m[0]); a.href = m[0]; a.target = '_blank'; a.rel = 'noopener';
+      parent.append(a); last = m.index + m[0].length;
+    }
+    if (last < text.length) parent.append(text.slice(last));
+  }
+  async function api(url, options) {
+    const response = await fetch(url, {credentials: 'same-origin', headers: {'X-CSRFToken': CSRF, 'X-Requested-With': 'XMLHttpRequest'}, ...options});
+    let data = {};
+    try { data = await response.json(); } catch (e) { /* not json */ }
+    if (!response.ok || data.ok === false) throw new Error(data.error || `Ошибка ${response.status}`);
+    return data;
+  }
+  let audioCtx = null;
+  function ding() {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = 880; g.gain.setValueAtTime(.08, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(.0001, audioCtx.currentTime + .25);
+      o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + .25);
+    } catch (e) { /* sound is optional */ }
+  }
+
+  // ---------- list ----------
+  function renderList() {
+    const q = searchEl.value.trim().toLowerCase();
+    listEl.replaceChildren();
+    const items = state.conversations.filter((c) => !q || `${c.title} ${c.username} ${c.name} ${c.lead ? c.lead.phone : ''}`.toLowerCase().includes(q));
+    if (!items.length) {
+      listEl.append(el('div', 'text-center small p-4', state.conversations.length ? 'Ничего не найдено' : 'Сообщений пока нет'));
+      listEl.lastChild.style.color = 'var(--theme-muted)';
+      return;
+    }
+    for (const c of items) {
+      const b = el('button', `dm-item${c.id === state.openId ? ' active' : ''}${c.unread ? ' unread' : ''}`);
+      b.type = 'button';
+      b.onclick = () => openChat(c.id);
+      const body = el('div', 'dm-item-body');
+      const title = el('div', 'dm-item-title', c.title);
+      const sub = el('div', 'dm-item-sub');
+      sub.append(el('span', 'txt', (c.last_outgoing ? 'Вы: ' : '') + (c.last_text || '')), el('span', null, '· ' + fmtAgo(c.last_at)));
+      body.append(title, sub);
+      b.append(avatar(c), body);
+      if (c.lead) b.append(el('span', 'dm-tag', 'лид'));
+      if (c.unread) b.append(el('span', 'dm-dot'));
+      listEl.append(b);
+    }
+  }
+  searchEl.addEventListener('input', renderList);
+
+  function setUnread(total) {
+    if (total > state.unread && state.unread !== null) ding();
+    state.unread = total;
+    document.title = (total ? `(${total}) ` : '') + 'Директ · Major Motors';
+    if (navBadge) { navBadge.textContent = total || ''; navBadge.classList.toggle('d-none', !total); }
+  }
+
+  // ---------- chat ----------
+  function openChat(id) {
+    if (state.openId === id && ui) { app.classList.add('chat-open'); return; }
+    state.openId = id;
+    state.chat = null; state.messages = new Map(); state.pending = []; state.cursor = null; state.hasMore = false;
+    history.replaceState(null, '', `?c=${id}`);
+    buildChat();
+    const conv = state.conversations.find((c) => c.id === id);
+    if (conv) { conv.unread = 0; renderHeader(conv); }
+    renderList();
+    app.classList.add('chat-open');
+    poll(true);
+  }
+
+  function buildChat() {
+    emptyEl.classList.add('d-none');
+    if (ui) ui.root.remove();
+    const root = el('div', 'd-flex flex-column flex-grow-1');
+    root.style.minHeight = '0';
+    root.append(document.getElementById('dm-chat-tpl').content.cloneNode(true));
+    chatEl.append(root);
+    const q = (s) => root.querySelector(`[data-${s}]`);
+    ui = {root, ava: q('ava'), title: q('title'), username: q('username'), lead: q('lead'), msgs: q('msgs'), newBtn: q('new'),
+      closed: q('closed'), form: q('form'), text: q('text'), file: q('file'), photo: q('photo'), send: q('send')};
+    q('back').onclick = () => { app.classList.remove('chat-open'); };
+    ui.msgs.addEventListener('scroll', () => {
+      state.stick = nearBottom();
+      if (state.stick) ui.newBtn.classList.add('d-none');
+      if (ui.msgs.scrollTop < 80) loadOlder();
+    });
+    ui.newBtn.onclick = () => scrollBottom(true);
+    ui.text.addEventListener('input', () => { autosize(); ui.send.disabled = !ui.text.value.trim(); });
+    ui.text.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ui.form.requestSubmit(); }
+    });
+    ui.text.addEventListener('paste', (e) => {
+      const file = [...(e.clipboardData?.files || [])].find((f) => f.type.startsWith('image/'));
+      if (file) { e.preventDefault(); sendImage(file); }
+    });
+    ui.form.addEventListener('submit', (e) => { e.preventDefault(); sendText(); });
+    ui.photo.onclick = () => ui.file.click();
+    ui.file.onchange = () => { if (ui.file.files[0]) sendImage(ui.file.files[0]); ui.file.value = ''; };
+    root.addEventListener('dragover', (e) => e.preventDefault());
+    root.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const file = [...e.dataTransfer.files].find((f) => f.type.startsWith('image/'));
+      if (file) sendImage(file);
+    });
+    setTimeout(() => ui.text.focus(), 50);
+  }
+
+  function autosize() { ui.text.style.height = 'auto'; ui.text.style.height = Math.min(ui.text.scrollHeight, 140) + 'px'; }
+  const nearBottom = () => ui.msgs.scrollHeight - ui.msgs.scrollTop - ui.msgs.clientHeight < 120;
+  function scrollBottom(smooth) { ui.msgs.scrollTo({top: ui.msgs.scrollHeight, behavior: smooth ? 'smooth' : 'auto'}); ui.newBtn.classList.add('d-none'); }
+
+  function renderHeader(conv) {
+    if (!ui) return;
+    ui.ava.replaceChildren(avatar(conv, 'md'));
+    ui.title.textContent = conv.title;
+    if (conv.username) { ui.username.textContent = '@' + conv.username; ui.username.href = `https://instagram.com/${encodeURIComponent(conv.username)}`; }
+    else { ui.username.textContent = 'Instagram'; ui.username.removeAttribute('href'); }
+    ui.lead.replaceChildren();
+    if (conv.lead) {
+      const a = el('a', 'dm-lead-chip', `📸 Лид: ${conv.lead.name} · ${conv.lead.phone}`);
+      a.href = `/leads/?status=all&q=${encodeURIComponent(conv.lead.phone)}`;
+      ui.lead.append(a);
+    } else {
+      const btn = el('button', 'btn btn-sm btn-outline-secondary rounded-pill', '+ Сделать лидом');
+      btn.type = 'button'; btn.onclick = () => leadForm(conv);
+      ui.lead.append(btn);
+    }
+  }
+
+  function leadForm(conv) {
+    if (ui.root.querySelector('.dm-lead-form')) return;
+    const box = el('form', 'dm-lead-form');
+    box.innerHTML = '<div class="fw-semibold mb-2">Новый лид из Директ</div>' +
+      '<input class="form-control form-control-sm mb-2" name="phone" placeholder="Телефон: 90 123 45 67" required inputmode="tel">' +
+      '<input class="form-control form-control-sm mb-2" name="name" placeholder="Имя">' +
+      '<div class="text-danger small mb-2 d-none" data-err></div>' +
+      '<div class="d-flex gap-2 justify-content-end"><button type="button" class="btn btn-sm btn-light" data-cancel>Отмена</button><button class="btn btn-sm btn-primary">Сохранить</button></div>';
+    box.elements.name.value = conv.name || '';
+    box.querySelector('[data-cancel]').onclick = () => box.remove();
+    box.onsubmit = async (e) => {
+      e.preventDefault();
+      const err = box.querySelector('[data-err]');
+      try {
+        const data = await api(URLS.lead(conv.id), {method: 'POST', body: new FormData(box)});
+        conv.lead = data.lead;
+        if (state.chat) state.chat.lead = data.lead;
+        box.remove(); renderHeader(conv); renderList();
+      } catch (error) { err.textContent = error.message; err.classList.remove('d-none'); }
+    };
+    ui.root.append(box);
+    box.elements.phone.focus();
+  }
+
+  function renderMessages(opts) {
+    if (!ui) return;
+    const keepBottom = opts?.forceBottom || nearBottom();
+    const oldHeight = ui.msgs.scrollHeight, oldTop = ui.msgs.scrollTop;
+    const list = [...state.messages.values()].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : a.id - b.id));
+    const all = list.concat(state.pending);
+    const conv = state.chat || state.conversations.find((c) => c.id === state.openId) || {};
+    const frag = document.createDocumentFragment();
+    if (state.hasMore) frag.append(el('div', 'dm-older', 'Прокрутите вверх, чтобы загрузить ранние сообщения'));
+    let lastDay = null;
+    let lastOutIndex = -1;
+    all.forEach((m, i) => { if (m.out && !m.pending) lastOutIndex = i; });
+    all.forEach((m, i) => {
+      const day = dayKey(m.at);
+      if (day !== lastDay) { frag.append(el('div', 'dm-day', fmtDay(m.at))); lastDay = day; }
+      const prev = all[i - 1], next = all[i + 1];
+      const close = (a, b) => a && b && a.out === b.out && dayKey(a.at) === day && Math.abs(new Date(a.at) - new Date(b.at)) < 5 * 60e3;
+      const sameDayNext = next && dayKey(next.at) === day;
+      const head = !close(prev, m), tail = !(sameDayNext && close(m, next));
+      const row = el('div', `dm-row ${m.out ? 'out' : 'in'}${head ? ' head gap' : ''}${tail ? ' tail' : ''}${m.pending ? ' pending' : ''}${m.failed ? ' failed' : ''}`);
+      if (!m.out) row.append(avatar(conv, 'sm'));
+      row.append(bubble(m));
+      row.title = fmtTime(m.at) + (m.by ? ` · ${m.by}` : '');
+      frag.append(row);
+      if (m.failed) {
+        const meta = el('div', 'dm-meta', m.error + ' · ');
+        const retry = el('button', null, 'Повторить'); retry.type = 'button'; retry.onclick = () => retrySend(m);
+        meta.append(retry); frag.append(meta);
+      } else if (m.pending) {
+        frag.append(el('div', 'dm-meta', 'Отправка…'));
+      } else if (tail) {
+        let text = fmtTime(m.at);
+        if (m.out && m.by) text += ` · ${m.by}`;
+        if (i === lastOutIndex && conv.seen_at && conv.seen_at >= m.at) text += ' · Просмотрено';
+        frag.append(el('div', `dm-meta ${m.out ? '' : 'in'}`, text));
+      }
+    });
+    ui.msgs.replaceChildren(frag);
+    if (opts?.prepended) ui.msgs.scrollTop = ui.msgs.scrollHeight - oldHeight + oldTop;
+    else if (keepBottom) { scrollBottom(false); state.stick = true; }
+    else if (opts?.incoming) ui.newBtn.classList.remove('d-none');
+  }
+
+  function bubble(m) {
+    if (m.deleted) { const w = el('div', 'dm-stack'); w.append(el('div', 'dm-bubble deleted', 'Сообщение удалено')); return w; }
+    const wrap = el('div', 'dm-stack');
+    for (const a of m.attachments || []) {
+      if (a.type === 'image' && a.url) {
+        const b = el('div', 'dm-bubble media');
+        const img = el('img'); img.src = a.localUrl || a.url; img.alt = 'Фото'; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+        img.onclick = () => lightbox(img.src);
+        img.onload = () => { if (state.stick && ui) scrollBottom(false); };
+        img.onerror = () => b.replaceWith(el('div', 'dm-bubble', '📷 Фото больше недоступно'));
+        b.append(img); wrap.append(b);
+      } else if ((a.type === 'video' || a.type === 'ig_reel' || a.type === 'reel') && a.url) {
+        const b = el('div', 'dm-bubble media');
+        const v = el('video'); v.src = a.url; v.controls = true; v.preload = 'metadata';
+        v.onloadedmetadata = () => { if (state.stick && ui) scrollBottom(false); };
+        b.append(v); wrap.append(b);
+      } else if (a.type === 'audio' && a.url) {
+        const au = el('audio'); au.src = a.url; au.controls = true; wrap.append(au);
+      } else {
+        const labels = {story_reply: 'Ответ на вашу историю', story_mention: 'Упомянул вас в истории', share: 'Публикация', file: 'Файл'};
+        const b = el('div', 'dm-bubble');
+        const label = (labels[a.type] || 'Вложение') + (a.title ? `: ${a.title}` : '');
+        if (a.url) { const link = el('a', null, '↗ ' + label); link.href = a.url; link.target = '_blank'; link.rel = 'noopener'; b.append(link); }
+        else b.textContent = label;
+        wrap.append(b);
+      }
+    }
+    if (m.text) { const b = el('div', 'dm-bubble'); linkify(b, m.text); wrap.append(b); }
+    if (!wrap.children.length) wrap.append(el('div', 'dm-bubble', '…'));
+    return wrap;
+  }
+
+  function lightbox(src) {
+    const box = el('div', 'dm-lightbox'); const img = el('img'); img.src = src; box.append(img);
+    box.onclick = () => box.remove(); document.body.append(box);
+    document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { box.remove(); document.removeEventListener('keydown', esc); } });
+  }
+
+  function applyChat(chat) {
+    state.chat = chat;
+    if (!ui) return;
+    const closed = !chat.can_reply;
+    ui.closed.classList.toggle('d-none', !closed);
+    ui.form.classList.toggle('d-none', closed);
+    renderHeader(chat);
+  }
+
+  // ---------- sending ----------
+  async function sendText() {
+    const text = ui.text.value.trim();
+    if (!text) return;
+    ui.text.value = ''; autosize(); ui.send.disabled = true;
+    const body = new FormData(); body.append('text', text);
+    await deliver({text, attachments: []}, body);
+  }
+  async function sendImage(file) {
+    if (state.chat && !state.chat.can_reply) return;
+    const body = new FormData(); body.append('image', file);
+    await deliver({text: '', attachments: [{type: 'image', url: 'local', localUrl: URL.createObjectURL(file)}]}, body);
+  }
+  async function deliver(draft, body) {
+    const item = {...draft, id: `tmp-${++state.tmp}`, out: true, pending: true, at: new Date().toISOString(), body, chatId: state.openId};
+    state.pending.push(item);
+    renderMessages({forceBottom: true});
+    try {
+      const data = await api(URLS.send(item.chatId), {method: 'POST', body});
+      state.pending = state.pending.filter((p) => p !== item);
+      if (state.openId === item.chatId) {
+        const msg = data.message;
+        const local = item.attachments?.[0]?.localUrl;
+        if (local && msg.attachments?.[0]) msg.attachments[0].localUrl = local;
+        state.messages.set(msg.id, msg);
+        renderMessages({forceBottom: true});
+      }
+      poll();
+    } catch (error) {
+      item.pending = false; item.failed = true; item.error = error.message || 'Не отправлено';
+      renderMessages({forceBottom: true});
+    }
+  }
+  function retrySend(item) {
+    state.pending = state.pending.filter((p) => p !== item);
+    deliver({text: item.text, attachments: item.attachments}, item.body);
+  }
+
+  // ---------- polling ----------
+  async function poll(full) {
+    if (state.polling && !full) return;
+    state.polling = true;
+    const chatId = state.openId;
+    const params = new URLSearchParams();
+    if (chatId) {
+      params.set('c', chatId);
+      if (!full && state.cursor) params.set('after', state.cursor);
+      if (!document.hidden) params.set('read', '1');
+    }
+    try {
+      const data = await api(`${URLS.updates}?${params}`);
+      state.conversations = data.conversations;
+      if (chatId && chatId === state.openId && data.chat) {
+        let incoming = false;
+        if (data.full) state.messages = new Map();
+        for (const m of data.messages || []) {
+          if (!state.messages.has(m.id) && !m.out) incoming = true;
+          state.messages.set(m.id, m);
+        }
+        if (data.full) state.hasMore = !!data.has_more;
+        state.cursor = data.cursor || state.cursor;
+        applyChat(data.chat);
+        renderMessages({forceBottom: data.full, incoming});
+      } else if (chatId && chatId === state.openId && !data.chat) {
+        state.openId = null;
+      }
+      renderList();
+      setUnread(data.unread_total);
+    } catch (e) {
+      /* offline: next round */
+    } finally {
+      state.polling = false;
+    }
+  }
+
+  async function loadOlder() {
+    if (!state.hasMore || state.loadingOlder || !state.messages.size) return;
+    state.loadingOlder = true;
+    const chatId = state.openId;
+    const first = [...state.messages.values()].sort((a, b) => (a.at < b.at ? -1 : 1))[0];
+    try {
+      const data = await api(`${URLS.updates}?c=${chatId}&before=${first.id}`);
+      if (chatId === state.openId) {
+        for (const m of data.older || []) state.messages.set(m.id, m);
+        state.hasMore = !!data.has_more;
+        renderMessages({prepended: true});
+      }
+    } catch (e) { /* try again on the next scroll */ }
+    state.loadingOlder = false;
+  }
+
+  function loop() {
+    poll().finally(() => setTimeout(loop, document.hidden ? 10000 : 2000));
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+
+  const syncBtn = document.getElementById('dm-sync');
+  if (syncBtn) {
+    syncBtn.onclick = async () => {
+      syncBtn.disabled = true; syncBtn.style.opacity = .5;
+      try {
+        const data = await api(URLS.sync, {method: 'POST'});
+        await poll(true);
+        alert(`Загружено переписок: ${data.chats}, новых сообщений: ${data.messages}`);
+      } catch (error) { alert(error.message); }
+      syncBtn.disabled = false; syncBtn.style.opacity = 1;
+    };
+  }
+
+  state.unread = null;
+  if (state.openId) { buildChat(); app.classList.add('chat-open'); }
+  poll(true).then(() => {
+    const conv = state.conversations.find((c) => c.id === state.openId);
+    if (conv) renderHeader(conv);
+    setTimeout(loop, 2000);
+  });
+})();
+</script>
+{% endblock %}

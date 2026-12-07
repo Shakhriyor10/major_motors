@@ -4,6 +4,7 @@ from django.views.generic import TemplateView
 
 from . import views
 from . import lead_intake
+from . import direct_views
 from . import checkers as checkers_views
 from . import snake as snake_views
 from . import battleship as battleship_views
@@ -15,6 +16,12 @@ urlpatterns = [
     path('privacy/', TemplateView.as_view(template_name='crm/privacy.html'), name='privacy'),
     path('webhooks/meta/', lead_intake.meta_webhook, name='webhook-meta'),
     path('webhooks/leads/<str:token>/', lead_intake.incoming_lead_webhook, name='webhook-leads'),
+    path('direct/', direct_views.inbox, name='direct'),
+    path('direct/api/updates/', direct_views.updates, name='direct-updates'),
+    path('direct/api/unread/', direct_views.unread, name='direct-unread'),
+    path('direct/api/sync/', direct_views.sync, name='direct-sync'),
+    path('direct/api/<int:conversation_id>/send/', direct_views.send, name='direct-send'),
+    path('direct/api/<int:conversation_id>/lead/', direct_views.make_lead, name='direct-lead'),
     path('accountant/login/', views.accountant_login, name='accountant-login'),
     path('accountant/logout/', views.accountant_logout, name='accountant-logout'),
     path('accountant/', views.accountant, name='accountant'),

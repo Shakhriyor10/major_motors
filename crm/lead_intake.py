@@ -197,11 +197,17 @@ def _deliver(lead, created, contact, source, detail, comment):
 # --- Meta Lead Ads -------------------------------------------------------------------------
 
 def verify_meta_signature(body, header):
-    """X-Hub-Signature-256 check; skipped only when the app secret is not configured."""
-    if not settings.META_APP_SECRET:
+    """X-Hub-Signature-256 check against the Meta app secret or the Instagram app secret.
+
+    Skipped only when no secret is configured.
+    """
+    secrets = [secret for secret in (settings.META_APP_SECRET, settings.INSTAGRAM_APP_SECRET) if secret]
+    if not secrets:
         return True
-    expected = 'sha256=' + hmac.new(settings.META_APP_SECRET.encode(), body, hashlib.sha256).hexdigest()
-    return hmac.compare_digest(expected, header or '')
+    return any(
+        hmac.compare_digest('sha256=' + hmac.new(secret.encode(), body, hashlib.sha256).hexdigest(), header or '')
+        for secret in secrets
+    )
 
 
 def _graph_get(path, params):
@@ -317,6 +323,11 @@ def meta_webhook(request):
         payload = json.loads(request.body.decode('utf-8') or '{}')
     except ValueError:
         return HttpResponse('bad json', status=400)
+    if payload.get('object') == 'instagram':
+        from .instagram_direct import handle_instagram_webhook
+
+        handle_instagram_webhook(payload)
+        return HttpResponse('ok')
     for entry in payload.get('entry') or []:
         for change in entry.get('changes') or []:
             if change.get('field') != 'leadgen':
