@@ -1,5 +1,6 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path
+from django.views.generic import TemplateView
 
 from . import views
 from . import lead_intake
@@ -10,6 +11,8 @@ from . import classic_snake as classic_snake_views
 from . import game_2048 as game_2048_views
 
 urlpatterns = [
+    # Public page, linked from Meta lead forms and the Meta app settings.
+    path('privacy/', TemplateView.as_view(template_name='crm/privacy.html'), name='privacy'),
     path('webhooks/meta/', lead_intake.meta_webhook, name='webhook-meta'),
     path('webhooks/leads/<str:token>/', lead_intake.incoming_lead_webhook, name='webhook-leads'),
     path('accountant/login/', views.accountant_login, name='accountant-login'),
