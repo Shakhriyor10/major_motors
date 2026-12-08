@@ -4,6 +4,7 @@ A wish is fulfilled when the chosen car itself is back on sale, or when a new
 car with the same name arrives after the wish was recorded (new arrivals are
 usually added as new vehicles, not by re-activating the old one).
 """
+import json
 import re
 from html import escape
 
@@ -158,6 +159,49 @@ def record_car_interest(lead, vehicle_id, notify, comment, contact=None, employe
     )
 
 
+MAX_CARS_PER_CONTACT = 10
+
+
+def parse_car_choices(post):
+    """Cars picked in the add-lead form: the ones added to the list plus the one still in the picker.
+
+    Each item is (vehicle_id, body colour keys, interior colour keys, notify). Repeats are dropped.
+    """
+    items = []
+    try:
+        data = json.loads(post.get('cars_json') or '[]')
+    except ValueError:
+        data = []
+    for item in data if isinstance(data, list) else []:
+        if not isinstance(item, dict):
+            continue
+        body, interior = item.get('body'), item.get('interior')
+        items.append((
+            str(item.get('vehicle_id') or '').strip(),
+            [str(key) for key in body] if isinstance(body, list) else [],
+            [str(key) for key in interior] if isinstance(interior, list) else [],
+            bool(item.get('notify')),
+        ))
+    current = (post.get('vehicle_id') or '').strip()
+    if current:
+        items.append((
+            current,
+            post.getlist('car_body_colors'),
+            post.getlist('car_interior_colors'),
+            post.get('car_notify') == '1',
+        ))
+    unique, seen = [], set()
+    for vehicle_id, body, interior, notify in items:
+        if not vehicle_id.isdigit():
+            continue
+        key = (vehicle_id, tuple(sorted(set(body))), tuple(sorted(set(interior))))
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append((vehicle_id, body, interior, notify))
+    return unique[:MAX_CARS_PER_CONTACT]
+
+
 def resolve_called(lead):
     """A new call or visit after the car arrived means the client was reached."""
     return lead.car_interests.filter(
@@ -268,11 +312,16 @@ def describe_lead_cars(lead):
     waiting = [i for i in interests if i.is_waiting]
     for interest in interests:
         interest.colors_label = wish_colors(interest)
-    latest = interests[0] if interests else None
+    # Cars asked about on the last visit or call (several when the client compared models).
+    recent = []
+    if interests:
+        latest = interests[0]
+        same_visit = [i for i in interests if latest.contact_id and i.contact_id == latest.contact_id]
+        recent = [i for i in (same_visit or [latest]) if not i.notify_when_available]
     return {
         'need_call': need_call,
         'waiting': waiting,
-        'latest': latest if latest and not latest.notify_when_available else None,
+        'recent': recent,
     }
 
 

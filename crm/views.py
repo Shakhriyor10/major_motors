@@ -62,6 +62,7 @@ from .lead_cars import (
     car_call_due_exists,
     car_waiting_exists,
     describe_lead_cars,
+    parse_car_choices,
     record_car_interest,
     resolve_called,
     sync_car_interests,
@@ -1311,6 +1312,32 @@ def describe_lead_history(lead, today):
     }
 
 
+def describe_lead_managers(lead):
+    """Everyone who served the client: the current manager first, then the others, newest first.
+
+    Uses the prefetched ``served_contacts``; each entry says how many visits and calls they had.
+    """
+    counts, last_seen = {}, {}
+    for order, contact in enumerate(getattr(lead, 'served_contacts', [])):
+        counts[contact.employee_id] = counts.get(contact.employee_id, 0) + 1
+        last_seen[contact.employee_id] = (order, contact.employee)
+    if lead.employee_id and lead.employee_id not in last_seen:
+        last_seen[lead.employee_id] = (-1, lead.employee)
+    ordered = sorted(
+        last_seen.items(),
+        key=lambda item: (item[0] != lead.employee_id, -item[1][0]),
+    )
+    return [
+        {
+            'id': employee_id,
+            'name': str(employee),
+            'count': counts.get(employee_id, 0),
+            'is_current': employee_id == lead.employee_id,
+        }
+        for employee_id, (_, employee) in ordered
+    ]
+
+
 def describe_lead_due(next_action_date, today):
     """Short label and tone for the "next date" column."""
     if not next_action_date:
@@ -1488,10 +1515,11 @@ def leads(request, manager_id=None):
             if contact_type == 'call':
                 lead.call_count = (lead.call_count or 0) + 1
                 lead.last_call_at = date.today()
-                lead.employee_id = employee_id
             else:
                 lead.visit_count = (lead.visit_count or 0) + 1
                 lead.visit_date = date.today()
+            # The latest manager leads the client; the earlier ones stay in the contact history.
+            if employee_id:
                 lead.employee_id = employee_id
             if can_rate_manager:
                 lead.manager_rating = manager_rating
@@ -1510,27 +1538,39 @@ def leads(request, manager_id=None):
                 next_action_date=next_action_date,
                 created_by=request.user if request.user.is_authenticated else None,
             )
-            car_interest = record_car_interest(
-                lead,
-                request.POST.get('vehicle_id'),
-                notify=request.POST.get('car_notify') == '1',
-                comment=comment,
-                contact=contact,
-                employee_id=employee_id,
-                user=request.user,
-                body_colors=request.POST.getlist('car_body_colors'),
-                interior_colors=request.POST.getlist('car_interior_colors'),
-            )
-            notify_lead_saved(lead, contact_type, created=created, car_interest=car_interest)
+            car_interests = []
+            for vehicle_id, body_colors, interior_colors, notify in parse_car_choices(request.POST):
+                interest = record_car_interest(
+                    lead,
+                    vehicle_id,
+                    notify=notify,
+                    comment=comment,
+                    contact=contact,
+                    employee_id=employee_id,
+                    user=request.user,
+                    body_colors=body_colors,
+                    interior_colors=interior_colors,
+                )
+                if interest and interest not in car_interests:
+                    car_interests.append(interest)
+            notify_lead_saved(lead, contact_type, created=created, car_interest=car_interests)
         return redirect(get_return_url())
     # Keep "car is in stock" labels right even if the bot is down.
     sync_car_interests()
     leads_qs = LeadEntry.objects.select_related('employee').prefetch_related(
-        Prefetch('car_interests', queryset=LeadCarInterest.objects.select_related('vehicle', 'available_vehicle'))
+        Prefetch('car_interests', queryset=LeadCarInterest.objects.select_related('vehicle', 'available_vehicle')),
+        Prefetch(
+            'contacts',
+            queryset=LeadContact.objects.filter(employee__isnull=False).select_related('employee'),
+            to_attr='served_contacts',
+        ),
     )
     if selected_manager:
-        # A manager's own page shows only the leads they served.
-        leads_qs = leads_qs.filter(employee=selected_manager)
+        # A manager's own page shows every lead they served, also when a colleague served it later.
+        leads_qs = leads_qs.filter(
+            Q(employee=selected_manager)
+            | Q(pk__in=LeadContact.objects.filter(employee=selected_manager).values('lead_id'))
+        )
     search_query = request.GET.get('q', '').strip()
     status_filter = request.GET.get('status', 'active')
     period_filter = request.GET.get('period', 'all')
@@ -1604,6 +1644,7 @@ def leads(request, manager_id=None):
         lead.due = describe_lead_due(lead.next_action_date, today)
         lead.history = describe_lead_history(lead, today)
         lead.cars = describe_lead_cars(lead)
+        lead.managers = describe_lead_managers(lead)
         lead.tel_href = phone_tel_href(lead.phone)
         lead.source_label = source_label(lead.source)
 

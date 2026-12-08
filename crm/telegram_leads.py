@@ -47,19 +47,27 @@ def format_lead_message(lead, contact_type, created=True, car_interest=None, req
         else 'Не указана'
     )
     car_line = ''
-    if car_interest:
+    interests = car_interest if isinstance(car_interest, (list, tuple)) else [car_interest] if car_interest else []
+    if interests:
         from .lead_cars import wish_colors
 
-        on_sale = bool(car_interest.vehicle and car_interest.vehicle.status == 'for_sale')
-        if car_interest.notify_when_available:
-            state = 'нет в нужном цвете' if on_sale else 'нет в наличии'
-            state += ' · сообщить при наличии'
+        rows = []
+        for interest in interests:
+            on_sale = bool(interest.vehicle and interest.vehicle.status == 'for_sale')
+            if interest.notify_when_available:
+                state = 'нет в нужном цвете' if on_sale else 'нет в наличии'
+                state += ' · сообщить при наличии'
+            else:
+                state = 'в наличии' if on_sale else 'нет в наличии'
+            colors = wish_colors(interest)
+            rows.append(
+                f'{escape(interest.vehicle_label)} ({state})'
+                + (f'\n    цвет: {escape(colors)}' if colors else '')
+            )
+        if len(rows) == 1:
+            car_line = f'<b>Интересует машина:</b> {rows[0]}\n'
         else:
-            state = 'в наличии' if on_sale else 'нет в наличии'
-        car_line = f'<b>Интересует машина:</b> {escape(car_interest.vehicle_label)} ({state})\n'
-        colors = wish_colors(car_interest)
-        if colors:
-            car_line += f'<b>Желаемый цвет:</b> {escape(colors)}\n'
+            car_line = '<b>Интересуют машины:</b>\n' + ''.join(f'{n}. {row}\n' for n, row in enumerate(rows, 1))
     return (
         f'<b>🔔 {heading}</b>\n\n'
         f'<b>Имя:</b> {escape(lead.name)}\n'

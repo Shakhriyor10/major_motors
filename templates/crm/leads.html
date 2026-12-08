@@ -68,7 +68,9 @@
           <input type="date" name="next_action_date" class="form-control">
         </div>
         <div class="col-md-8 lead-car-picker" id="leadCarPicker">
-          <label class="form-label" for="leadCarSearch">Какая машина интересует <span class="text-muted fw-normal">(необязательно)</span></label>
+          <label class="form-label" for="leadCarSearch">Какие машины интересуют <span class="text-muted fw-normal">(необязательно, можно несколько)</span></label>
+          <div class="lead-cars-added d-none" id="leadCarsAdded" aria-live="polite"></div>
+          <input type="hidden" name="cars_json" id="leadCarsJson">
           <div class="position-relative">
             <div class="input-group">
               <span class="input-group-text" aria-hidden="true">🚗</span>
@@ -93,11 +95,11 @@
           <div class="lead-car-wait" id="leadCarBox">
             <div class="row g-3 mb-2">
               <div class="col-12 col-lg-6">
-                <label class="form-label small fw-semibold mb-1">Цвет кузова <span class="text-muted fw-normal">(необязательно)</span></label>
+                <label class="form-label small fw-semibold mb-1">Цвет кузова <span class="text-muted fw-normal">(можно несколько — подойдёт любой)</span></label>
                 {% include 'crm/_color_chips.html' with field='car_body_colors' options=body_color_options selected='' prefix='lead' label='Желаемый цвет кузова' %}
               </div>
               <div class="col-12 col-lg-6">
-                <label class="form-label small fw-semibold mb-1">Цвет салона <span class="text-muted fw-normal">(необязательно)</span></label>
+                <label class="form-label small fw-semibold mb-1">Цвет салона <span class="text-muted fw-normal">(можно несколько — подойдёт любой)</span></label>
                 {% include 'crm/_color_chips.html' with field='car_interior_colors' options=interior_color_options selected='' prefix='lead' label='Желаемый цвет салона' %}
               </div>
             </div>
@@ -110,6 +112,8 @@
                 🔔 <strong>Сообщить при наличии</strong> — когда такая машина появится в продаже, бот напишет в группу, что этому клиенту надо позвонить
               </label>
             </div>
+            <button type="button" class="btn btn-outline-primary btn-sm mt-3" id="leadCarAddMore">＋ Добавить ещё машину</button>
+            <span class="small text-muted ms-2">эта машина сохранится в списке, а здесь можно выбрать следующую</span>
           </div>
         </div>
         <div class="col-12">
@@ -726,6 +730,16 @@
       border-radius: 12px;
       padding: 0.75rem 0.9rem;
     }
+    .lead-cars-added { display: flex; flex-direction: column; gap: .35rem; margin-bottom: .5rem; }
+    .lead-car-added { display: flex; align-items: center; gap: .5rem; padding: .4rem .6rem; border: 1px solid var(--theme-border, #dee2e6); border-radius: .5rem; background: var(--theme-bg, #f8f9fa); font-size: .9rem; }
+    .lead-car-added-main { flex: 1; min-width: 0; }
+    .lead-car-added-colors { color: var(--bs-secondary-color, #6c757d); font-size: .82rem; }
+    .lead-car-added-remove { border: 0; background: none; color: #dc3545; font-size: 1rem; line-height: 1; padding: .15rem .35rem; }
+    .lead-managers-cell { min-width: 140px; }
+    .lead-manager { white-space: nowrap; color: var(--bs-secondary-color, #6c757d); font-size: .85rem; }
+    .lead-manager.is-current { color: inherit; font-weight: 600; font-size: .95rem; }
+    .lead-manager.is-me { text-decoration: underline; text-decoration-color: #0d6efd; text-underline-offset: 3px; }
+    .lead-manager-count { font-weight: 400; color: var(--bs-secondary-color, #6c757d); font-size: .8rem; }
     .lead-day-row td { background: var(--theme-bg, #f5f6f8) !important; font-weight: 700; font-size: .85rem; padding: .45rem .75rem; color: var(--theme-text, #20242a); border-bottom: 0; }
 </style>
 {% endblock %}
@@ -962,12 +976,67 @@
         document.querySelectorAll('#leadForm input[name="car_body_colors"], #leadForm input[name="car_interior_colors"]').forEach((input) => { input.checked = false; });
         search.focus();
       });
+      // Several cars per visit: "add one more" moves the chosen car into the list above the picker.
+      const addedBox = document.getElementById('leadCarsAdded');
+      const addedJson = document.getElementById('leadCarsJson');
+      const addMoreButton = document.getElementById('leadCarAddMore');
+      const added = [];
+      const sameCar = (a, b) => a.vehicle_id === b.vehicle_id
+        && [...a.body].sort().join() === [...b.body].sort().join()
+        && [...a.interior].sort().join() === [...b.interior].sort().join();
+      const currentCar = () => {
+        const vehicle = byId.get(hiddenId.value);
+        if (!vehicle) return null;
+        return {
+          vehicle_id: String(vehicle.id),
+          name: vehicle.name,
+          body: checkedKeys('car_body_colors'),
+          interior: checkedKeys('car_interior_colors'),
+          notify: !notifyInput.disabled && notifyInput.checked,
+        };
+      };
+      const renderAdded = () => {
+        addedJson.value = JSON.stringify(added);
+        addedBox.classList.toggle('d-none', !added.length);
+        addedBox.innerHTML = added.map((car, index) => {
+          const colors = describeColors(car.body, car.interior);
+          return `<div class="lead-car-added">
+              <span class="lead-car-added-main"><strong>${index + 1}. 🚗 ${escapeHtml(car.name)}</strong>
+                ${colors ? `<span class="lead-car-added-colors d-block">${escapeHtml(colors)}</span>` : ''}</span>
+              ${car.notify ? '<span title="Сообщить при наличии">🔔</span>' : ''}
+              <button type="button" class="lead-car-added-remove" data-remove="${index}" title="Убрать">✕</button>
+            </div>`;
+        }).join('');
+        search.placeholder = added.length
+          ? 'Выберите ещё одну машину или оставьте пустым'
+          : 'Нажмите, чтобы выбрать, или начните вводить название';
+      };
+      const resetPicker = () => {
+        choose(null);
+        document.querySelectorAll('#leadForm input[name="car_body_colors"], #leadForm input[name="car_interior_colors"]').forEach((input) => { input.checked = false; });
+      };
+      addMoreButton?.addEventListener('click', () => {
+        const car = currentCar();
+        if (!car) return;
+        if (!added.some((item) => sameCar(item, car))) added.push(car);
+        renderAdded();
+        resetPicker();
+        search.focus();
+      });
+      addedBox?.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-remove]');
+        if (!button) return;
+        added.splice(Number(button.dataset.remove), 1);
+        renderAdded();
+      });
+
       twinHint.addEventListener('click', (event) => {
         const button = event.target.closest('[data-twin-id]');
         if (button) choose(byId.get(button.dataset.twinId));
       });
       document.getElementById('leadForm')?.addEventListener('submit', () => {
         if (!hiddenId.value) search.value = '';
+        addedJson.value = JSON.stringify(added);
       });
     })();
   </script>

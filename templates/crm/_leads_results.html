@@ -59,10 +59,10 @@
                       <button type="button" class="lead-car-resolve" data-interest-id="{{ interest.id }}" title="Отметить, что клиенту позвонили">✓ Позвонили</button>
                     </div>
                   {% endfor %}
-                  {% if lead.cars.waiting or lead.cars.latest %}
+                  {% if lead.cars.waiting or lead.cars.recent %}
                     <span class="lead-tags">
                       {% for interest in lead.cars.waiting %}<span class="lead-tag lead-tag-car-wait" title="Сообщить при наличии{% if interest.comment %}: {{ interest.comment }}{% endif %}">⏳ Ждёт: {{ interest.vehicle.name|default:interest.vehicle_label }}{% if interest.colors_label %} · {{ interest.colors_label }}{% endif %}</span>{% endfor %}
-                      {% if lead.cars.latest %}<span class="lead-tag lead-tag-car" title="{{ lead.cars.latest.vehicle_label }}{% if lead.cars.latest.comment %} — {{ lead.cars.latest.comment }}{% endif %}">🚗 {{ lead.cars.latest.vehicle.name|default:lead.cars.latest.vehicle_label }}{% if lead.cars.latest.colors_label %} · {{ lead.cars.latest.colors_label }}{% endif %}</span>{% endif %}
+                      {% for interest in lead.cars.recent %}<span class="lead-tag lead-tag-car" title="{{ interest.vehicle_label }}{% if interest.comment %} — {{ interest.comment }}{% endif %}">🚗 {{ interest.vehicle.name|default:interest.vehicle_label }}{% if interest.colors_label %} · {{ interest.colors_label }}{% endif %}</span>{% endfor %}
                     </span>
                   {% endif %}
                   {% if lead.history.is_repeat or lead.history.was_in_showroom %}
@@ -75,7 +75,13 @@
                 <td>{% if lead.tel_href %}<a href="{{ lead.tel_href }}" class="lead-phone-link" title="Позвонить">📞 <span class="lead-phone-text">{{ lead.phone }}</span></a>{% else %}{{ lead.phone }}{% endif %}</td>
                 <td>{% if lead.visit_date %}{{ lead.visit_date|date:"d.m.Y" }}<span class="lead-ago">{{ lead.history.visit_ago }}</span>{% else %}—{% endif %}</td>
                 <td>{% if lead.history.visits_label %}<button type="button" class="lead-count lead-count-{{ lead.history.visits_level }} lead-history-button" data-lead-id="{{ lead.id }}" title="Показать все обращения">{{ lead.history.visits_label }}</button>{% else %}<span class="text-muted">—</span>{% endif %}</td>
-                <td>{{ lead.employee|default:"—" }}{% if lead.manager_rating %} <span class="badge text-bg-light border">{{ lead.manager_rating }}/10</span>{% endif %}</td>
+                <td class="lead-managers-cell">
+                  {% for manager in lead.managers %}
+                    <div class="lead-manager{% if manager.is_current %} is-current{% endif %}{% if selected_manager and manager.id == selected_manager.id %} is-me{% endif %}" title="{% if manager.is_current %}Ведёт клиента сейчас{% else %}Тоже обслуживал клиента{% endif %}{% if manager.count %} · обращений: {{ manager.count }}{% endif %}">
+                      {{ manager.name }}{% if manager.count > 1 %} <span class="lead-manager-count">×{{ manager.count }}</span>{% endif %}{% if manager.is_current and lead.manager_rating %} <span class="badge text-bg-light border">{{ lead.manager_rating }}/10</span>{% endif %}
+                    </div>
+                  {% empty %}—{% endfor %}
+                </td>
                 <td>{% if lead.last_call_at %}{{ lead.last_call_at|date:"d.m.Y" }}<span class="lead-ago">{{ lead.history.call_ago }}</span>{% else %}—{% endif %}</td>
                 <td>{% if lead.history.calls_label %}<button type="button" class="lead-count lead-count-{{ lead.history.calls_level }} lead-history-button" data-lead-id="{{ lead.id }}" title="Показать все обращения">{{ lead.history.calls_label }}</button>{% else %}<span class="text-muted">—</span>{% endif %}</td>
                 <td class="lead-due-cell">{% if lead.next_action_date %}<strong>{{ lead.next_action_date|date:"d.m.Y" }}</strong>{% if lead.due.label %}<span class="lead-due-badge lead-due-{{ lead.due.tone }}">{{ lead.due.label }}</span>{% endif %}{% else %}—{% endif %}</td>
