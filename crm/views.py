@@ -57,6 +57,7 @@ from .models import (
 )
 from .colors import BODY_COLORS, BODY_LABELS, INTERIOR_COLORS, INTERIOR_LABELS, clean_keys
 from .lead_intake import source_label
+from .search import phone_q
 from .lead_cars import (
     car_call_due_exists,
     car_waiting_exists,
@@ -625,7 +626,8 @@ def accountant_salary_api(request):
         if query:
             employees = employees.filter(
                 Q(first_name__icontains=query) | Q(last_name__icontains=query) |
-                Q(position__icontains=query) | Q(phone_primary__icontains=query)
+                Q(position__icontains=query) | Q(phone_primary__icontains=query) |
+                phone_q('phone_primary', query)
             )
         employee_rows = list(employees)
         employee_ids = [employee.id for employee in employee_rows]
@@ -1084,6 +1086,7 @@ def customers(request):
         customers_qs = customers_qs.filter(
             Q(full_name__icontains=search_query)
             | Q(phone__icontains=search_query)
+            | phone_q('phone', search_query)
             | Q(inn__icontains=search_query)
             | Q(pinfl__icontains=search_query)
         )
@@ -1535,9 +1538,13 @@ def leads(request, manager_id=None):
         period_filter = 'all'
     if search_query:
         leads_qs = leads_qs.filter(
-            Q(name__icontains=search_query) | Q(phone__icontains=search_query)
+            Q(name__icontains=search_query)
+            | Q(phone__icontains=search_query)
+            | phone_q('phone', search_query)
+            | Q(comment__icontains=search_query)
         )
-    if status_filter == 'active':
+    # A search looks through every lead, closed ones too, unless a status is picked.
+    if status_filter == 'active' and not search_query:
         leads_qs = leads_qs.exclude(status=LeadEntry.Status.CLOSED)
     elif status_filter in LeadEntry.Status.values:
         leads_qs = leads_qs.filter(status=status_filter)
