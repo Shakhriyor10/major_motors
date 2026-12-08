@@ -1353,6 +1353,27 @@ def lead_history(request, lead_id):
     })
 
 
+LEAD_SORTS = {
+    'smart': 'По важности',
+    'new': 'Сначала новые',
+    'old': 'Сначала старые',
+    'contact': 'По последнему обращению',
+}
+_MONTHS_GENITIVE = (
+    'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+    'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',
+)
+
+
+def lead_day_label(day, today):
+    if day == today:
+        return 'Сегодня'
+    if day == today - timedelta(days=1):
+        return 'Вчера'
+    label = f'{day.day} {_MONTHS_GENITIVE[day.month - 1]}'
+    return label if day.year == today.year else f'{label} {day.year}'
+
+
 @login_required
 def leads(request, manager_id=None):
     employees_qs = CashEmployee.objects.order_by('last_name', 'first_name')
@@ -1540,7 +1561,15 @@ def leads(request, manager_id=None):
         leads_qs = leads_qs.filter(lead_period_conditions(today)[period_filter])
 
     sort = request.GET.get('sort', 'smart')
-    if sort == 'status':
+    if sort not in LEAD_SORTS and sort not in ('status', '-status'):
+        sort = 'smart'
+    if sort == 'new':
+        leads_qs = leads_qs.order_by('-created_at', '-id')
+    elif sort == 'old':
+        leads_qs = leads_qs.order_by('created_at', 'id')
+    elif sort == 'contact':
+        leads_qs = leads_qs.order_by(F('last_interaction_at').desc(nulls_last=True), '-created_at')
+    elif sort == 'status':
         leads_qs = leads_qs.order_by('status', '-last_interaction_at', '-created_at')
     elif sort == '-status':
         leads_qs = leads_qs.order_by('-status', '-last_interaction_at', '-created_at')
@@ -1557,7 +1586,14 @@ def leads(request, manager_id=None):
 
     paginator = Paginator(leads_qs, 50)
     page_obj = paginator.get_page(request.GET.get('page'))
+    previous_day = None
     for lead in page_obj:
+        if sort in ('new', 'old'):
+            # Day headers: "Сегодня", "Вчера", "5 декабря" between the rows.
+            added_on = timezone.localtime(lead.created_at).date()
+            if added_on != previous_day:
+                lead.day_header = lead_day_label(added_on, today)
+                previous_day = added_on
         lead.due = describe_lead_due(lead.next_action_date, today)
         lead.history = describe_lead_history(lead, today)
         lead.cars = describe_lead_cars(lead)
@@ -1573,6 +1609,7 @@ def leads(request, manager_id=None):
             'page_obj': page_obj,
             'employees': employees_qs,
             'sort': sort,
+            'sort_options': LEAD_SORTS.items(),
             'search_query': search_query,
             'status_filter': status_filter,
             'period_filter': period_filter,

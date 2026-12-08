@@ -140,6 +140,14 @@
             <option value="all" {% if status_filter == 'all' %}selected{% endif %}>Все</option>
           </select>
         </div>
+        <div class="col-md-3">
+          <label class="form-label">Сортировка</label>
+          <select id="leadSort" class="form-select">
+            {% for key, label in sort_options %}
+              <option value="{{ key }}" {% if sort == key %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
       </div>
       <div id="leadsResults">
         {% include 'crm/_leads_results.html' %}
@@ -718,7 +726,8 @@
       border-radius: 12px;
       padding: 0.75rem 0.9rem;
     }
-  </style>
+    .lead-day-row td { background: var(--theme-bg, #f5f6f8) !important; font-weight: 700; font-size: .85rem; padding: .45rem .75rem; color: var(--theme-text, #20242a); border-bottom: 0; }
+</style>
 {% endblock %}
 
 {% block extra_scripts %}
@@ -965,6 +974,7 @@
   <script>
     const leadSearchInput = document.getElementById('leadSearch');
     const leadStatusFilter = document.getElementById('leadStatusFilter');
+    const leadSort = document.getElementById('leadSort');
     let leadsTableBody = document.getElementById('leadsTableBody');
     const leadsResults = document.getElementById('leadsResults');
     const leadPhoneDisplay = document.getElementById('leadPhoneDisplay');
@@ -1105,6 +1115,7 @@
         target.searchParams.set('q', (leadSearchInput?.value || '').trim());
         target.searchParams.set('status', leadStatusFilter?.value || 'active');
         target.searchParams.set('period', leadPeriod);
+        target.searchParams.set('sort', leadSort?.value || 'smart');
         target.searchParams.delete('page');
       }
       try {
@@ -1134,6 +1145,10 @@
 
     if (leadStatusFilter) {
       leadStatusFilter.addEventListener('change', () => loadLeads());
+    }
+
+    if (leadSort) {
+      leadSort.addEventListener('change', () => loadLeads());
     }
 
     const leadHistoryUrlTemplate = "{% url 'lead-history' 0 %}";

@@ -31,6 +31,9 @@
           </thead>
           <tbody id="leadsTableBody">
             {% for lead in leads %}
+              {% if lead.day_header %}
+                <tr class="lead-day-row"><td colspan="11">📅 {{ lead.day_header }}</td></tr>
+              {% endif %}
               <tr
                 class="lead-row{% if lead.cars.need_call %} lead-row-car-ready{% elif lead.online_new %} lead-row-online-new{% elif lead.due and lead.priority != 1 %} lead-row-{{ lead.due.tone }}{% endif %}"
                 data-lead-id="{{ lead.id }}"
@@ -149,15 +152,15 @@
         <nav class="mt-3" aria-label="Навигация по лидам">
           <ul class="pagination mb-0">
             <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
-              <a class="page-link" href="?page={% if page_obj.has_previous %}{{ page_obj.previous_page_number }}{% else %}1{% endif %}&q={{ search_query|urlencode }}&status={{ status_filter }}&period={{ period_filter }}">Назад</a>
+              <a class="page-link" href="?page={% if page_obj.has_previous %}{{ page_obj.previous_page_number }}{% else %}1{% endif %}&q={{ search_query|urlencode }}&status={{ status_filter }}&period={{ period_filter }}&sort={{ sort }}">Назад</a>
             </li>
             {% for page_num in page_obj.paginator.page_range %}
               <li class="page-item {% if page_num == page_obj.number %}active{% endif %}">
-                <a class="page-link" href="?page={{ page_num }}&q={{ search_query|urlencode }}&status={{ status_filter }}&period={{ period_filter }}">{{ page_num }}</a>
+                <a class="page-link" href="?page={{ page_num }}&q={{ search_query|urlencode }}&status={{ status_filter }}&period={{ period_filter }}&sort={{ sort }}">{{ page_num }}</a>
               </li>
             {% endfor %}
             <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
-              <a class="page-link" href="?page={% if page_obj.has_next %}{{ page_obj.next_page_number }}{% else %}{{ page_obj.paginator.num_pages }}{% endif %}&q={{ search_query|urlencode }}&status={{ status_filter }}&period={{ period_filter }}">Вперёд</a>
+              <a class="page-link" href="?page={% if page_obj.has_next %}{{ page_obj.next_page_number }}{% else %}{{ page_obj.paginator.num_pages }}{% endif %}&q={{ search_query|urlencode }}&status={{ status_filter }}&period={{ period_filter }}&sort={{ sort }}">Вперёд</a>
             </li>
           </ul>
         </nav>
