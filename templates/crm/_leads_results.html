@@ -25,6 +25,7 @@
               <th>Звонков</th>
               <th>Следующая дата</th>
               <th>Комментарий</th>
+              <th class="lead-quick-cell"><span class="visually-hidden">Добавить обращение</span></th>
               <th>Статус</th>
               <th></th>
             </tr>
@@ -32,7 +33,7 @@
           <tbody id="leadsTableBody">
             {% for lead in leads %}
               {% if lead.day_header %}
-                <tr class="lead-day-row"><td colspan="11">📅 {{ lead.day_header }}</td></tr>
+                <tr class="lead-day-row"><td colspan="12">📅 {{ lead.day_header }}</td></tr>
               {% endif %}
               <tr
                 class="lead-row{% if lead.cars.need_call %} lead-row-car-ready{% elif lead.online_new %} lead-row-online-new{% elif lead.due and lead.priority != 1 %} lead-row-{{ lead.due.tone }}{% endif %}"
@@ -87,7 +88,7 @@
                 <td class="lead-due-cell">{% if lead.next_action_date %}<strong>{{ lead.next_action_date|date:"d.m.Y" }}</strong>{% if lead.due.label %}<span class="lead-due-badge lead-due-{{ lead.due.tone }}">{{ lead.due.label }}</span>{% endif %}{% else %}—{% endif %}</td>
                 <td>
                   <div class="d-flex align-items-center justify-content-between gap-2">
-                    <div class="flex-grow-1">
+                    <div class="flex-grow-1 text-nowrap">
                       {% if lead.comment|length > 15 %}
                         <span class="text-truncate d-inline-block" style="max-width: 180px;">{{ lead.comment|slice:":15" }}…</span>
                       {% else %}{{ lead.comment|default:"—" }}{% endif %}
@@ -95,7 +96,7 @@
                     {% if lead.comment|length > 15 %}
                       <button
                         type="button"
-                        class="btn btn-link p-0 align-baseline lead-comment-button"
+                        class="btn btn-link p-0 d-inline-flex lead-comment-button"
                         data-comment="{{ lead.comment|escapejs }}"
                         aria-label="Посмотреть комментарий"
                         title="Посмотреть комментарий"
@@ -106,10 +107,12 @@
                           </svg>
                       </button>
                     {% endif %}
-                    <button type="button" class="lead-quick-button" aria-label="Добавить звонок или визит" title="Добавить звонок или визит">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a.75.75 0 0 1 .75.75v4.5h4.5a.75.75 0 0 1 0 1.5h-4.5v4.5a.75.75 0 0 1-1.5 0v-4.5h-4.5a.75.75 0 0 1 0-1.5h4.5v-4.5A.75.75 0 0 1 8 2"/></svg>
-                    </button>
                   </div>
+                </td>
+                <td class="lead-quick-cell">
+                  <button type="button" class="lead-quick-button" aria-label="Добавить звонок или визит" title="Добавить звонок или визит">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a.75.75 0 0 1 .75.75v4.5h4.5a.75.75 0 0 1 0 1.5h-4.5v4.5a.75.75 0 0 1-1.5 0v-4.5h-4.5a.75.75 0 0 1 0-1.5h4.5v-4.5A.75.75 0 0 1 8 2"/></svg>
+                  </button>
                 </td>
                 <td class="lead-status-cell">
                   <span class="badge rounded-pill lead-status-badge {% if lead.status == 'open' %}lead-status-open{% elif lead.status == 'waiting' %}lead-status-waiting{% else %}lead-status-closed{% endif %}">
@@ -144,7 +147,7 @@
               </tr>
             {% empty %}
               <tr>
-                <td colspan="11" class="text-muted">Лиды не найдены.</td>
+                <td colspan="12" class="text-muted">Лиды не найдены.</td>
               </tr>
             {% endfor %}
           </tbody>
