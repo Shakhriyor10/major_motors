@@ -27,6 +27,7 @@ from django.db.models import F
 from django.utils import timezone
 
 from .models import DirectConversation, DirectMessage, InstagramAccount, LeadEntry
+from .i18n import tr
 from .lead_intake import _deliver, normalize_phone, save_incoming_lead
 from .telegram_leads import notify_text
 
@@ -82,7 +83,7 @@ def _request(method, path, token, params=None, body=None, timeout=10, via_page=F
             info.get('error_subcode'),
         ) from None
     except urllib.error.URLError as error:
-        raise InstagramError(f'Нет связи с Instagram: {error.reason}') from None
+        raise InstagramError(tr('Нет связи с Instagram: {0}', error.reason)) from None
 
 
 def _token_sha(token):
@@ -106,14 +107,12 @@ def _load_profile(token, via_page):
         )
         me = page.get('instagram_business_account') or {}
         if not me.get('id'):
-            raise InstagramError(
-                'К странице Facebook не привязан Instagram, или у токена страницы нет разрешения instagram_basic.'
-            )
+            raise InstagramError(tr('К странице Facebook не привязан Instagram, или у токена страницы нет разрешения instagram_basic.'))
         return str(me['id']), me
     me = _request('GET', 'me', token, {'fields': 'user_id,username,name,profile_picture_url'})
     ig_user_id = str(me.get('user_id') or me.get('id') or '')
     if not ig_user_id:
-        raise InstagramError('Instagram не вернул ID аккаунта')
+        raise InstagramError(tr('Instagram не вернул ID аккаунта'))
     return ig_user_id, me
 
 
@@ -210,6 +209,16 @@ def _attachments(message):
     if story:
         items.append({'type': 'story_reply', 'url': story.get('url') or '', 'title': ''})
     return items
+
+
+# Saved in Russian as the last message of a chat; the chat list translates them.
+PREVIEWS = {
+    '📷 Фото', '🎬 Видео', '🎤 Голосовое сообщение', '📣 Упомянул вас в истории', '↗️ Публикация', '📎 Вложение',
+}
+
+
+# Saved as the text of a message Instagram does not pass on; translated when shown.
+UNSUPPORTED = 'Сообщение этого типа Instagram не передаёт'
 
 
 def preview_text(text, attachments):
@@ -388,7 +397,7 @@ def _handle_event(event, business_id):
             DirectMessage.objects.filter(mid=mid).update(is_deleted=True, text='', attachments=[], updated_at=timezone.now())
             return
         if message.get('is_unsupported'):
-            message = {**message, 'text': message.get('text') or 'Сообщение этого типа Instagram не передаёт'}
+            message = {**message, 'text': message.get('text') or UNSUPPORTED}
         outgoing = bool(message.get('is_echo')) or (business_id and sender == business_id)
         save_message(
             client_id=recipient if outgoing else sender,
@@ -425,9 +434,9 @@ def can_reply(conversation):
 def _send(conversation, message_body, user, text='', attachments=None):
     account = get_account()
     if account is None:
-        raise InstagramError('Instagram не подключён')
+        raise InstagramError(tr('Instagram не подключён'))
     if not can_reply(conversation):
-        raise InstagramError('Прошло больше 24 часов после последнего сообщения клиента — ответьте из приложения Instagram.')
+        raise InstagramError(tr('Прошло больше 24 часов после последнего сообщения клиента — ответьте из приложения Instagram.'))
     result = _api(
         account, 'POST', 'me/messages',
         body={'recipient': {'id': conversation.igsid}, 'message': message_body},
@@ -435,7 +444,7 @@ def _send(conversation, message_body, user, text='', attachments=None):
     )
     mid = result.get('message_id')
     if not mid:
-        raise InstagramError('Instagram не подтвердил отправку')
+        raise InstagramError(tr('Instagram не подтвердил отправку'))
     message = save_message(
         client_id=conversation.igsid, mid=mid, outgoing=True, text=text, attachments=attachments, user=user,
     )
@@ -445,9 +454,9 @@ def _send(conversation, message_body, user, text='', attachments=None):
 def send_text(conversation, text, user=None):
     text = (text or '').strip()
     if not text:
-        raise InstagramError('Пустое сообщение')
+        raise InstagramError(tr('Пустое сообщение'))
     if len(text) > MAX_TEXT:
-        raise InstagramError(f'Слишком длинное сообщение: не больше {MAX_TEXT} символов')
+        raise InstagramError(tr('Слишком длинное сообщение: не больше {0} символов', MAX_TEXT))
     return _send(conversation, {'text': text}, user, text=text)
 
 
@@ -481,7 +490,7 @@ def sync_history(conversations=50, messages=30):
     """Load recent chats that were written before the CRM was connected. Returns (chats, new messages)."""
     account = get_account()
     if account is None:
-        raise InstagramError('Instagram не подключён')
+        raise InstagramError(tr('Instagram не подключён'))
     message_fields = f'messages.limit({messages}){{id,created_time,from,to,message,attachments}}'
     params = {'platform': 'instagram', 'limit': conversations, 'fields': f'id,updated_time,participants,{message_fields}'}
     try:

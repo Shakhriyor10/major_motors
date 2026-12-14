@@ -9,7 +9,7 @@
 </style>
 </head>
 <body>
-<header class="top"><form method="post" action="{% url 'accountant-logout' %}">{% csrf_token %}<button class="logout" type="submit">Выйти</button></form></header>
+<header class="top"><div style="color:#fff;margin:0 10px 0 auto">{% include 'crm/_language_switch.html' %}</div><form method="post" action="{% url 'accountant-logout' %}">{% csrf_token %}<button class="logout" type="submit">Выйти</button></form></header>
 <main class="wrap"><p class="eyebrow">Major Motors · Бухгалтерия</p><h1 class="title">Главная</h1><p class="intro">Выберите нужный раздел бухгалтерии.</p>
 <nav class="links" aria-label="Разделы бухгалтерии">
 <a class="link-card" href="{% url 'accountant-clients' %}"><span class="link-main"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><span class="link-title">Клиенты и сертификаты</span><span class="link-description">Клиенты, приход и расходы по ним</span></span></span><span class="arrow" aria-hidden="true">→</span></a>

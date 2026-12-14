@@ -14,7 +14,7 @@
 </style>
 </head>
 <body>
-<header class="top"><a href="{% url 'accountant' %}">← Главная бухгалтерии</a><form method="post" action="{% url 'accountant-logout' %}">{% csrf_token %}<button class="logout" type="submit">Выйти</button></form></header>
+<header class="top"><a href="{% url 'accountant' %}">← Главная бухгалтерии</a><div style="color:#fff;margin:0 10px 0 auto">{% include 'crm/_language_switch.html' %}</div><form method="post" action="{% url 'accountant-logout' %}">{% csrf_token %}<button class="logout" type="submit">Выйти</button></form></header>
 <main class="wrap">
 <div class="head"><div><p class="eyebrow">Бухгалтерия</p><h1 class="title">Касса и прочие расходы</h1><p class="sub">Все приходы и расходы общей кассы в одном журнале.</p></div><button class="primary" id="add" type="button">＋ Добавить расход</button></div>
 <div id="notice" class="notice"></div><section class="metrics" aria-label="Сводка общей кассы"><div class="metric clients"><span>Клиентов за период</span><strong id="client-count">—</strong></div><div class="metric income"><span>Общие приходы</span><strong id="income-total">—</strong></div><div class="metric expense"><span>Общие расходы и выплаты</span><strong id="expense-total">—</strong></div><div class="metric other"><span>Прочие расходы</span><strong id="other-total">—</strong></div><div class="metric cash"><span id="cash-label">Остаток общей кассы</span><strong id="cash-total">—</strong></div></section>

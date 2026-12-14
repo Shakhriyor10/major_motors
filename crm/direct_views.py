@@ -13,6 +13,7 @@ from django.utils.dateparse import parse_datetime
 from django.views.decorators.http import require_POST
 
 from . import instagram_direct as direct
+from .i18n import tr
 from .models import DirectConversation, DirectMessage
 
 
@@ -28,13 +29,14 @@ def _iso(value):
 
 def _conversation_json(conversation):
     lead = conversation.lead
+    last_text = conversation.last_message_text
     return {
         'id': conversation.pk,
         'title': conversation.title,
         'name': conversation.name,
         'username': conversation.username,
         'pic': conversation.profile_pic,
-        'last_text': conversation.last_message_text,
+        'last_text': tr(last_text) if last_text in direct.PREVIEWS or last_text == direct.UNSUPPORTED else last_text,
         'last_at': _iso(conversation.last_message_at),
         'last_outgoing': conversation.last_message_outgoing,
         'unread': conversation.unread_count,
@@ -47,7 +49,7 @@ def _message_json(message):
     return {
         'id': message.pk,
         'out': message.direction == DirectMessage.Direction.OUT,
-        'text': message.text,
+        'text': tr(message.text) if message.text == direct.UNSUPPORTED else message.text,
         'attachments': message.attachments,
         'at': _iso(message.created_at),
         'deleted': message.is_deleted,
@@ -150,9 +152,9 @@ def send(request, conversation_id):
         if upload:
             extension = IMAGE_TYPES.get(upload.content_type)
             if not extension:
-                return _error('Можно отправить только фото: JPG, PNG, GIF или WEBP')
+                return _error(tr('Можно отправить только фото: JPG, PNG, GIF или WEBP'))
             if upload.size > MAX_IMAGE_BYTES:
-                return _error('Фото больше 8 МБ')
+                return _error(tr('Фото больше 8 МБ'))
             path = default_storage.save(
                 os.path.join('direct', timezone.localdate().strftime('%Y-%m'), f'{uuid.uuid4().hex}{extension}'),
                 upload,
@@ -172,12 +174,12 @@ def make_lead(request, conversation_id):
     phone = direct.find_phone(request.POST.get('phone', '')) or direct.normalize_phone(request.POST.get('phone', ''))
     digits = ''.join(ch for ch in phone if ch.isdigit())
     if len(digits) < 9:
-        return _error('Введите номер телефона, например 90 123 45 67')
+        return _error(tr('Введите номер телефона, например 90 123 45 67'))
     name = request.POST.get('name', '').strip()
     try:
         lead, created = direct.link_lead(conversation, phone, name=name, user=request.user)
     except ValueError:
-        return _error('Неверный номер телефона')
+        return _error(tr('Неверный номер телефона'))
     return JsonResponse({'ok': True, 'created': created, 'lead': {'id': lead.pk, 'name': lead.name, 'phone': lead.phone}})
 
 

@@ -11,7 +11,10 @@ from html import escape
 from django.db.models import Exists, OuterRef
 from django.utils import timezone
 
+from django.utils.translation import override
+
 from .colors import BODY_LABELS, INTERIOR_LABELS, clean_keys, describe_wish, parse_keys
+from .i18n import tr
 from .models import LeadCarInterest, LeadEntry, Vehicle
 
 
@@ -26,7 +29,7 @@ def format_price(amount, currency):
     if not amount:
         return ''
     text = f'{int(round(amount)):,}'.replace(',', ' ')
-    return f'${text}' if currency == Vehicle.Currency.USD else f'{text} сум'
+    return f'${text}' if currency == Vehicle.Currency.USD else f'{text} {tr("сум")}'
 
 
 def current_price_label(vehicle):
@@ -144,11 +147,13 @@ def record_car_interest(lead, vehicle_id, notify, comment, contact=None, employe
         existing.employee_id = employee_id or existing.employee_id
         existing.save(update_fields=['comment', 'contact', 'employee'])
         return existing
+    with override('ru'):  # saved text does not depend on the manager's language
+        label = vehicle_label(vehicle)
     return LeadCarInterest.objects.create(
         lead=lead,
         contact=contact,
         vehicle=vehicle,
-        vehicle_label=vehicle_label(vehicle),
+        vehicle_label=label,
         body_colors=body,
         interior_colors=interior,
         seen_vehicle_ids=seen_ids,

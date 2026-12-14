@@ -1,0 +1,7 @@
+<form method="post" action="{% url 'set-language' %}" class="language-switch" role="group" aria-label="Язык" style="display:inline-flex;gap:2px;margin:0;padding:2px;border:1px solid currentColor;border-radius:8px;width:max-content;flex:none">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  {% for item in ui_languages %}
+    <button type="submit" name="language" value="{{ item.code }}" title="{{ item.name }}" aria-label="{{ item.name }}" aria-pressed="{{ item.current|yesno:'true,false' }}" style="all:unset;box-sizing:border-box;cursor:pointer;padding:4px 8px;border-radius:6px;font:600 12px/1.2 system-ui,sans-serif;color:inherit;{% if item.current %}background:rgba(127,127,127,.4);{% else %}opacity:.75;{% endif %}">{{ item.short }}</button>
+  {% endfor %}
+</form>

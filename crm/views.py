@@ -16,6 +16,7 @@ from django.http import HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.formats import date_format
 from django.utils.dateparse import parse_date, parse_datetime
 from django.views.decorators.http import require_POST
 
@@ -56,6 +57,7 @@ from .models import (
     VehicleMedia,
 )
 from .colors import BODY_COLORS, BODY_LABELS, INTERIOR_COLORS, INTERIOR_LABELS, clean_keys
+from .i18n import current_language, plural, tr, tr_lazy
 from .lead_intake import source_label
 from .search import phone_q
 from .lead_cars import (
@@ -106,7 +108,7 @@ def tic_tac_toe_page(request):
 @require_POST
 def games_reset(request):
     if not request.user.is_superuser:
-        return JsonResponse({'error': 'Полный сброс доступен только администратору.'}, status=403)
+        return JsonResponse({'error': tr('Полный сброс доступен только администратору.')}, status=403)
     with transaction.atomic():
         tic_count = TicTacToeGame.objects.count()
         checkers_count = CheckersGame.objects.count()
@@ -154,11 +156,11 @@ def tic_tac_toe_join(request, game_id):
     with transaction.atomic():
         game = get_object_or_404(TicTacToeGame.objects.select_for_update(), pk=game_id)
         if game.player_x_id == request.user.id:
-            return JsonResponse({'error': 'Нельзя играть против самого себя.'}, status=400)
+            return JsonResponse({'error': tr('Нельзя играть против самого себя.')}, status=400)
         if game.status != 'waiting' or game.player_o_id:
-            return JsonResponse({'error': 'Эту игру уже занял другой игрок.'}, status=409)
+            return JsonResponse({'error': tr('Эту игру уже занял другой игрок.')}, status=409)
         if TicTacToeGame.objects.filter(Q(player_x=request.user) | Q(player_o=request.user), status__in=['waiting','active']).exclude(pk=game.pk).exists():
-            return JsonResponse({'error': 'Сначала завершите текущую игру.'}, status=409)
+            return JsonResponse({'error': tr('Сначала завершите текущую игру.')}, status=409)
         game.player_o, game.status, game.version = request.user, 'active', game.version + 1
         game.save(update_fields=['player_o','status','version','updated_at'])
     return JsonResponse(_tic_tac_toe_payload(game, request.user))
@@ -168,7 +170,7 @@ def tic_tac_toe_join(request, game_id):
 def tic_tac_toe_state(request, game_id):
     game = get_object_or_404(TicTacToeGame.objects.select_related('player_x','player_o'), pk=game_id)
     if request.user.id not in (game.player_x_id, game.player_o_id):
-        return JsonResponse({'error': 'Нет доступа к этой игре.'}, status=403)
+        return JsonResponse({'error': tr('Нет доступа к этой игре.')}, status=403)
     return JsonResponse(_tic_tac_toe_payload(game, request.user))
 
 
@@ -178,19 +180,19 @@ def tic_tac_toe_move(request, game_id):
     try:
         position = int(json.loads(request.body or '{}').get('position'))
     except (TypeError, ValueError, json.JSONDecodeError):
-        return JsonResponse({'error': 'Некорректный ход.'}, status=400)
+        return JsonResponse({'error': tr('Некорректный ход.')}, status=400)
     if position not in range(9):
-        return JsonResponse({'error': 'Некорректная клетка.'}, status=400)
+        return JsonResponse({'error': tr('Некорректная клетка.')}, status=400)
     with transaction.atomic():
         game = get_object_or_404(TicTacToeGame.objects.select_for_update().select_related('player_x','player_o'), pk=game_id)
         symbol = 'X' if game.player_x_id == request.user.id else ('O' if game.player_o_id == request.user.id else '')
         if not symbol:
-            return JsonResponse({'error': 'Нет доступа к этой игре.'}, status=403)
+            return JsonResponse({'error': tr('Нет доступа к этой игре.')}, status=403)
         if game.status != 'active' or game.current_turn != symbol:
-            return JsonResponse({'error': 'Сейчас нельзя сделать этот ход.'}, status=409)
+            return JsonResponse({'error': tr('Сейчас нельзя сделать этот ход.')}, status=409)
         board = list(game.board)
         if board[position] != '-':
-            return JsonResponse({'error': 'Эта клетка уже занята.'}, status=409)
+            return JsonResponse({'error': tr('Эта клетка уже занята.')}, status=409)
         board[position] = symbol
         game.board = ''.join(board)
         if any(board[a] == board[b] == board[c] == symbol for a,b,c in TIC_TAC_TOE_LINES):
@@ -338,14 +340,14 @@ def accountant_expenses(request):
 @login_required(login_url='accountant-login')
 def accountant_expenses_api(request):
     if not _is_accountant(request.user):
-        return JsonResponse({'error': 'Доступ только для бухгалтера.'}, status=403)
+        return JsonResponse({'error': tr('Доступ только для бухгалтера.')}, status=403)
     if request.method == 'GET':
         date_from = parse_date(request.GET.get('from', '').strip()) if request.GET.get('from') else None
         date_to = parse_date(request.GET.get('to', '').strip()) if request.GET.get('to') else None
         if (request.GET.get('from') and not date_from) or (request.GET.get('to') and not date_to):
-            return JsonResponse({'error': 'Укажите корректный период дат.'}, status=400)
+            return JsonResponse({'error': tr('Укажите корректный период дат.')}, status=400)
         if date_from and date_to and date_from > date_to:
-            return JsonResponse({'error': 'Дата начала периода позже даты окончания.'}, status=400)
+            return JsonResponse({'error': tr('Дата начала периода позже даты окончания.')}, status=400)
         expenses = AccountantOtherExpense.objects.all()
         if date_from:
             expenses = expenses.filter(expense_date__gte=date_from)
@@ -362,7 +364,7 @@ def accountant_expenses_api(request):
             for item in page.object_list
         ], 'total': total, 'amount_total': str(amount_total), 'page': page.number, 'pages': page.paginator.num_pages or 1})
     if request.method != 'POST':
-        return JsonResponse({'error': 'Метод не поддерживается.'}, status=405)
+        return JsonResponse({'error': tr('Метод не поддерживается.')}, status=405)
     action = request.POST.get('action', '')
     expense_id = request.POST.get('id', '').strip()
     try:
@@ -370,31 +372,31 @@ def accountant_expenses_api(request):
             get_object_or_404(AccountantOtherExpense, pk=expense_id).delete()
             return JsonResponse({'ok': True})
         if action != 'save_other_expense':
-            return JsonResponse({'error': 'Неизвестное действие.'}, status=400)
+            return JsonResponse({'error': tr('Неизвестное действие.')}, status=400)
         description = request.POST.get('description', '').strip()
         note = request.POST.get('note', '').strip()
         expense_date = parse_date(request.POST.get('date', ''))
         amount = Decimal(request.POST.get('amount', ''))
         if not description:
-            raise ValueError('Укажите название расхода.')
+            raise ValueError(tr('Укажите название расхода.'))
         if len(description) > 255 or len(note) > 255:
-            raise ValueError('Текст не должен быть длиннее 255 символов.')
+            raise ValueError(tr('Текст не должен быть длиннее 255 символов.'))
         if not expense_date:
-            raise ValueError('Укажите корректную дату расхода.')
+            raise ValueError(tr('Укажите корректную дату расхода.'))
         if not amount.is_finite() or amount <= 0 or amount >= Decimal('1000000000000') or amount.as_tuple().exponent < -2:
-            raise ValueError('Сумма расхода должна быть больше нуля и содержать не более двух знаков после запятой.')
+            raise ValueError(tr('Сумма расхода должна быть больше нуля и содержать не более двух знаков после запятой.'))
         expense = get_object_or_404(AccountantOtherExpense, pk=expense_id) if expense_id else AccountantOtherExpense(created_by=request.user)
         expense.description, expense.amount, expense.expense_date, expense.note = description, amount, expense_date, note
         expense.save()
         return JsonResponse({'ok': True, 'id': expense.id})
     except (InvalidOperation, TypeError, ValueError) as exc:
-        return JsonResponse({'error': str(exc) or 'Проверьте введённые данные.'}, status=400)
+        return JsonResponse({'error': str(exc) or tr('Проверьте введённые данные.')}, status=400)
 
 
 @login_required(login_url='accountant-login')
 def accountant_overview_api(request):
     if not _is_accountant(request.user):
-        return JsonResponse({'error': 'Доступ только для бухгалтера.'}, status=403)
+        return JsonResponse({'error': tr('Доступ только для бухгалтера.')}, status=403)
 
     if request.method == 'GET':
         date_from_raw = request.GET.get('from', '').strip()
@@ -402,9 +404,9 @@ def accountant_overview_api(request):
         date_from = parse_date(date_from_raw) if date_from_raw else None
         date_to = parse_date(date_to_raw) if date_to_raw else None
         if (date_from_raw and not date_from) or (date_to_raw and not date_to):
-            return JsonResponse({'error': 'Укажите корректный период дат.'}, status=400)
+            return JsonResponse({'error': tr('Укажите корректный период дат.')}, status=400)
         if date_from and date_to and date_from > date_to:
-            return JsonResponse({'error': 'Дата начала периода позже даты окончания.'}, status=400)
+            return JsonResponse({'error': tr('Дата начала периода позже даты окончания.')}, status=400)
 
         q = request.GET.get('q', '').strip()
         clients = AccountantClient.objects.all()
@@ -451,13 +453,13 @@ def accountant_overview_api(request):
         take = page_number * 50
         movements = []
         for item in certificates[:take]:
-            movements.append({'id': item.id, 'date': item.client_date.isoformat(), 'type': 'income', 'type_label': 'Приход сертификата', 'source': item.full_name, 'description': item.vehicle_name, 'amount': str(item.certificate_amount), 'editable': False})
+            movements.append({'id': item.id, 'date': item.client_date.isoformat(), 'type': 'income', 'type_label': tr('Приход сертификата'), 'source': item.full_name, 'description': item.vehicle_name, 'amount': str(item.certificate_amount), 'editable': False})
         for item in expenses_by_client[:take]:
-            movements.append({'id': item.id, 'date': item.expense_date.isoformat(), 'type': 'expense', 'type_label': 'Расход клиента', 'source': item.client.full_name, 'description': item.description, 'amount': str(item.amount), 'editable': False})
+            movements.append({'id': item.id, 'date': item.expense_date.isoformat(), 'type': 'expense', 'type_label': tr('Расход клиента'), 'source': item.client.full_name, 'description': item.description, 'amount': str(item.amount), 'editable': False})
         for item in payroll[:take]:
             movements.append({'id': item.id, 'date': item.payment_date.isoformat(), 'type': 'expense', 'type_label': item.get_transaction_type_display(), 'source': str(item.employee), 'description': item.note or item.get_transaction_type_display(), 'amount': str(item.amount), 'editable': False})
         for item in other[:take]:
-            movements.append({'id': item.id, 'date': item.expense_date.isoformat(), 'type': 'expense', 'type_label': 'Общий расход', 'source': 'Прочие расходы', 'description': item.description, 'note': item.note, 'amount': str(item.amount), 'editable': True})
+            movements.append({'id': item.id, 'date': item.expense_date.isoformat(), 'type': 'expense', 'type_label': tr('Общий расход'), 'source': tr('Прочие расходы'), 'description': item.description, 'note': item.note, 'amount': str(item.amount), 'editable': True})
         movements.sort(key=lambda item: (item['date'], item['id'], item['type_label']), reverse=True)
         offset = (page_number - 1) * 50
         return JsonResponse({
@@ -474,13 +476,13 @@ def accountant_overview_api(request):
             'pages': pages,
         })
 
-    return JsonResponse({'error': 'Метод не поддерживается.'}, status=405)
+    return JsonResponse({'error': tr('Метод не поддерживается.')}, status=405)
 
 
 @login_required(login_url='accountant-login')
 def accountant_api(request):
     if not _is_accountant(request.user):
-        return JsonResponse({'error': 'Доступ только для бухгалтера.'}, status=403)
+        return JsonResponse({'error': tr('Доступ только для бухгалтера.')}, status=403)
     if request.method == 'GET':
         clients = AccountantClient.objects.select_related('manager').prefetch_related(
             Prefetch('expenses', queryset=AccountantExpense.objects.order_by('-expense_date', '-id')),
@@ -546,31 +548,31 @@ def accountant_api(request):
         managers = [{'id': employee.id, 'name': str(employee)} for employee in CashEmployee.objects.order_by('last_name', 'first_name')]
         return JsonResponse({'results': client_rows, 'page': page.number, 'pages': page.paginator.num_pages, 'total': page.paginator.count, 'income': str(income), 'expenses': str(expense_sum), 'balance': str(income - expense_sum), 'managers': managers})
     if request.method != 'POST':
-        return JsonResponse({'error': 'Метод не поддерживается.'}, status=405)
+        return JsonResponse({'error': tr('Метод не поддерживается.')}, status=405)
     action = request.POST.get('action', '')
     try:
         if action in ('save_client', 'save_expense'):
             date_field = 'date'
             parsed_date = parse_date(request.POST.get(date_field, ''))
             if not parsed_date:
-                raise ValueError('Укажите корректную дату.')
+                raise ValueError(tr('Укажите корректную дату.'))
             amount = Decimal(request.POST.get('amount', ''))
             if not amount.is_finite() or amount >= Decimal('1000000000000') or amount.normalize().as_tuple().exponent < -2:
-                raise ValueError('Сумма должна содержать не более двух знаков после запятой.')
+                raise ValueError(tr('Сумма должна содержать не более двух знаков после запятой.'))
             if amount < 0 or (action == 'save_expense' and amount <= 0):
-                raise ValueError('Сумма должна быть больше нуля.')
+                raise ValueError(tr('Сумма должна быть больше нуля.'))
             if action == 'save_client':
                 client_id = request.POST.get('id', '').strip()
                 client = get_object_or_404(AccountantClient, pk=client_id) if client_id else AccountantClient(created_by=request.user)
                 name = request.POST.get('name', '').strip()
                 vehicle = request.POST.get('vehicle', '').strip()
                 if not name or not vehicle:
-                    raise ValueError('Заполните имя клиента и название машины.')
+                    raise ValueError(tr('Заполните имя клиента и название машины.'))
                 if len(name) > 255 or len(vehicle) > 255:
-                    raise ValueError('Имя клиента и название машины должны быть не длиннее 255 символов.')
+                    raise ValueError(tr('Имя клиента и название машины должны быть не длиннее 255 символов.'))
                 manager_id = request.POST.get('manager', '').strip()
                 if manager_id and not CashEmployee.objects.filter(pk=manager_id).exists():
-                    raise ValueError('Выбранный менеджер не найден. Обновите страницу и выберите его снова.')
+                    raise ValueError(tr('Выбранный менеджер не найден. Обновите страницу и выберите его снова.'))
                 client.full_name, client.vehicle_name = name, vehicle
                 client.client_date, client.certificate_amount = parsed_date, amount
                 client.manager = CashEmployee.objects.filter(pk=manager_id).first() if manager_id else None
@@ -581,9 +583,9 @@ def accountant_api(request):
                 expense = get_object_or_404(AccountantExpense, pk=expense_id, client=client) if expense_id else AccountantExpense(client=client, created_by=request.user)
                 description = request.POST.get('description', '').strip()
                 if not description:
-                    raise ValueError('Укажите описание расхода.')
+                    raise ValueError(tr('Укажите описание расхода.'))
                 if len(description) > 255:
-                    raise ValueError('Описание расхода должно быть не длиннее 255 символов.')
+                    raise ValueError(tr('Описание расхода должно быть не длиннее 255 символов.'))
                 expense.description, expense.amount, expense.expense_date = description, amount, parsed_date
                 expense.save()
             return JsonResponse({'ok': True})
@@ -593,11 +595,11 @@ def accountant_api(request):
         if action == 'delete_expense':
             get_object_or_404(AccountantExpense, pk=request.POST.get('id')).delete()
             return JsonResponse({'ok': True})
-        return JsonResponse({'error': 'Неизвестное действие.'}, status=400)
+        return JsonResponse({'error': tr('Неизвестное действие.')}, status=400)
     except ValueError as exc:
-        return JsonResponse({'error': str(exc) or 'Проверьте введённые данные.'}, status=400)
+        return JsonResponse({'error': str(exc) or tr('Проверьте введённые данные.')}, status=400)
     except InvalidOperation:
-        return JsonResponse({'error': 'Укажите корректную сумму.'}, status=400)
+        return JsonResponse({'error': tr('Укажите корректную сумму.')}, status=400)
 
 
 @login_required(login_url='accountant-login')
@@ -610,7 +612,7 @@ def accountant_salary(request):
 @login_required(login_url='accountant-login')
 def accountant_salary_api(request):
     if not _is_accountant(request.user):
-        return JsonResponse({'error': 'Доступ только для бухгалтера.'}, status=403)
+        return JsonResponse({'error': tr('Доступ только для бухгалтера.')}, status=403)
 
     if request.method == 'GET':
         today = timezone.localdate()
@@ -710,7 +712,7 @@ def accountant_salary_api(request):
         })
 
     if request.method != 'POST':
-        return JsonResponse({'error': 'Метод не поддерживается.'}, status=405)
+        return JsonResponse({'error': tr('Метод не поддерживается.')}, status=405)
     action = request.POST.get('action', '')
     try:
         if action == 'save_employee':
@@ -719,18 +721,18 @@ def accountant_salary_api(request):
             last_name = request.POST.get('last_name', '').strip()
             position = request.POST.get('position', '').strip()
             if not first_name or not last_name:
-                raise ValueError('Укажите имя и фамилию сотрудника.')
+                raise ValueError(tr('Укажите имя и фамилию сотрудника.'))
             salary = Decimal(request.POST.get('salary', ''))
             if not salary.is_finite() or salary < 0 or salary >= Decimal('10000000000') or salary.as_tuple().exponent < -2:
-                raise ValueError('Укажите корректный размер месячной зарплаты.')
+                raise ValueError(tr('Укажите корректный размер месячной зарплаты.'))
             salary_day_raw = request.POST.get('salary_day', '').strip()
             salary_day = int(salary_day_raw) if salary_day_raw else None
             if salary_day is not None and not 1 <= salary_day <= 31:
-                raise ValueError('День выплаты должен быть от 1 до 31.')
+                raise ValueError(tr('День выплаты должен быть от 1 до 31.'))
             start_date_raw = request.POST.get('start_date', '').strip()
             start_date = parse_date(start_date_raw) if start_date_raw else None
             if start_date_raw and not start_date:
-                raise ValueError('Укажите корректную дату начала работы.')
+                raise ValueError(tr('Укажите корректную дату начала работы.'))
             employee = get_object_or_404(CashEmployee, pk=employee_id) if employee_id else CashEmployee(external_id=uuid.uuid4().hex, created_by=request.user)
             employee.first_name = first_name
             employee.last_name = last_name
@@ -755,18 +757,18 @@ def accountant_salary_api(request):
                 payment = get_object_or_404(EmployeeSalaryTransaction.objects.select_for_update(), pk=payment_id) if payment_id else EmployeeSalaryTransaction(created_by=request.user)
                 transaction_type = request.POST.get('type', '').strip()
                 if transaction_type not in EmployeeSalaryTransaction.TransactionType.values:
-                    raise ValueError('Выберите зарплату или аванс.')
+                    raise ValueError(tr('Выберите зарплату или аванс.'))
                 payment_date = parse_date(request.POST.get('date', ''))
                 if not payment_date:
-                    raise ValueError('Укажите корректную дату выплаты.')
+                    raise ValueError(tr('Укажите корректную дату выплаты.'))
                 amount = Decimal(request.POST.get('amount', ''))
                 if not amount.is_finite() or amount <= 0 or amount >= Decimal('1000000000000') or amount.as_tuple().exponent < -2:
-                    raise ValueError('Сумма выплаты должна быть больше нуля и содержать не более двух знаков после запятой.')
+                    raise ValueError(tr('Сумма выплаты должна быть больше нуля и содержать не более двух знаков после запятой.'))
                 old_amount = payment.amount if payment.pk else Decimal('0')
                 difference = amount - old_amount
                 available_cash = _accountant_ledger_balance()
                 if difference > available_cash:
-                    raise ValueError('В кассе недостаточно денег для этой выплаты.')
+                    raise ValueError(tr('В кассе недостаточно денег для этой выплаты.'))
                 payment.employee = employee
                 payment.transaction_type = transaction_type
                 payment.amount = amount
@@ -775,9 +777,9 @@ def accountant_salary_api(request):
                 payment.save()
                 return JsonResponse({'ok': True, 'cash': str(_accountant_ledger_balance())})
 
-        return JsonResponse({'error': 'Неизвестное действие.'}, status=400)
+        return JsonResponse({'error': tr('Неизвестное действие.')}, status=400)
     except (InvalidOperation, TypeError, ValueError) as exc:
-        return JsonResponse({'error': str(exc) or 'Проверьте введённые данные.'}, status=400)
+        return JsonResponse({'error': str(exc) or tr('Проверьте введённые данные.')}, status=400)
 
 
 @login_required
@@ -797,13 +799,13 @@ def theme_settings(request):
         except ValueError:
             radius = 16
         if not re.fullmatch(r'#[0-9a-f]{6}', primary_color):
-            error = 'Выберите корректный цвет в формате #RRGGBB.'
+            error = tr('Выберите корректный цвет в формате #RRGGBB.')
         elif preset not in SiteTheme.Preset.values or navigation not in SiteTheme.Navigation.values:
-            error = 'Выберите корректный дизайн и расположение меню.'
+            error = tr('Выберите корректный дизайн и расположение меню.')
         elif card_style not in SiteTheme.CardStyle.values or radius not in (0, 8, 16, 24):
-            error = 'Выберите корректный стиль карточек.'
+            error = tr('Выберите корректный стиль карточек.')
         elif vehicle_card_style not in SiteTheme.VehicleCardStyle.values:
-            error = 'Выберите корректный дизайн автомобильных карточек.'
+            error = tr('Выберите корректный дизайн автомобильных карточек.')
         else:
             theme.primary_color = primary_color
             theme.preset = preset
@@ -1182,15 +1184,15 @@ def manager_rating_stats(date_from, date_to):
 
 # Quick filters above the leads list; "all" keeps the smart order below.
 LEAD_PERIOD_FILTERS = {
-    'all': 'Все',
-    'urgent': 'Сегодня и просроченные 1–3 дня',
-    'fresh': 'Новые за 3 дня',
-    'soon': 'Ближайшие 7 дней',
-    'overdue_old': 'Давно просроченные',
-    'car_ready': 'Машина в наличии — позвонить',
-    'car_waiting': 'Ждут машину',
-    'online_new': 'Новые заявки — позвонить',
-    'online': 'Из рекламы',
+    'all': tr_lazy('Все'),
+    'urgent': tr_lazy('Сегодня и просроченные 1–3 дня'),
+    'fresh': tr_lazy('Новые за 3 дня'),
+    'soon': tr_lazy('Ближайшие 7 дней'),
+    'overdue_old': tr_lazy('Давно просроченные'),
+    'car_ready': tr_lazy('Машина в наличии — позвонить'),
+    'car_waiting': tr_lazy('Ждут машину'),
+    'online_new': tr_lazy('Новые заявки — позвонить'),
+    'online': tr_lazy('Из рекламы'),
 }
 LEAD_RECENT_OVERDUE_DAYS = 3
 LEAD_FRESH_DAYS = 3
@@ -1268,25 +1270,16 @@ def phone_tel_href(phone):
     return f'tel:+{digits}' if digits.startswith('998') or (phone or '').strip().startswith('+') else f'tel:{digits}'
 
 
-def russian_plural(number, one, few, many):
-    number = abs(number)
-    if number % 10 == 1 and number % 100 != 11:
-        return one
-    if 2 <= number % 10 <= 4 and not 12 <= number % 100 <= 14:
-        return few
-    return many
-
-
 def describe_days_ago(day, today):
     if not day:
         return ''
     days = (today - day).days
     if days == 0:
-        return 'сегодня'
+        return tr('сегодня')
     if days == 1:
-        return 'вчера'
+        return tr('вчера')
     if days > 1:
-        return f'{days} {russian_plural(days, "день", "дня", "дней")} назад'
+        return tr('{0} назад', f'{days} {plural(days, "день|дня|дней")}')
     return ''
 
 
@@ -1300,14 +1293,14 @@ def describe_lead_history(lead, today):
 
     total = visits + calls
     return {
-        'visits_label': f'{visits} {russian_plural(visits, "раз", "раза", "раз")}' if visits else '',
+        'visits_label': f'{visits} {plural(visits, "раз|раза|раз")}' if visits else '',
         'visits_level': level(visits),
         'visit_ago': describe_days_ago(lead.visit_date, today),
-        'calls_label': f'{calls} {russian_plural(calls, "звонок", "звонка", "звонков")}' if calls else '',
+        'calls_label': f'{calls} {plural(calls, "звонок|звонка|звонков")}' if calls else '',
         'calls_level': level(calls),
         'call_ago': describe_days_ago(lead.last_call_at, today),
         'is_repeat': total >= 2,
-        'total_label': f'{total} {russian_plural(total, "обращение", "обращения", "обращений")}',
+        'total_label': f'{total} {plural(total, "обращение|обращения|обращений")}',
         'was_in_showroom': visits >= 1,
     }
 
@@ -1344,14 +1337,14 @@ def describe_lead_due(next_action_date, today):
         return None
     days = (next_action_date - today).days
     if days == 0:
-        return {'label': 'сегодня', 'tone': 'today'}
+        return {'label': tr('сегодня'), 'tone': 'today'}
     if days == 1:
-        return {'label': 'завтра', 'tone': 'soon'}
+        return {'label': tr('завтра'), 'tone': 'soon'}
     if days < 0:
         tone = 'overdue' if -days <= LEAD_RECENT_OVERDUE_DAYS else 'overdue-old'
-        return {'label': f'просрочено {-days} дн.', 'tone': tone}
+        return {'label': tr('просрочено {0} дн.', -days), 'tone': tone}
     if days <= LEAD_SOON_DAYS:
-        return {'label': f'через {days} дн.', 'tone': 'soon'}
+        return {'label': tr('через {0} дн.', days), 'tone': 'soon'}
     return {'label': '', 'tone': 'later'}
 
 
@@ -1384,24 +1377,21 @@ def lead_history(request, lead_id):
 
 
 LEAD_SORTS = {
-    'smart': 'По важности',
-    'new': 'Сначала новые',
-    'old': 'Сначала старые',
-    'contact': 'По последнему обращению',
+    'smart': tr_lazy('По важности'),
+    'new': tr_lazy('Сначала новые'),
+    'old': tr_lazy('Сначала старые'),
+    'contact': tr_lazy('По последнему обращению'),
 }
-_MONTHS_GENITIVE = (
-    'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-    'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',
-)
 
 
 def lead_day_label(day, today):
     if day == today:
-        return 'Сегодня'
+        return tr('Сегодня')
     if day == today - timedelta(days=1):
-        return 'Вчера'
-    label = f'{day.day} {_MONTHS_GENITIVE[day.month - 1]}'
-    return label if day.year == today.year else f'{label} {day.year}'
+        return tr('Вчера')
+    label = date_format(day, 'j E' if day.year == today.year else 'j E Y')
+    # Uzbek writes dates as "4-noyabr".
+    return label.replace(' ', '-', 1).lower() if current_language() == 'uz' else label
 
 
 @login_required
@@ -1450,7 +1440,7 @@ def leads(request, manager_id=None):
                     update_data['status'] = status_value
                 if not (update_data['name'] and update_data['phone']):
                     if request.headers.get('x-requested-with') == 'XMLHttpRequest':
-                        return JsonResponse({'error': 'Укажите имя и номер телефона.'}, status=400)
+                        return JsonResponse({'error': tr('Укажите имя и номер телефона.')}, status=400)
                 if update_data['name'] and update_data['phone']:
                     LeadEntry.objects.filter(pk=lead_id).update(**update_data)
                     if can_rate_manager:
@@ -1500,7 +1490,7 @@ def leads(request, manager_id=None):
             lead_id = request.POST.get('lead_id', '')
             quick_lead = LeadEntry.objects.filter(pk=lead_id).first() if lead_id.isdigit() else None
             if not quick_lead:
-                return JsonResponse({'error': 'Лид не найден. Обновите страницу.'}, status=404)
+                return JsonResponse({'error': tr('Лид не найден. Обновите страницу.')}, status=404)
         name = request.POST.get('name', '').strip()
         phone = request.POST.get('phone', '').strip()
         comment = request.POST.get('comment', '').strip()
@@ -2006,7 +1996,7 @@ def autosalon(request):
         action = request.POST.get('action')
         if action == 'save_attorney':
             if not can_access_attorney:
-                return HttpResponseForbidden('У вас нет доступа к вкладке «Доверенность».')
+                return HttpResponseForbidden(tr('У вас нет доступа к вкладке «Доверенность».'))
             attorney_id = request.POST.get('attorney_id')
             attorney_data = {
                 'trustor_name': request.POST.get('attorney_trustor_name', '').strip(),
@@ -2879,10 +2869,10 @@ def cash_dashboard(request):
         sale_currency = vehicle.sale_currency or vehicle.purchase_currency or Vehicle.Currency.UZS
         if vehicle.acquisition_type == Vehicle.AcquisitionType.CONSIGNMENT:
             amount = deal.sale_price - (vehicle.purchase_price or Decimal('0'))
-            income_type = 'Комиссия'
+            income_type = tr('Комиссия')
         else:
             amount = deal.sale_price
-            income_type = 'Продажа авто'
+            income_type = tr('Продажа авто')
         incomes.append(
             {
                 'deal': deal,
@@ -3005,7 +2995,7 @@ def cash_employee_delete(request):
 
     employee = CashEmployee.objects.filter(external_id=external_id).first()
     if employee and EmployeeSalaryTransaction.objects.filter(employee=employee).exists():
-        return JsonResponse({'error': 'Нельзя удалить сотрудника с историей выплат.'}, status=400)
+        return JsonResponse({'error': tr('Нельзя удалить сотрудника с историей выплат.')}, status=400)
     if employee:
         employee.delete()
     return JsonResponse({'status': 'ok'})

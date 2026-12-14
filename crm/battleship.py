@@ -8,6 +8,7 @@ from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_POST
 
+from .i18n import tr
 from .models import BattleshipGame
 
 
@@ -142,11 +143,11 @@ def join(request, game_id):
     with transaction.atomic():
         game = get_object_or_404(BattleshipGame.objects.select_for_update(), pk=game_id)
         if game.player_one_id == request.user.id:
-            return JsonResponse({'error': 'Нельзя играть против себя.'}, status=400)
+            return JsonResponse({'error': tr('Нельзя играть против себя.')}, status=400)
         if game.status != 'waiting' or game.player_two_id:
-            return JsonResponse({'error': 'Комната уже занята.'}, status=409)
+            return JsonResponse({'error': tr('Комната уже занята.')}, status=409)
         if BattleshipGame.objects.filter(Q(player_one=request.user) | Q(player_two=request.user), status__in=['waiting', 'placing', 'active']).exclude(pk=game.pk).exists():
-            return JsonResponse({'error': 'Сначала завершите текущую игру.'}, status=409)
+            return JsonResponse({'error': tr('Сначала завершите текущую игру.')}, status=409)
         game.player_two, game.status, game.version = request.user, 'placing', game.version + 1
         game.save(update_fields=['player_two', 'status', 'version', 'updated_at'])
     return JsonResponse(payload(game, request.user))
@@ -156,7 +157,7 @@ def join(request, game_id):
 def state(request, game_id):
     game = participant(game_id, request.user)
     if not game:
-        return JsonResponse({'error': 'Нет доступа к игре.'}, status=403)
+        return JsonResponse({'error': tr('Нет доступа к игре.')}, status=403)
     return JsonResponse(payload(game, request.user))
 
 
@@ -169,14 +170,14 @@ def setup(request, game_id):
     except (json.JSONDecodeError, RuntimeError):
         ships = None
     if not ships:
-        return JsonResponse({'error': 'Неверная расстановка флота.'}, status=400)
+        return JsonResponse({'error': tr('Неверная расстановка флота.')}, status=400)
     with transaction.atomic():
         game = participant(game_id, request.user, lock=True)
         if not game:
-            return JsonResponse({'error': 'Нет доступа к игре.'}, status=403)
+            return JsonResponse({'error': tr('Нет доступа к игре.')}, status=403)
         side = side_for(game, request.user)
         if game.status != 'placing' or (game.ready_one if side == 1 else game.ready_two):
-            return JsonResponse({'error': 'Расстановку уже нельзя изменить.'}, status=409)
+            return JsonResponse({'error': tr('Расстановку уже нельзя изменить.')}, status=409)
         if side == 1:
             game.board_one, game.ready_one = ships, True
         else:
@@ -194,19 +195,19 @@ def shoot(request, game_id):
     try:
         cell = int(json.loads(request.body or '{}')['cell'])
     except (KeyError, TypeError, ValueError, json.JSONDecodeError):
-        return JsonResponse({'error': 'Некорректная клетка.'}, status=400)
+        return JsonResponse({'error': tr('Некорректная клетка.')}, status=400)
     if not 0 <= cell < 100:
-        return JsonResponse({'error': 'Некорректная клетка.'}, status=400)
+        return JsonResponse({'error': tr('Некорректная клетка.')}, status=400)
     with transaction.atomic():
         game = participant(game_id, request.user, lock=True)
         if not game:
-            return JsonResponse({'error': 'Нет доступа к игре.'}, status=403)
+            return JsonResponse({'error': tr('Нет доступа к игре.')}, status=403)
         side = side_for(game, request.user)
         if game.status != 'active' or game.current_turn != side:
-            return JsonResponse({'error': 'Сейчас ход соперника.'}, status=409)
+            return JsonResponse({'error': tr('Сейчас ход соперника.')}, status=409)
         shots = list(game.shots_one if side == 1 else game.shots_two)
         if cell in shots:
-            return JsonResponse({'error': 'По этой клетке уже стреляли.'}, status=409)
+            return JsonResponse({'error': tr('По этой клетке уже стреляли.')}, status=409)
         shots.append(cell)
         target_board = game.board_two if side == 1 else game.board_one
         hit = cell in all_cells(target_board)
@@ -231,9 +232,9 @@ def resign(request, game_id):
     with transaction.atomic():
         game = participant(game_id, request.user, lock=True)
         if not game:
-            return JsonResponse({'error': 'Нет доступа к игре.'}, status=403)
+            return JsonResponse({'error': tr('Нет доступа к игре.')}, status=403)
         if game.status not in ('waiting', 'placing', 'active'):
-            return JsonResponse({'error': 'Игра уже завершена.'}, status=409)
+            return JsonResponse({'error': tr('Игра уже завершена.')}, status=409)
         side = side_for(game, request.user)
         game.status, game.winner = 'finished', (2 if side == 1 and game.player_two_id else 1)
         game.finish_reason, game.version = 'resigned', game.version + 1
@@ -247,9 +248,9 @@ def rematch(request, game_id):
     with transaction.atomic():
         game = participant(game_id, request.user, lock=True)
         if not game:
-            return JsonResponse({'error': 'Нет доступа к игре.'}, status=403)
+            return JsonResponse({'error': tr('Нет доступа к игре.')}, status=403)
         if game.status != 'finished' or not game.player_two_id:
-            return JsonResponse({'error': 'Повторная игра сейчас недоступна.'}, status=409)
+            return JsonResponse({'error': tr('Повторная игра сейчас недоступна.')}, status=409)
         game.board_one = game.board_two = game.shots_one = game.shots_two = []
         game.ready_one = game.ready_two = False
         game.status, game.winner, game.finish_reason = 'placing', None, ''

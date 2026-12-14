@@ -6,6 +6,7 @@ from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_POST
 
+from .i18n import tr
 from .models import Game2048Score
 
 
@@ -43,9 +44,9 @@ def submit(request):
         best_tile = int(data.get('best_tile'))
         finished = bool(data.get('finished', False))
     except (TypeError, ValueError, json.JSONDecodeError):
-        return JsonResponse({'error': 'Некорректный результат.'}, status=400)
+        return JsonResponse({'error': tr('Некорректный результат.')}, status=400)
     if score < 0 or score > 4_000_000_000 or best_tile < 2 or best_tile > 131072 or best_tile & (best_tile - 1):
-        return JsonResponse({'error': 'Результат выходит за допустимые границы игры.'}, status=400)
+        return JsonResponse({'error': tr('Результат выходит за допустимые границы игры.')}, status=400)
     with transaction.atomic():
         record, _ = Game2048Score.objects.select_for_update().get_or_create(user=request.user)
         record.best_score = max(record.best_score, score)

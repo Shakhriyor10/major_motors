@@ -3,6 +3,8 @@ from django.contrib.auth import get_user_model
 from django.db import models
 from django.utils import timezone
 
+from .i18n import tr, tr_lazy
+
 User = get_user_model()
 
 
@@ -24,20 +26,20 @@ class SiteTheme(TimeStampedModel):
         GRAPHITE = 'graphite', 'Graphite'
 
     class Navigation(models.TextChoices):
-        TOP = 'top', 'Сверху'
-        SIDEBAR = 'sidebar', 'Слева'
+        TOP = 'top', tr_lazy('Сверху')
+        SIDEBAR = 'sidebar', tr_lazy('Слева')
 
     class CardStyle(models.TextChoices):
-        ELEVATED = 'elevated', 'С тенью'
-        BORDERED = 'bordered', 'С рамкой'
-        GLASS = 'glass', 'Стекло'
-        FLAT = 'flat', 'Плоские'
+        ELEVATED = 'elevated', tr_lazy('С тенью')
+        BORDERED = 'bordered', tr_lazy('С рамкой')
+        GLASS = 'glass', tr_lazy('Стекло')
+        FLAT = 'flat', tr_lazy('Плоские')
 
     class VehicleCardStyle(models.TextChoices):
-        HORIZONTAL = 'horizontal', 'Горизонтальные'
-        SQUARE = 'square', 'Квадратная сетка'
-        COMPACT = 'compact', 'Компактные'
-        MINIMAL = 'minimal', 'Минималистичные'
+        HORIZONTAL = 'horizontal', tr_lazy('Горизонтальные')
+        SQUARE = 'square', tr_lazy('Квадратная сетка')
+        COMPACT = 'compact', tr_lazy('Компактные')
+        MINIMAL = 'minimal', tr_lazy('Минималистичные')
 
     primary_color = models.CharField(max_length=7, default='#b4232f')
     preset = models.CharField(max_length=16, choices=Preset.choices, default=Preset.CLASSIC)
@@ -53,19 +55,19 @@ class SiteTheme(TimeStampedModel):
         return theme
 
     def __str__(self):
-        return f'Основной цвет: {self.primary_color}'
+        return tr('Основной цвет: {0}', self.primary_color)
 
 
 class Role(models.Model):
     class RoleName(models.TextChoices):
-        ADMIN = 'admin', 'Админ'
-        SALES_HEAD = 'sales_head', 'Руководитель отдела продаж'
-        MANAGER = 'manager', 'Менеджер'
-        CREDIT_SPECIALIST = 'credit_specialist', 'Кредитный специалист'
-        ACCOUNTANT = 'accountant', 'Бухгалтер'
-        LOGISTICS = 'logistics', 'Склад/логистика'
-        SERVICE = 'service', 'Сервис/СТО'
-        CALL_CENTER = 'call_center', 'Call-центр'
+        ADMIN = 'admin', tr_lazy('Админ')
+        SALES_HEAD = 'sales_head', tr_lazy('Руководитель отдела продаж')
+        MANAGER = 'manager', tr_lazy('Менеджер')
+        CREDIT_SPECIALIST = 'credit_specialist', tr_lazy('Кредитный специалист')
+        ACCOUNTANT = 'accountant', tr_lazy('Бухгалтер')
+        LOGISTICS = 'logistics', tr_lazy('Склад/логистика')
+        SERVICE = 'service', tr_lazy('Сервис/СТО')
+        CALL_CENTER = 'call_center', tr_lazy('Call-центр')
 
     name = models.CharField(max_length=64, choices=RoleName.choices, unique=True)
     description = models.TextField(blank=True)
@@ -85,7 +87,7 @@ class RolePermission(models.Model):
     can_access_documents = models.BooleanField(default=False)
 
     def __str__(self):
-        return f'Права: {self.role.get_name_display()}'
+        return tr('Права: {0}', self.role.get_name_display())
 
 
 class EmployeeProfile(TimeStampedModel):
@@ -100,11 +102,11 @@ class EmployeeProfile(TimeStampedModel):
 
 class AuditEntry(models.Model):
     class ActionType(models.TextChoices):
-        CREATE = 'create', 'Создание'
-        UPDATE = 'update', 'Обновление'
-        DELETE = 'delete', 'Удаление'
-        LOGIN = 'login', 'Вход'
-        EXPORT = 'export', 'Экспорт'
+        CREATE = 'create', tr_lazy('Создание')
+        UPDATE = 'update', tr_lazy('Обновление')
+        DELETE = 'delete', tr_lazy('Удаление')
+        LOGIN = 'login', tr_lazy('Вход')
+        EXPORT = 'export', tr_lazy('Экспорт')
 
     actor = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
     action = models.CharField(max_length=32, choices=ActionType.choices)
@@ -153,10 +155,10 @@ class LossReason(models.Model):
 
 class Customer(TimeStampedModel):
     class PurchaseType(models.TextChoices):
-        CASH = 'cash', 'Наличные'
-        CREDIT = 'credit', 'Кредит'
-        LEASE = 'lease', 'Лизинг'
-        TRADE_IN = 'trade_in', 'Обмен/трейд-ин'
+        CASH = 'cash', tr_lazy('Наличные')
+        CREDIT = 'credit', tr_lazy('Кредит')
+        LEASE = 'lease', tr_lazy('Лизинг')
+        TRADE_IN = 'trade_in', tr_lazy('Обмен/трейд-ин')
 
     full_name = models.CharField(max_length=255)
     phone = models.CharField(max_length=32)
@@ -260,15 +262,15 @@ class PowerOfAttorney(TimeStampedModel):
     doc_image_data = models.TextField(blank=True)
 
     def __str__(self):
-        return f'Доверенность #{self.pk}'
+        return tr('Доверенность #{0}', self.pk)
 
 
 class CustomerDocument(TimeStampedModel):
     class DocumentType(models.TextChoices):
-        PASSPORT = 'passport', 'Паспорт'
-        INCOME = 'income', 'Справка о доходах'
-        CONSENT = 'consent', 'Согласие'
-        OTHER = 'other', 'Другое'
+        PASSPORT = 'passport', tr_lazy('Паспорт')
+        INCOME = 'income', tr_lazy('Справка о доходах')
+        CONSENT = 'consent', tr_lazy('Согласие')
+        OTHER = 'other', tr_lazy('Другое')
 
     customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name='documents')
     document_type = models.CharField(max_length=32, choices=DocumentType.choices)
@@ -283,9 +285,9 @@ class CustomerDocument(TimeStampedModel):
 
 class Interaction(TimeStampedModel):
     class InteractionType(models.TextChoices):
-        CALL = 'call', 'Звонок'
-        MESSAGE = 'message', 'Сообщение'
-        MEETING = 'meeting', 'Встреча'
+        CALL = 'call', tr_lazy('Звонок')
+        MESSAGE = 'message', tr_lazy('Сообщение')
+        MEETING = 'meeting', tr_lazy('Встреча')
 
     customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name='interactions')
     lead = models.ForeignKey('Lead', on_delete=models.SET_NULL, null=True, blank=True)
@@ -304,10 +306,10 @@ class Interaction(TimeStampedModel):
 
 class ReminderTask(TimeStampedModel):
     class TaskStatus(models.TextChoices):
-        OPEN = 'open', 'Открыта'
-        IN_PROGRESS = 'in_progress', 'В работе'
-        DONE = 'done', 'Выполнена'
-        CANCELED = 'canceled', 'Отменена'
+        OPEN = 'open', tr_lazy('Открыта')
+        IN_PROGRESS = 'in_progress', tr_lazy('В работе')
+        DONE = 'done', tr_lazy('Выполнена')
+        CANCELED = 'canceled', tr_lazy('Отменена')
 
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True)
@@ -341,22 +343,22 @@ class Lead(TimeStampedModel):
     notes = models.TextField(blank=True)
 
     def __str__(self):
-        return f'Лид #{self.pk} - {self.customer.full_name}'
+        return tr('Лид #{0} - {1}', self.pk, self.customer.full_name)
 
 
 class LeadEntry(TimeStampedModel):
     class Status(models.TextChoices):
-        OPEN = 'open', 'Открытый'
-        WAITING = 'waiting', 'В ожидании'
-        CLOSED = 'closed', 'Закрытый'
+        OPEN = 'open', tr_lazy('Открытый')
+        WAITING = 'waiting', tr_lazy('В ожидании')
+        CLOSED = 'closed', tr_lazy('Закрытый')
 
     class Source(models.TextChoices):
         # Empty value: the lead was added by hand in the CRM.
         INSTAGRAM = 'instagram', 'Instagram'
         FACEBOOK = 'facebook', 'Facebook'
-        WEBSITE = 'website', 'Сайт'
+        WEBSITE = 'website', tr_lazy('Сайт')
         TELEGRAM = 'telegram', 'Telegram'
-        OTHER = 'other', 'Другое'
+        OTHER = 'other', tr_lazy('Другое')
 
     name = models.CharField(max_length=255)
     phone = models.CharField(max_length=32)
@@ -365,9 +367,9 @@ class LeadEntry(TimeStampedModel):
         choices=Source.choices,
         blank=True,
         default='',
-        verbose_name='Источник',
+        verbose_name=tr_lazy('Источник'),
     )
-    source_detail = models.CharField(max_length=255, blank=True, verbose_name='Реклама / форма')
+    source_detail = models.CharField(max_length=255, blank=True, verbose_name=tr_lazy('Реклама / форма'))
     comment = models.TextField(blank=True)
     visit_date = models.DateField(null=True, blank=True)
     visit_count = models.PositiveIntegerField(default=0)
@@ -376,13 +378,13 @@ class LeadEntry(TimeStampedModel):
     next_action_date = models.DateField(
         null=True,
         blank=True,
-        verbose_name='Дата покупки или повторного звонка',
+        verbose_name=tr_lazy('Дата покупки или повторного звонка'),
     )
     next_action_notified_date = models.DateField(
         null=True,
         blank=True,
         editable=False,
-        verbose_name='Дата действия, о которой уведомили',
+        verbose_name=tr_lazy('Дата действия, о которой уведомили'),
     )
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.OPEN)
     employee = models.ForeignKey(
@@ -396,7 +398,7 @@ class LeadEntry(TimeStampedModel):
         null=True,
         blank=True,
         choices=[(i, str(i)) for i in range(1, 11)],
-        verbose_name='Оценка менеджера',
+        verbose_name=tr_lazy('Оценка менеджера'),
     )
 
     def __str__(self):
@@ -407,33 +409,33 @@ class LeadContact(models.Model):
     """One visit or call of a lead, so the full contact history can be shown."""
 
     class ContactType(models.TextChoices):
-        VISIT = 'visit', 'Посещение'
-        CALL = 'call', 'Звонок'
-        REQUEST = 'request', 'Онлайн-заявка'
+        VISIT = 'visit', tr_lazy('Посещение')
+        CALL = 'call', tr_lazy('Звонок')
+        REQUEST = 'request', tr_lazy('Онлайн-заявка')
 
     lead = models.ForeignKey(LeadEntry, on_delete=models.CASCADE, related_name='contacts')
-    contact_type = models.CharField(max_length=16, choices=ContactType.choices, verbose_name='Тип обращения')
+    contact_type = models.CharField(max_length=16, choices=ContactType.choices, verbose_name=tr_lazy('Тип обращения'))
     source = models.CharField(
         max_length=16,
         choices=LeadEntry.Source.choices,
         blank=True,
         default='',
-        verbose_name='Источник',
+        verbose_name=tr_lazy('Источник'),
     )
     # Id of the request in the ad platform, so a repeated webhook does not create a second contact.
-    external_id = models.CharField(max_length=64, blank=True, db_index=True, verbose_name='Внешний id заявки')
-    contacted_on = models.DateField(default=timezone.localdate, verbose_name='Дата обращения')
+    external_id = models.CharField(max_length=64, blank=True, db_index=True, verbose_name=tr_lazy('Внешний id заявки'))
+    contacted_on = models.DateField(default=timezone.localdate, verbose_name=tr_lazy('Дата обращения'))
     employee = models.ForeignKey(
         'CashEmployee',
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
         related_name='lead_contacts',
-        verbose_name='Кто обслужил',
+        verbose_name=tr_lazy('Кто обслужил'),
     )
-    comment = models.TextField(blank=True, verbose_name='Комментарий')
-    manager_rating = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name='Оценка менеджера')
-    next_action_date = models.DateField(null=True, blank=True, verbose_name='Следующая дата')
+    comment = models.TextField(blank=True, verbose_name=tr_lazy('Комментарий'))
+    manager_rating = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=tr_lazy('Оценка менеджера'))
+    next_action_date = models.DateField(null=True, blank=True, verbose_name=tr_lazy('Следующая дата'))
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
@@ -445,8 +447,8 @@ class LeadContact(models.Model):
 
     class Meta:
         ordering = ['contacted_on', 'created_at', 'id']
-        verbose_name = 'Обращение лида'
-        verbose_name_plural = 'Обращения лидов'
+        verbose_name = tr_lazy('Обращение лида')
+        verbose_name_plural = tr_lazy('Обращения лидов')
 
     def __str__(self):
         return f'{self.lead}: {self.get_contact_type_display()} {self.contacted_on:%d.%m.%Y}'
@@ -460,20 +462,20 @@ class ManagerRating(models.Model):
         'CashEmployee',
         on_delete=models.CASCADE,
         related_name='manager_ratings',
-        verbose_name='Менеджер',
+        verbose_name=tr_lazy('Менеджер'),
     )
     score = models.PositiveSmallIntegerField(
         choices=[(i, str(i)) for i in range(1, 11)],
-        verbose_name='Оценка',
+        verbose_name=tr_lazy('Оценка'),
     )
-    rated_on = models.DateField(default=timezone.localdate, verbose_name='Дата оценки')
+    rated_on = models.DateField(default=timezone.localdate, verbose_name=tr_lazy('Дата оценки'))
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['-rated_on', '-id']
         indexes = [models.Index(fields=['rated_on', 'employee'], name='mgr_rating_date_emp_idx')]
-        verbose_name = 'Оценка менеджера'
-        verbose_name_plural = 'Оценки менеджеров'
+        verbose_name = tr_lazy('Оценка менеджера')
+        verbose_name_plural = tr_lazy('Оценки менеджеров')
 
     def __str__(self):
         return f'{self.employee}: {self.score}/10 ({self.rated_on:%d.%m.%Y})'
@@ -492,26 +494,26 @@ class LeadCarInterest(models.Model):
         null=True,
         blank=True,
         related_name='lead_interests',
-        verbose_name='Машина',
+        verbose_name=tr_lazy('Машина'),
     )
-    vehicle_label = models.CharField(max_length=255, blank=True, verbose_name='Машина (как была выбрана)')
-    notify_when_available = models.BooleanField(default=False, verbose_name='Сообщить при наличии')
-    body_colors = models.CharField(max_length=128, blank=True, verbose_name='Желаемый цвет кузова')
-    interior_colors = models.CharField(max_length=128, blank=True, verbose_name='Желаемый цвет салона')
+    vehicle_label = models.CharField(max_length=255, blank=True, verbose_name=tr_lazy('Машина (как была выбрана)'))
+    notify_when_available = models.BooleanField(default=False, verbose_name=tr_lazy('Сообщить при наличии'))
+    body_colors = models.CharField(max_length=128, blank=True, verbose_name=tr_lazy('Желаемый цвет кузова'))
+    interior_colors = models.CharField(max_length=128, blank=True, verbose_name=tr_lazy('Желаемый цвет салона'))
     # Same-name cars already on sale when the wish was saved (None for old wishes).
     seen_vehicle_ids = models.TextField(null=True, blank=True, editable=False)
-    comment = models.TextField(blank=True, verbose_name='Комментарий')
+    comment = models.TextField(blank=True, verbose_name=tr_lazy('Комментарий'))
     available_vehicle = models.ForeignKey(
         'Vehicle',
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
         related_name='+',
-        verbose_name='Какая машина появилась',
+        verbose_name=tr_lazy('Какая машина появилась'),
     )
-    available_since = models.DateTimeField(null=True, blank=True, verbose_name='Появилась в наличии')
-    notified_at = models.DateTimeField(null=True, blank=True, verbose_name='Бот напомнил')
-    resolved_at = models.DateTimeField(null=True, blank=True, verbose_name='Клиенту позвонили')
+    available_since = models.DateTimeField(null=True, blank=True, verbose_name=tr_lazy('Появилась в наличии'))
+    notified_at = models.DateTimeField(null=True, blank=True, verbose_name=tr_lazy('Бот напомнил'))
+    resolved_at = models.DateTimeField(null=True, blank=True, verbose_name=tr_lazy('Клиенту позвонили'))
     employee = models.ForeignKey(
         'CashEmployee',
         on_delete=models.SET_NULL,
@@ -533,8 +535,8 @@ class LeadCarInterest(models.Model):
         indexes = [
             models.Index(fields=['notify_when_available', 'resolved_at'], name='lead_car_wait_idx'),
         ]
-        verbose_name = 'Интерес лида к машине'
-        verbose_name_plural = 'Интересы лидов к машинам'
+        verbose_name = tr_lazy('Интерес лида к машине')
+        verbose_name_plural = tr_lazy('Интересы лидов к машинам')
 
     def __str__(self):
         return f'{self.lead}: {self.vehicle_label or self.vehicle}'
@@ -560,31 +562,31 @@ class VehicleOption(models.Model):
 
 class Vehicle(TimeStampedModel):
     class VehicleStatus(models.TextChoices):
-        FOR_SALE = 'for_sale', 'В продаже'
-        SOLD = 'sold', 'Продано'
-        RESERVED = 'reserved', 'Бронь'
-        INACTIVE = 'inactive', 'Неактивный'
+        FOR_SALE = 'for_sale', tr_lazy('В продаже')
+        SOLD = 'sold', tr_lazy('Продано')
+        RESERVED = 'reserved', tr_lazy('Бронь')
+        INACTIVE = 'inactive', tr_lazy('Неактивный')
 
     class AcquisitionType(models.TextChoices):
-        PURCHASE = 'purchase', 'Закуп'
-        TRADE_IN = 'trade_in', 'Трейд-ин'
-        CONSIGNMENT = 'consignment', 'Комиссия'
+        PURCHASE = 'purchase', tr_lazy('Закуп')
+        TRADE_IN = 'trade_in', tr_lazy('Трейд-ин')
+        CONSIGNMENT = 'consignment', tr_lazy('Комиссия')
 
     class Currency(models.TextChoices):
         USD = 'usd', 'USD'
         UZS = 'uzs', 'UZS'
 
     class EngineType(models.TextChoices):
-        ELECTRIC = 'electric', 'Электро'
-        ATMOSPHERIC = 'atmospheric', 'Атмосферный'
-        TURBO = 'turbo', 'Турбина'
-        HYBRID = 'hybrid', 'Гибрид'
-        GASOLINE = 'gasoline', 'Бензин'
-        DIESEL = 'diesel', 'Дизель'
+        ELECTRIC = 'electric', tr_lazy('Электро')
+        ATMOSPHERIC = 'atmospheric', tr_lazy('Атмосферный')
+        TURBO = 'turbo', tr_lazy('Турбина')
+        HYBRID = 'hybrid', tr_lazy('Гибрид')
+        GASOLINE = 'gasoline', tr_lazy('Бензин')
+        DIESEL = 'diesel', tr_lazy('Дизель')
 
     class Condition(models.TextChoices):
-        NEW = 'new', 'Новая'
-        USED = 'used', 'С пробегом'
+        NEW = 'new', tr_lazy('Новая')
+        USED = 'used', tr_lazy('С пробегом')
 
     class TrimLevel(models.TextChoices):
         STANDARD = 'standard', 'Standard'
@@ -592,10 +594,10 @@ class Vehicle(TimeStampedModel):
         LUXURY = 'luxury', 'Luxury'
 
     class Transmission(models.TextChoices):
-        AUTOMATIC = 'automatic', 'Автомат'
-        MANUAL = 'manual', 'Механика'
-        ROBOT = 'robot', 'Робот'
-        CVT = 'cvt', 'Вариатор'
+        AUTOMATIC = 'automatic', tr_lazy('Автомат')
+        MANUAL = 'manual', tr_lazy('Механика')
+        ROBOT = 'robot', tr_lazy('Робот')
+        CVT = 'cvt', tr_lazy('Вариатор')
 
     vin = models.CharField(max_length=32, unique=True, null=True, blank=True)
     name = models.CharField(max_length=255)
@@ -605,8 +607,8 @@ class Vehicle(TimeStampedModel):
     model_year = models.PositiveIntegerField(null=True, blank=True)
     mileage = models.PositiveIntegerField(null=True, blank=True)
     color = models.CharField(max_length=64, blank=True)
-    body_colors = models.CharField(max_length=128, blank=True, verbose_name='Цвета кузова в наличии')
-    interior_colors = models.CharField(max_length=128, blank=True, verbose_name='Цвета салона в наличии')
+    body_colors = models.CharField(max_length=128, blank=True, verbose_name=tr_lazy('Цвета кузова в наличии'))
+    interior_colors = models.CharField(max_length=128, blank=True, verbose_name=tr_lazy('Цвета салона в наличии'))
     body_type = models.CharField(max_length=128, blank=True)
     engine_number = models.CharField(max_length=128, blank=True)
     purchase_price = models.DecimalField(max_digits=12, decimal_places=2)
@@ -699,8 +701,8 @@ class Vehicle(TimeStampedModel):
 
 class VehicleUnit(TimeStampedModel):
     class UnitStatus(models.TextChoices):
-        AVAILABLE = 'available', 'В наличии'
-        SOLD = 'sold', 'Продано'
+        AVAILABLE = 'available', tr_lazy('В наличии')
+        SOLD = 'sold', tr_lazy('Продано')
 
     vehicle = models.ForeignKey(Vehicle, on_delete=models.CASCADE, related_name='units')
     vin = models.CharField(max_length=32, unique=True, null=True, blank=True)
@@ -720,8 +722,8 @@ class VehicleUnit(TimeStampedModel):
 
 class VehicleMedia(TimeStampedModel):
     class MediaType(models.TextChoices):
-        PHOTO = 'photo', 'Фото'
-        VIDEO = 'video', 'Видео'
+        PHOTO = 'photo', tr_lazy('Фото')
+        VIDEO = 'video', tr_lazy('Видео')
 
     vehicle = models.ForeignKey(Vehicle, on_delete=models.CASCADE, related_name='media')
     media_type = models.CharField(max_length=16, choices=MediaType.choices)
@@ -734,9 +736,9 @@ class VehicleMedia(TimeStampedModel):
 
 class VehicleDefect(TimeStampedModel):
     class Severity(models.TextChoices):
-        LOW = 'low', 'Низкая'
-        MEDIUM = 'medium', 'Средняя'
-        HIGH = 'high', 'Высокая'
+        LOW = 'low', tr_lazy('Низкая')
+        MEDIUM = 'medium', tr_lazy('Средняя')
+        HIGH = 'high', tr_lazy('Высокая')
 
     vehicle = models.ForeignKey(Vehicle, on_delete=models.CASCADE, related_name='defects')
     description = models.TextField()
@@ -755,15 +757,15 @@ class TradeInRecord(TimeStampedModel):
     evaluated_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
 
     def __str__(self):
-        return f'Трейд-ин {self.vehicle}'
+        return tr('Трейд-ин {0}', self.vehicle)
 
 
 class Reservation(TimeStampedModel):
     class ReservationStatus(models.TextChoices):
-        ACTIVE = 'active', 'Активна'
-        EXPIRED = 'expired', 'Истекла'
-        CANCELED = 'canceled', 'Отменена'
-        COMPLETED = 'completed', 'Завершена'
+        ACTIVE = 'active', tr_lazy('Активна')
+        EXPIRED = 'expired', tr_lazy('Истекла')
+        CANCELED = 'canceled', tr_lazy('Отменена')
+        COMPLETED = 'completed', tr_lazy('Завершена')
 
     vehicle = models.ForeignKey(Vehicle, on_delete=models.PROTECT, related_name='reservations')
     customer = models.ForeignKey(Customer, on_delete=models.CASCADE)
@@ -776,14 +778,14 @@ class Reservation(TimeStampedModel):
     status = models.CharField(max_length=16, choices=ReservationStatus.choices, default=ReservationStatus.ACTIVE)
 
     def __str__(self):
-        return f'Бронь {self.vehicle} для {self.customer.full_name}'
+        return tr('Бронь {0} для {1}', self.vehicle, self.customer.full_name)
 
 
 class TestDrive(TimeStampedModel):
     class TestDriveStatus(models.TextChoices):
-        PLANNED = 'planned', 'Запланирован'
-        COMPLETED = 'completed', 'Завершен'
-        CANCELED = 'canceled', 'Отменен'
+        PLANNED = 'planned', tr_lazy('Запланирован')
+        COMPLETED = 'completed', tr_lazy('Завершен')
+        CANCELED = 'canceled', tr_lazy('Отменен')
 
     vehicle = models.ForeignKey(Vehicle, on_delete=models.PROTECT)
     customer = models.ForeignKey(Customer, on_delete=models.CASCADE)
@@ -796,22 +798,22 @@ class TestDrive(TimeStampedModel):
     notes = models.TextField(blank=True)
 
     def __str__(self):
-        return f'Тест-драйв {self.vehicle} для {self.customer.full_name}'
+        return tr('Тест-драйв {0} для {1}', self.vehicle, self.customer.full_name)
 
 
 class Deal(TimeStampedModel):
     class DealStatus(models.TextChoices):
-        DRAFT = 'draft', 'Черновик'
-        NEGOTIATION = 'negotiation', 'Переговоры'
-        SIGNED = 'signed', 'Подписан'
-        COMPLETED = 'completed', 'Завершен'
-        CANCELED = 'canceled', 'Отменен'
+        DRAFT = 'draft', tr_lazy('Черновик')
+        NEGOTIATION = 'negotiation', tr_lazy('Переговоры')
+        SIGNED = 'signed', tr_lazy('Подписан')
+        COMPLETED = 'completed', tr_lazy('Завершен')
+        CANCELED = 'canceled', tr_lazy('Отменен')
 
     class FinancingType(models.TextChoices):
-        CASH = 'cash', 'Наличные'
-        CREDIT = 'credit', 'Кредит'
-        LEASE = 'lease', 'Лизинг'
-        TRADE_IN = 'trade_in', 'Трейд-ин'
+        CASH = 'cash', tr_lazy('Наличные')
+        CREDIT = 'credit', tr_lazy('Кредит')
+        LEASE = 'lease', tr_lazy('Лизинг')
+        TRADE_IN = 'trade_in', tr_lazy('Трейд-ин')
 
     customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name='deals')
     vehicle = models.ForeignKey(Vehicle, on_delete=models.PROTECT, related_name='deals')
@@ -841,7 +843,7 @@ class Deal(TimeStampedModel):
     power_of_attorney_file = models.FileField(upload_to='deal_powers_of_attorney/', blank=True, null=True)
 
     def __str__(self):
-        return f'Сделка #{self.pk} - {self.customer.full_name}'
+        return tr('Сделка #{0} - {1}', self.pk, self.customer.full_name)
 
 
 class CashEmployee(TimeStampedModel):
@@ -887,8 +889,8 @@ class AccountantClient(TimeStampedModel):
 
     class Meta:
         ordering = ['-client_date', '-id']
-        verbose_name = 'Клиент бухгалтера'
-        verbose_name_plural = 'Клиенты бухгалтера'
+        verbose_name = tr_lazy('Клиент бухгалтера')
+        verbose_name_plural = tr_lazy('Клиенты бухгалтера')
 
     def __str__(self):
         return f'{self.full_name} — {self.vehicle_name}'
@@ -903,8 +905,8 @@ class AccountantExpense(TimeStampedModel):
 
     class Meta:
         ordering = ['-expense_date', '-id']
-        verbose_name = 'Расход клиента бухгалтера'
-        verbose_name_plural = 'Расходы клиентов бухгалтера'
+        verbose_name = tr_lazy('Расход клиента бухгалтера')
+        verbose_name_plural = tr_lazy('Расходы клиентов бухгалтера')
 
     def __str__(self):
         return f'{self.description} — {self.amount}'
@@ -925,8 +927,8 @@ class AccountantOtherExpense(TimeStampedModel):
 
     class Meta:
         ordering = ['-expense_date', '-id']
-        verbose_name = 'Прочий расход бухгалтера'
-        verbose_name_plural = 'Прочие расходы бухгалтера'
+        verbose_name = tr_lazy('Прочий расход бухгалтера')
+        verbose_name_plural = tr_lazy('Прочие расходы бухгалтера')
 
     def __str__(self):
         return f'{self.description} — {self.amount}'
@@ -934,8 +936,8 @@ class AccountantOtherExpense(TimeStampedModel):
 
 class EmployeeSalaryTransaction(TimeStampedModel):
     class TransactionType(models.TextChoices):
-        SALARY = 'salary', 'Зарплата'
-        ADVANCE = 'advance', 'Аванс'
+        SALARY = 'salary', tr_lazy('Зарплата')
+        ADVANCE = 'advance', tr_lazy('Аванс')
 
     employee = models.ForeignKey(CashEmployee, on_delete=models.PROTECT, related_name='salary_transactions')
     transaction_type = models.CharField(max_length=16, choices=TransactionType.choices)
@@ -952,8 +954,8 @@ class EmployeeSalaryTransaction(TimeStampedModel):
 
     class Meta:
         ordering = ['-payment_date', '-id']
-        verbose_name = 'Выплата зарплаты сотруднику'
-        verbose_name_plural = 'Выплаты зарплаты сотрудникам'
+        verbose_name = tr_lazy('Выплата зарплаты сотруднику')
+        verbose_name_plural = tr_lazy('Выплаты зарплаты сотрудникам')
         indexes = [models.Index(fields=['payment_date', 'employee'], name='sal_tx_date_emp_idx')]
 
     def __str__(self):
@@ -971,12 +973,12 @@ class DealExtra(TimeStampedModel):
 
 class DealDocument(TimeStampedModel):
     class DocumentType(models.TextChoices):
-        CONTRACT = 'contract', 'Договор купли-продажи'
-        INVOICE = 'invoice', 'Счет'
-        TRANSFER = 'transfer', 'Акт передачи'
-        RECEIPT = 'receipt', 'Расписка'
-        POWER_OF_ATTORNEY = 'power_of_attorney', 'Доверенность'
-        OTHER = 'other', 'Другое'
+        CONTRACT = 'contract', tr_lazy('Договор купли-продажи')
+        INVOICE = 'invoice', tr_lazy('Счет')
+        TRANSFER = 'transfer', tr_lazy('Акт передачи')
+        RECEIPT = 'receipt', tr_lazy('Расписка')
+        POWER_OF_ATTORNEY = 'power_of_attorney', tr_lazy('Доверенность')
+        OTHER = 'other', tr_lazy('Другое')
 
     deal = models.ForeignKey(Deal, on_delete=models.CASCADE, related_name='documents')
     document_type = models.CharField(max_length=32, choices=DocumentType.choices)
@@ -985,25 +987,25 @@ class DealDocument(TimeStampedModel):
     notes = models.TextField(blank=True)
 
     def __str__(self):
-        return f'{self.get_document_type_display()} для сделки {self.deal_id}'
+        return tr('{0} для сделки {1}', self.get_document_type_display(), self.deal_id)
 
 
 class Payment(TimeStampedModel):
     class PaymentMethod(models.TextChoices):
-        CASH = 'cash', 'Наличные'
-        CARD = 'card', 'Карта'
-        TRANSFER = 'transfer', 'Перевод'
+        CASH = 'cash', tr_lazy('Наличные')
+        CARD = 'card', tr_lazy('Карта')
+        TRANSFER = 'transfer', tr_lazy('Перевод')
 
     class PaymentKind(models.TextChoices):
-        DEPOSIT = 'deposit', 'Предоплата'
-        ADDITIONAL = 'additional', 'Доплата'
-        FINAL = 'final', 'Финальный платеж'
-        REFUND = 'refund', 'Возврат'
+        DEPOSIT = 'deposit', tr_lazy('Предоплата')
+        ADDITIONAL = 'additional', tr_lazy('Доплата')
+        FINAL = 'final', tr_lazy('Финальный платеж')
+        REFUND = 'refund', tr_lazy('Возврат')
 
     class PaymentStatus(models.TextChoices):
-        PLANNED = 'planned', 'Запланирован'
-        PAID = 'paid', 'Оплачен'
-        OVERDUE = 'overdue', 'Просрочен'
+        PLANNED = 'planned', tr_lazy('Запланирован')
+        PAID = 'paid', tr_lazy('Оплачен')
+        OVERDUE = 'overdue', tr_lazy('Просрочен')
 
     deal = models.ForeignKey(Deal, on_delete=models.CASCADE, related_name='payments')
     amount = models.DecimalField(max_digits=12, decimal_places=2)
@@ -1016,18 +1018,18 @@ class Payment(TimeStampedModel):
     notes = models.TextField(blank=True)
 
     def __str__(self):
-        return f'Платеж {self.amount} по сделке {self.deal_id}'
+        return tr('Платеж {0} по сделке {1}', self.amount, self.deal_id)
 
 
 class VehicleExpense(TimeStampedModel):
     class ExpenseCategory(models.TextChoices):
-        PURCHASE = 'purchase', 'Закуп авто'
-        DELIVERY = 'delivery', 'Доставка'
-        REPAIR = 'repair', 'Ремонт'
-        DETAILING = 'detailing', 'Химчистка'
-        COMMISSION = 'commission', 'Комиссия'
-        PENALTY = 'penalty', 'Штрафы'
-        OTHER = 'other', 'Другое'
+        PURCHASE = 'purchase', tr_lazy('Закуп авто')
+        DELIVERY = 'delivery', tr_lazy('Доставка')
+        REPAIR = 'repair', tr_lazy('Ремонт')
+        DETAILING = 'detailing', tr_lazy('Химчистка')
+        COMMISSION = 'commission', tr_lazy('Комиссия')
+        PENALTY = 'penalty', tr_lazy('Штрафы')
+        OTHER = 'other', tr_lazy('Другое')
 
     vehicle = models.ForeignKey(Vehicle, on_delete=models.CASCADE, related_name='expenses')
     deal = models.ForeignKey(Deal, on_delete=models.SET_NULL, null=True, blank=True)
@@ -1046,11 +1048,11 @@ class CashAccount(TimeStampedModel):
     updated_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
 
     class Meta:
-        verbose_name = 'Касса'
-        verbose_name_plural = 'Касса'
+        verbose_name = tr_lazy('Касса')
+        verbose_name_plural = tr_lazy('Касса')
 
     def __str__(self):
-        return 'Касса'
+        return tr('Касса')
 
     @classmethod
     def get_current(cls):
@@ -1064,11 +1066,11 @@ class BankAccount(TimeStampedModel):
     updated_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
 
     class Meta:
-        verbose_name = 'Банковский счет'
-        verbose_name_plural = 'Банковские счета'
+        verbose_name = tr_lazy('Банковский счет')
+        verbose_name_plural = tr_lazy('Банковские счета')
 
     def __str__(self):
-        return 'Банковский счет'
+        return tr('Банковский счет')
 
     @classmethod
     def get_current(cls):
@@ -1086,7 +1088,7 @@ class CashShift(TimeStampedModel):
     notes = models.TextField(blank=True)
 
     def __str__(self):
-        return f'Смена кассы #{self.pk}'
+        return tr('Смена кассы #{0}', self.pk)
 
 
 class CurrencyRate(TimeStampedModel):
@@ -1131,10 +1133,10 @@ class CashConversion(TimeStampedModel):
 
 class CreditApplication(TimeStampedModel):
     class CreditStatus(models.TextChoices):
-        SENT = 'sent', 'Отправлено'
-        APPROVED = 'approved', 'Одобрено'
-        DECLINED = 'declined', 'Отказ'
-        IN_REVIEW = 'in_review', 'На рассмотрении'
+        SENT = 'sent', tr_lazy('Отправлено')
+        APPROVED = 'approved', tr_lazy('Одобрено')
+        DECLINED = 'declined', tr_lazy('Отказ')
+        IN_REVIEW = 'in_review', tr_lazy('На рассмотрении')
 
     customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name='credit_applications')
     deal = models.ForeignKey(Deal, on_delete=models.SET_NULL, null=True, blank=True)
@@ -1150,14 +1152,14 @@ class CreditApplication(TimeStampedModel):
     notes = models.TextField(blank=True)
 
     def __str__(self):
-        return f'Кредит {self.bank_name} ({self.customer.full_name})'
+        return tr('Кредит {0} ({1})', self.bank_name, self.customer.full_name)
 
 
 class CreditPaymentSchedule(TimeStampedModel):
     class ScheduleStatus(models.TextChoices):
-        PLANNED = 'planned', 'Запланирован'
-        PAID = 'paid', 'Оплачен'
-        OVERDUE = 'overdue', 'Просрочен'
+        PLANNED = 'planned', tr_lazy('Запланирован')
+        PAID = 'paid', tr_lazy('Оплачен')
+        OVERDUE = 'overdue', tr_lazy('Просрочен')
 
     credit_application = models.ForeignKey(
         CreditApplication,
@@ -1170,14 +1172,14 @@ class CreditPaymentSchedule(TimeStampedModel):
     paid_at = models.DateTimeField(null=True, blank=True)
 
     def __str__(self):
-        return f'Платеж по кредиту {self.credit_application_id}'
+        return tr('Платеж по кредиту {0}', self.credit_application_id)
 
 
 class InsurancePolicy(TimeStampedModel):
     class PolicyType(models.TextChoices):
-        OSAGO = 'osago', 'ОСАГО'
-        KASKO = 'kasko', 'КАСКО'
-        OTHER = 'other', 'Другое'
+        OSAGO = 'osago', tr_lazy('ОСАГО')
+        KASKO = 'kasko', tr_lazy('КАСКО')
+        OTHER = 'other', tr_lazy('Другое')
 
     customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name='insurance_policies')
     deal = models.ForeignKey(Deal, on_delete=models.SET_NULL, null=True, blank=True)
@@ -1189,7 +1191,7 @@ class InsurancePolicy(TimeStampedModel):
     notes = models.TextField(blank=True)
 
     def __str__(self):
-        return f'{self.get_policy_type_display()} для {self.customer.full_name}'
+        return tr('{0} для {1}', self.get_policy_type_display(), self.customer.full_name)
 
 
 class Warranty(TimeStampedModel):
@@ -1200,7 +1202,7 @@ class Warranty(TimeStampedModel):
     terms = models.TextField(blank=True)
 
     def __str__(self):
-        return f'Гарантия {self.provider} для сделки {self.deal_id}'
+        return tr('Гарантия {0} для сделки {1}', self.provider, self.deal_id)
 
 
 class AddonSale(TimeStampedModel):
@@ -1214,10 +1216,10 @@ class AddonSale(TimeStampedModel):
 
 class ServiceOrder(TimeStampedModel):
     class ServiceStatus(models.TextChoices):
-        OPEN = 'open', 'Открыт'
-        IN_PROGRESS = 'in_progress', 'В работе'
-        CLOSED = 'closed', 'Закрыт'
-        CANCELED = 'canceled', 'Отменен'
+        OPEN = 'open', tr_lazy('Открыт')
+        IN_PROGRESS = 'in_progress', tr_lazy('В работе')
+        CLOSED = 'closed', tr_lazy('Закрыт')
+        CANCELED = 'canceled', tr_lazy('Отменен')
 
     vehicle = models.ForeignKey(Vehicle, on_delete=models.PROTECT, related_name='service_orders')
     customer = models.ForeignKey(Customer, on_delete=models.SET_NULL, null=True, blank=True)
@@ -1229,14 +1231,14 @@ class ServiceOrder(TimeStampedModel):
     notes = models.TextField(blank=True)
 
     def __str__(self):
-        return f'Заказ-наряд {self.vehicle}'
+        return tr('Заказ-наряд {0}', self.vehicle)
 
 
 class TicTacToeGame(TimeStampedModel):
     class Status(models.TextChoices):
-        WAITING = 'waiting', 'Ожидает соперника'
-        ACTIVE = 'active', 'Идёт игра'
-        FINISHED = 'finished', 'Завершена'
+        WAITING = 'waiting', tr_lazy('Ожидает соперника')
+        ACTIVE = 'active', tr_lazy('Идёт игра')
+        FINISHED = 'finished', tr_lazy('Завершена')
 
     player_x = models.ForeignKey(User, on_delete=models.CASCADE, related_name='tic_tac_toe_games_as_x')
     player_o = models.ForeignKey(User, on_delete=models.CASCADE, related_name='tic_tac_toe_games_as_o', null=True, blank=True)
@@ -1250,14 +1252,14 @@ class TicTacToeGame(TimeStampedModel):
         ordering = ['-updated_at']
 
     def __str__(self):
-        return f'Крестики-нолики #{self.pk}'
+        return tr('Крестики-нолики #{0}', self.pk)
 
 
 class CheckersGame(TimeStampedModel):
     class Status(models.TextChoices):
-        WAITING = 'waiting', 'Ожидает соперника'
-        ACTIVE = 'active', 'Идёт игра'
-        FINISHED = 'finished', 'Завершена'
+        WAITING = 'waiting', tr_lazy('Ожидает соперника')
+        ACTIVE = 'active', tr_lazy('Идёт игра')
+        FINISHED = 'finished', tr_lazy('Завершена')
 
     player_white = models.ForeignKey(User, on_delete=models.CASCADE, related_name='checkers_games_as_white')
     player_black = models.ForeignKey(User, on_delete=models.CASCADE, related_name='checkers_games_as_black', null=True, blank=True)
@@ -1275,7 +1277,7 @@ class CheckersGame(TimeStampedModel):
         ordering = ['-updated_at']
 
     def __str__(self):
-        return f'Шашки #{self.pk}'
+        return tr('Шашки #{0}', self.pk)
 
 
 class SnakeScore(TimeStampedModel):
@@ -1312,15 +1314,15 @@ class Game2048Score(TimeStampedModel):
         ordering = ['-best_score', '-best_tile', 'updated_at']
 
     def __str__(self):
-        return f'{self.user}: {self.best_score} (плитка {self.best_tile})'
+        return tr('{0}: {1} (плитка {2})', self.user, self.best_score, self.best_tile)
 
 
 class BattleshipGame(TimeStampedModel):
     class Status(models.TextChoices):
-        WAITING = 'waiting', 'Ожидает соперника'
-        PLACING = 'placing', 'Расстановка кораблей'
-        ACTIVE = 'active', 'Идёт игра'
-        FINISHED = 'finished', 'Завершена'
+        WAITING = 'waiting', tr_lazy('Ожидает соперника')
+        PLACING = 'placing', tr_lazy('Расстановка кораблей')
+        ACTIVE = 'active', tr_lazy('Идёт игра')
+        FINISHED = 'finished', tr_lazy('Завершена')
 
     player_one = models.ForeignKey(User, on_delete=models.CASCADE, related_name='battleship_games_as_one')
     player_two = models.ForeignKey(User, on_delete=models.CASCADE, related_name='battleship_games_as_two', null=True, blank=True)
@@ -1340,7 +1342,7 @@ class BattleshipGame(TimeStampedModel):
         ordering = ['-updated_at']
 
     def __str__(self):
-        return f'Морской бой #{self.pk}'
+        return tr('Морской бой #{0}', self.pk)
 
 
 class ServiceItem(TimeStampedModel):
@@ -1351,7 +1353,7 @@ class ServiceItem(TimeStampedModel):
     parts = models.TextField(blank=True)
 
     def __str__(self):
-        return f'Работа {self.service_order_id}'
+        return tr('Работа {0}', self.service_order_id)
 
 
 class InstagramAccount(models.Model):
@@ -1361,7 +1363,7 @@ class InstagramAccount(models.Model):
     username = models.CharField(max_length=128, blank=True)
     name = models.CharField(max_length=255, blank=True)
     profile_pic = models.URLField(max_length=1000, blank=True)
-    access_token = models.TextField(verbose_name='Токен')
+    access_token = models.TextField(verbose_name=tr_lazy('Токен'))
     # Hash of the .env token this row came from: a new token in .env replaces it.
     env_token_sha = models.CharField(max_length=64, blank=True)
     # True: connected through the Facebook page (page token, graph.facebook.com);
@@ -1371,8 +1373,8 @@ class InstagramAccount(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        verbose_name = 'Instagram-аккаунт'
-        verbose_name_plural = 'Instagram-аккаунты'
+        verbose_name = tr_lazy('Instagram-аккаунт')
+        verbose_name_plural = tr_lazy('Instagram-аккаунты')
 
     def __str__(self):
         return f'@{self.username or self.ig_user_id}'
@@ -1381,7 +1383,7 @@ class InstagramAccount(models.Model):
 class DirectConversation(models.Model):
     """A chat with one person in Instagram Direct."""
 
-    igsid = models.CharField(max_length=64, unique=True, verbose_name='ID собеседника')
+    igsid = models.CharField(max_length=64, unique=True, verbose_name=tr_lazy('ID собеседника'))
     username = models.CharField(max_length=128, blank=True)
     name = models.CharField(max_length=255, blank=True)
     profile_pic = models.URLField(max_length=1000, blank=True)
@@ -1402,8 +1404,8 @@ class DirectConversation(models.Model):
 
     class Meta:
         ordering = ['-last_message_at']
-        verbose_name = 'Переписка в Директ'
-        verbose_name_plural = 'Переписки в Директ'
+        verbose_name = tr_lazy('Переписка в Директ')
+        verbose_name_plural = tr_lazy('Переписки в Директ')
 
     def __str__(self):
         return self.title
@@ -1415,8 +1417,8 @@ class DirectConversation(models.Model):
 
 class DirectMessage(models.Model):
     class Direction(models.TextChoices):
-        IN = 'in', 'Входящее'
-        OUT = 'out', 'Исходящее'
+        IN = 'in', tr_lazy('Входящее')
+        OUT = 'out', tr_lazy('Исходящее')
 
     conversation = models.ForeignKey(DirectConversation, on_delete=models.CASCADE, related_name='messages')
     mid = models.CharField(max_length=255, unique=True)
@@ -1434,8 +1436,8 @@ class DirectMessage(models.Model):
 
     class Meta:
         ordering = ['created_at', 'id']
-        verbose_name = 'Сообщение в Директ'
-        verbose_name_plural = 'Сообщения в Директ'
+        verbose_name = tr_lazy('Сообщение в Директ')
+        verbose_name_plural = tr_lazy('Сообщения в Директ')
 
     def __str__(self):
         return f'{self.get_direction_display()}: {self.text[:40]}'

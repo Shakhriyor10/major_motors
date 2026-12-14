@@ -8,7 +8,7 @@
   </style>
 </head>
 <body>
-  <header class="top"><form method="post" action="{% url 'accountant-logout' %}">{% csrf_token %}<button class="logout" type="submit">Выйти</button></form></header>
+  <header class="top"><div style="color:#fff;margin:0 10px 0 auto">{% include 'crm/_language_switch.html' %}</div><form method="post" action="{% url 'accountant-logout' %}">{% csrf_token %}<button class="logout" type="submit">Выйти</button></form></header>
   <main class="wrap">
     <div class="toolbar"><a class="secondary" href="{% url 'accountant' %}" style="text-decoration:none">Главная</a><a class="secondary" href="{% url 'accountant-salary' %}" style="text-decoration:none">Зарплаты сотрудников</a><button class="primary" id="add-client">＋ Добавить клиента</button></div>
     <div id="notice" class="notice"></div>

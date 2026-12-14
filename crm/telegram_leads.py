@@ -3,6 +3,7 @@ from html import escape
 
 from asgiref.sync import async_to_sync
 from django.conf import settings
+from django.utils.translation import override
 
 
 logger = logging.getLogger(__name__)
@@ -113,11 +114,11 @@ def notify_lead_saved(lead, contact_type, created=True, car_interest=None, reque
     if not settings.TELEGRAM_BOT_TOKEN or not settings.TELEGRAM_LEADS_CHAT_ID:
         return False
     try:
-        async_to_sync(_send_lead_message)(
-            format_lead_message(
+        with override('ru'):  # one group reads it, whatever language the manager works in
+            text = format_lead_message(
                 lead, contact_type, created=created, car_interest=car_interest, request_info=request_info
             )
-        )
+        async_to_sync(_send_lead_message)(text)
         return True
     except Exception:
         logger.exception('Could not send lead #%s to Telegram', lead.pk)

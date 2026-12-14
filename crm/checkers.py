@@ -7,6 +7,7 @@ from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_POST
 
+from .i18n import tr
 from .models import CheckersGame
 
 
@@ -153,11 +154,11 @@ def join(request, game_id):
     with transaction.atomic():
         game = get_object_or_404(CheckersGame.objects.select_for_update(), pk=game_id)
         if game.player_white_id == request.user.id:
-            return JsonResponse({'error': 'Нельзя играть против себя.'}, status=400)
+            return JsonResponse({'error': tr('Нельзя играть против себя.')}, status=400)
         if game.status != 'waiting' or game.player_black_id:
-            return JsonResponse({'error': 'Игра уже занята.'}, status=409)
+            return JsonResponse({'error': tr('Игра уже занята.')}, status=409)
         if CheckersGame.objects.filter(Q(player_white=request.user) | Q(player_black=request.user), status__in=['waiting', 'active']).exclude(pk=game.pk).exists():
-            return JsonResponse({'error': 'Сначала завершите текущую партию.'}, status=409)
+            return JsonResponse({'error': tr('Сначала завершите текущую партию.')}, status=409)
         game.player_black, game.status, game.version = request.user, 'active', game.version + 1
         game.save(update_fields=['player_black', 'status', 'version', 'updated_at'])
     return JsonResponse(payload(game, request.user))
@@ -167,7 +168,7 @@ def join(request, game_id):
 def state(request, game_id):
     game = participant_game(game_id, request.user)
     if not game:
-        return JsonResponse({'error': 'Нет доступа к партии.'}, status=403)
+        return JsonResponse({'error': tr('Нет доступа к партии.')}, status=403)
     return JsonResponse(payload(game, request.user))
 
 
@@ -178,17 +179,17 @@ def move(request, game_id):
         data = json.loads(request.body or '{}')
         start, end = int(data['from']), int(data['to'])
     except (KeyError, TypeError, ValueError, json.JSONDecodeError):
-        return JsonResponse({'error': 'Некорректный ход.'}, status=400)
+        return JsonResponse({'error': tr('Некорректный ход.')}, status=400)
     with transaction.atomic():
         game = participant_game(game_id, request.user, lock=True)
         if not game:
-            return JsonResponse({'error': 'Нет доступа к партии.'}, status=403)
+            return JsonResponse({'error': tr('Нет доступа к партии.')}, status=403)
         side = user_side(game, request.user)
         if game.status != 'active' or side != game.current_turn:
-            return JsonResponse({'error': 'Сейчас ход соперника.'}, status=409)
+            return JsonResponse({'error': tr('Сейчас ход соперника.')}, status=409)
         chosen = next((m for m in legal_moves(game.board, side, game.forced_piece) if m['from'] == start and m['to'] == end), None)
         if not chosen:
-            return JsonResponse({'error': 'Этот ход запрещён правилами.'}, status=409)
+            return JsonResponse({'error': tr('Этот ход запрещён правилами.')}, status=409)
         board = list(game.board)
         piece = board[start]
         board[start], board[end] = '', piece
@@ -222,7 +223,7 @@ def resign(request, game_id):
     with transaction.atomic():
         game = participant_game(game_id, request.user, lock=True)
         if not game or game.status != 'active':
-            return JsonResponse({'error': 'Партия недоступна.'}, status=409)
+            return JsonResponse({'error': tr('Партия недоступна.')}, status=409)
         side = user_side(game, request.user)
         game.status, game.winner, game.finish_reason = 'finished', ('b' if side == 'w' else 'w'), 'resigned'
         game.version += 1
@@ -237,7 +238,7 @@ def draw(request, game_id):
     with transaction.atomic():
         game = participant_game(game_id, request.user, lock=True)
         if not game or game.status != 'active':
-            return JsonResponse({'error': 'Партия недоступна.'}, status=409)
+            return JsonResponse({'error': tr('Партия недоступна.')}, status=409)
         if action == 'offer':
             game.draw_offered_by = request.user
         elif action == 'accept' and game.draw_offered_by_id and game.draw_offered_by_id != request.user.id:
@@ -245,7 +246,7 @@ def draw(request, game_id):
         elif action == 'decline' and game.draw_offered_by_id != request.user.id:
             game.draw_offered_by = None
         else:
-            return JsonResponse({'error': 'Некорректное действие.'}, status=400)
+            return JsonResponse({'error': tr('Некорректное действие.')}, status=400)
         game.version += 1
         game.save()
     return JsonResponse(payload(game, request.user))
@@ -256,7 +257,7 @@ def draw(request, game_id):
 def rematch(request, game_id):
     old = participant_game(game_id, request.user)
     if not old or old.status != 'finished' or not old.player_black:
-        return JsonResponse({'error': 'Повторная партия пока недоступна.'}, status=409)
+        return JsonResponse({'error': tr('Повторная партия пока недоступна.')}, status=409)
     game = CheckersGame.objects.create(
         player_white=old.player_black,
         player_black=old.player_white,

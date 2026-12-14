@@ -1504,7 +1504,7 @@
                       <tr>
                         <td class="center">{{ forloop.counter|add:1 }}</td>
                         <td>
-                          <b>{{ option.name }}</b><br>
+                          <b>{{ option.name|tr }}</b><br>
                           <span style="color:#666; font-size:12px;">Дополнительная опция</span>
                         </td>
                         <td class="right">0</td>
@@ -2928,7 +2928,7 @@ OOO «MAJOR MOTORS SAM»</div>
                           data-sale-currency="{{ deal.vehicle.sale_currency|default:deal.vehicle.purchase_currency|upper }}"
                           data-financing="{{ deal.get_financing_type_display }}"
                           data-manager="{% if deal.manager %}{{ deal.manager.get_full_name|default:deal.manager.username }}{% elif deal.sold_by_name %}{{ deal.sold_by_name }}{% else %}—{% endif %}"
-                          data-options="{% if deal.vehicle.options.exists %}{% for option in deal.vehicle.options.all %}{{ option.name }}{% if not forloop.last %}||{% endif %}{% endfor %}{% endif %}"
+                          data-options="{% if deal.vehicle.options.exists %}{% for option in deal.vehicle.options.all %}{{ option.name|tr }}{% if not forloop.last %}||{% endif %}{% endfor %}{% endif %}"
                         >
                           Печать
                         </button>

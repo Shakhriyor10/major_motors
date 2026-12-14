@@ -1,55 +1,56 @@
 from django.contrib import admin
 
 from . import models
+from .i18n import tr_lazy
 
 
-admin.site.site_header = 'Major Motors — управление'
+admin.site.site_header = tr_lazy('Major Motors — управление')
 admin.site.site_title = 'Major Motors'
-admin.site.index_title = 'Панель управления'
+admin.site.index_title = tr_lazy('Панель управления')
 admin.site.enable_nav_sidebar = True
 admin.ModelAdmin.list_per_page = 50
 admin.ModelAdmin.save_on_top = True
 admin.ModelAdmin.empty_value_display = '—'
 
 FIELD_TITLES = {
-    'id': 'ID', 'name': 'Название', 'description': 'Описание', 'status': 'Статус',
-    'created_at': 'Создано', 'updated_at': 'Изменено', 'created_by': 'Создал',
-    'updated_by': 'Изменил', 'user': 'Пользователь', 'role': 'Роль', 'phone': 'Телефон',
-    'is_active': 'Активен', 'actor': 'Пользователь', 'action': 'Действие',
-    'model_name': 'Раздел', 'object_id': 'ID объекта', 'summary': 'Описание действия',
-    'order': 'Порядок', 'is_won': 'Успешный этап', 'is_lost': 'Проигранный этап',
-    'full_name': 'ФИО', 'inn': 'ИНН', 'pinfl': 'ПИНФЛ', 'lead_source': 'Источник',
-    'assigned_manager': 'Менеджер', 'purchase_type': 'Тип покупки', 'customer': 'Клиент',
-    'document_type': 'Тип документа', 'uploaded_by': 'Загрузил',
-    'restricted_to_role': 'Доступ для роли', 'interaction_type': 'Тип взаимодействия',
-    'occurred_at': 'Дата взаимодействия', 'title': 'Название', 'assigned_to': 'Ответственный',
-    'due_at': 'Срок', 'stage': 'Этап', 'sla_minutes': 'SLA, минут',
-    'auto_assigned': 'Назначен автоматически', 'visit_date': 'Дата посещения',
-    'visit_count': 'Посещений', 'last_call_at': 'Последний звонок', 'call_count': 'Звонков',
-    'employee': 'Менеджер', 'next_action_date': 'Следующее действие',
-    'next_action_notified_date': 'Уведомление отправлено для даты', 'vin': 'VIN',
-    'make': 'Марка', 'model': 'Модель', 'year': 'Год', 'purchase_price': 'Цена закупки',
-    'sale_price': 'Цена продажи', 'stock_count': 'Количество', 'acquisition_type': 'Тип поступления',
-    'media_type': 'Тип файла', 'vehicle': 'Автомобиль', 'severity': 'Серьёзность',
-    'detected_at': 'Дата обнаружения', 'appraised_value': 'Оценочная стоимость',
-    'previous_owners_count': 'Количество владельцев', 'evaluated_by': 'Оценил',
-    'reserved_by': 'Забронировал', 'reserved_by_name': 'Имя менеджера', 'start_at': 'Начало',
-    'end_at': 'Окончание', 'manager': 'Менеджер', 'scheduled_at': 'Запланировано',
-    'financing_type': 'Форма оплаты', 'down_payment_amount': 'Первоначальный взнос',
-    'bank_transfer_amount_uzs': 'Банковский перевод, UZS', 'last_name': 'Фамилия',
-    'first_name': 'Имя', 'position': 'Должность', 'phone_primary': 'Основной телефон',
-    'start_date': 'Дата начала', 'deal': 'Сделка', 'price': 'Цена', 'amount': 'Сумма',
-    'method': 'Способ оплаты', 'payment_kind': 'Тип платежа', 'due_date': 'Срок оплаты',
-    'category': 'Категория', 'uzs_balance': 'Остаток UZS', 'usd_balance': 'Остаток USD',
-    'opened_by': 'Открыл', 'opened_at': 'Открыта', 'closed_at': 'Закрыта',
-    'opening_balance': 'Начальный остаток', 'closing_balance': 'Конечный остаток',
-    'base_currency': 'Базовая валюта', 'quote_currency': 'Валюта курса', 'rate': 'Курс',
-    'effective_date': 'Дата курса', 'shift': 'Смена', 'from_currency': 'Из валюты',
-    'to_currency': 'В валюту', 'amount_from': 'Отдано', 'amount_to': 'Получено',
-    'bank_name': 'Банк', 'requested_amount': 'Запрошено', 'approved_amount': 'Одобрено',
-    'credit_application': 'Кредитная заявка', 'policy_type': 'Тип полиса',
-    'premium': 'Страховая премия', 'provider': 'Поставщик', 'service_order': 'Заказ сервиса',
-    'total_cost': 'Общая стоимость', 'cost': 'Стоимость', 'labor_hours': 'Часы работы',
+    'id': 'ID', 'name': tr_lazy('Название'), 'description': tr_lazy('Описание'), 'status': tr_lazy('Статус'),
+    'created_at': tr_lazy('Создано'), 'updated_at': tr_lazy('Изменено'), 'created_by': tr_lazy('Создал'),
+    'updated_by': tr_lazy('Изменил'), 'user': tr_lazy('Пользователь'), 'role': tr_lazy('Роль'), 'phone': tr_lazy('Телефон'),
+    'is_active': tr_lazy('Активен'), 'actor': tr_lazy('Пользователь'), 'action': tr_lazy('Действие'),
+    'model_name': tr_lazy('Раздел'), 'object_id': tr_lazy('ID объекта'), 'summary': tr_lazy('Описание действия'),
+    'order': tr_lazy('Порядок'), 'is_won': tr_lazy('Успешный этап'), 'is_lost': tr_lazy('Проигранный этап'),
+    'full_name': tr_lazy('ФИО'), 'inn': tr_lazy('ИНН'), 'pinfl': tr_lazy('ПИНФЛ'), 'lead_source': tr_lazy('Источник'),
+    'assigned_manager': tr_lazy('Менеджер'), 'purchase_type': tr_lazy('Тип покупки'), 'customer': tr_lazy('Клиент'),
+    'document_type': tr_lazy('Тип документа'), 'uploaded_by': tr_lazy('Загрузил'),
+    'restricted_to_role': tr_lazy('Доступ для роли'), 'interaction_type': tr_lazy('Тип взаимодействия'),
+    'occurred_at': tr_lazy('Дата взаимодействия'), 'title': tr_lazy('Название'), 'assigned_to': tr_lazy('Ответственный'),
+    'due_at': tr_lazy('Срок'), 'stage': tr_lazy('Этап'), 'sla_minutes': tr_lazy('SLA, минут'),
+    'auto_assigned': tr_lazy('Назначен автоматически'), 'visit_date': tr_lazy('Дата посещения'),
+    'visit_count': tr_lazy('Посещений'), 'last_call_at': tr_lazy('Последний звонок'), 'call_count': tr_lazy('Звонков'),
+    'employee': tr_lazy('Менеджер'), 'next_action_date': tr_lazy('Следующее действие'),
+    'next_action_notified_date': tr_lazy('Уведомление отправлено для даты'), 'vin': 'VIN',
+    'make': tr_lazy('Марка'), 'model': tr_lazy('Модель'), 'year': tr_lazy('Год'), 'purchase_price': tr_lazy('Цена закупки'),
+    'sale_price': tr_lazy('Цена продажи'), 'stock_count': tr_lazy('Количество'), 'acquisition_type': tr_lazy('Тип поступления'),
+    'media_type': tr_lazy('Тип файла'), 'vehicle': tr_lazy('Автомобиль'), 'severity': tr_lazy('Серьёзность'),
+    'detected_at': tr_lazy('Дата обнаружения'), 'appraised_value': tr_lazy('Оценочная стоимость'),
+    'previous_owners_count': tr_lazy('Количество владельцев'), 'evaluated_by': tr_lazy('Оценил'),
+    'reserved_by': tr_lazy('Забронировал'), 'reserved_by_name': tr_lazy('Имя менеджера'), 'start_at': tr_lazy('Начало'),
+    'end_at': tr_lazy('Окончание'), 'manager': tr_lazy('Менеджер'), 'scheduled_at': tr_lazy('Запланировано'),
+    'financing_type': tr_lazy('Форма оплаты'), 'down_payment_amount': tr_lazy('Первоначальный взнос'),
+    'bank_transfer_amount_uzs': tr_lazy('Банковский перевод, UZS'), 'last_name': tr_lazy('Фамилия'),
+    'first_name': tr_lazy('Имя'), 'position': tr_lazy('Должность'), 'phone_primary': tr_lazy('Основной телефон'),
+    'start_date': tr_lazy('Дата начала'), 'deal': tr_lazy('Сделка'), 'price': tr_lazy('Цена'), 'amount': tr_lazy('Сумма'),
+    'method': tr_lazy('Способ оплаты'), 'payment_kind': tr_lazy('Тип платежа'), 'due_date': tr_lazy('Срок оплаты'),
+    'category': tr_lazy('Категория'), 'uzs_balance': tr_lazy('Остаток UZS'), 'usd_balance': tr_lazy('Остаток USD'),
+    'opened_by': tr_lazy('Открыл'), 'opened_at': tr_lazy('Открыта'), 'closed_at': tr_lazy('Закрыта'),
+    'opening_balance': tr_lazy('Начальный остаток'), 'closing_balance': tr_lazy('Конечный остаток'),
+    'base_currency': tr_lazy('Базовая валюта'), 'quote_currency': tr_lazy('Валюта курса'), 'rate': tr_lazy('Курс'),
+    'effective_date': tr_lazy('Дата курса'), 'shift': tr_lazy('Смена'), 'from_currency': tr_lazy('Из валюты'),
+    'to_currency': tr_lazy('В валюту'), 'amount_from': tr_lazy('Отдано'), 'amount_to': tr_lazy('Получено'),
+    'bank_name': tr_lazy('Банк'), 'requested_amount': tr_lazy('Запрошено'), 'approved_amount': tr_lazy('Одобрено'),
+    'credit_application': tr_lazy('Кредитная заявка'), 'policy_type': tr_lazy('Тип полиса'),
+    'premium': tr_lazy('Страховая премия'), 'provider': tr_lazy('Поставщик'), 'service_order': tr_lazy('Заказ сервиса'),
+    'total_cost': tr_lazy('Общая стоимость'), 'cost': tr_lazy('Стоимость'), 'labor_hours': tr_lazy('Часы работы'),
 }
 
 
@@ -92,44 +93,44 @@ admin.ModelAdmin = RussianModelAdmin
 # Русские названия в меню без миграций базы данных.
 models.Role._meta.app_config.verbose_name = 'Major Motors CRM'
 MODEL_TITLES = {
-    models.Role: ('Роль', 'Роли'),
-    models.RolePermission: ('Права роли', 'Права ролей'),
-    models.EmployeeProfile: ('Профиль сотрудника', 'Профили сотрудников'),
-    models.AuditEntry: ('Запись аудита', 'Журнал действий'),
-    models.LeadSource: ('Источник лида', 'Источники лидов'),
-    models.LeadStage: ('Этап лида', 'Этапы лидов'),
-    models.LossReason: ('Причина отказа', 'Причины отказа'),
-    models.Customer: ('Клиент', 'Клиенты'),
-    models.CustomerDocument: ('Документ клиента', 'Документы клиентов'),
-    models.Interaction: ('Взаимодействие', 'Взаимодействия'),
-    models.ReminderTask: ('Задача', 'Задачи и напоминания'),
-    models.Lead: ('Лид CRM', 'Лиды CRM'),
-    models.LeadEntry: ('Обращение лида', 'Обращения лидов'),
-    models.Vehicle: ('Автомобиль', 'Автомобили'),
-    models.VehicleOption: ('Опция автомобиля', 'Опции автомобилей'),
-    models.VehicleMedia: ('Фото или видео', 'Фото и видео автомобилей'),
-    models.VehicleDefect: ('Дефект автомобиля', 'Дефекты автомобилей'),
-    models.TradeInRecord: ('Оценка Trade-in', 'Оценки Trade-in'),
-    models.Reservation: ('Бронирование', 'Бронирования'),
-    models.TestDrive: ('Тест-драйв', 'Тест-драйвы'),
-    models.Deal: ('Сделка', 'Сделки'),
-    models.CashEmployee: ('Сотрудник', 'Сотрудники'),
-    models.DealExtra: ('Дополнение к сделке', 'Дополнения к сделкам'),
-    models.DealDocument: ('Документ сделки', 'Документы сделок'),
-    models.Payment: ('Платёж', 'Платежи'),
-    models.VehicleExpense: ('Расход по автомобилю', 'Расходы по автомобилям'),
-    models.CashAccount: ('Касса', 'Касса'),
-    models.BankAccount: ('Банковский счёт', 'Банковские счета'),
-    models.CashShift: ('Кассовая смена', 'Кассовые смены'),
-    models.CurrencyRate: ('Курс валюты', 'Курсы валют'),
-    models.CashConversion: ('Обмен валюты', 'Обмены валюты'),
-    models.CreditApplication: ('Кредитная заявка', 'Кредитные заявки'),
-    models.CreditPaymentSchedule: ('Платёж по кредиту', 'Графики кредитных платежей'),
-    models.InsurancePolicy: ('Страховой полис', 'Страховые полисы'),
-    models.Warranty: ('Гарантия', 'Гарантии'),
-    models.AddonSale: ('Дополнительная продажа', 'Дополнительные продажи'),
-    models.ServiceOrder: ('Заказ сервиса', 'Заказы сервиса'),
-    models.ServiceItem: ('Работа сервиса', 'Работы сервиса'),
+    models.Role: (tr_lazy('Роль'), tr_lazy('Роли')),
+    models.RolePermission: (tr_lazy('Права роли'), tr_lazy('Права ролей')),
+    models.EmployeeProfile: (tr_lazy('Профиль сотрудника'), tr_lazy('Профили сотрудников')),
+    models.AuditEntry: (tr_lazy('Запись аудита'), tr_lazy('Журнал действий')),
+    models.LeadSource: (tr_lazy('Источник лида'), tr_lazy('Источники лидов')),
+    models.LeadStage: (tr_lazy('Этап лида'), tr_lazy('Этапы лидов')),
+    models.LossReason: (tr_lazy('Причина отказа'), tr_lazy('Причины отказа')),
+    models.Customer: (tr_lazy('Клиент'), tr_lazy('Клиенты')),
+    models.CustomerDocument: (tr_lazy('Документ клиента'), tr_lazy('Документы клиентов')),
+    models.Interaction: (tr_lazy('Взаимодействие'), tr_lazy('Взаимодействия')),
+    models.ReminderTask: (tr_lazy('Задача'), tr_lazy('Задачи и напоминания')),
+    models.Lead: (tr_lazy('Лид CRM'), tr_lazy('Лиды CRM')),
+    models.LeadEntry: (tr_lazy('Обращение лида'), tr_lazy('Обращения лидов')),
+    models.Vehicle: (tr_lazy('Автомобиль'), tr_lazy('Автомобили')),
+    models.VehicleOption: (tr_lazy('Опция автомобиля'), tr_lazy('Опции автомобилей')),
+    models.VehicleMedia: (tr_lazy('Фото или видео'), tr_lazy('Фото и видео автомобилей')),
+    models.VehicleDefect: (tr_lazy('Дефект автомобиля'), tr_lazy('Дефекты автомобилей')),
+    models.TradeInRecord: (tr_lazy('Оценка Trade-in'), tr_lazy('Оценки Trade-in')),
+    models.Reservation: (tr_lazy('Бронирование'), tr_lazy('Бронирования')),
+    models.TestDrive: (tr_lazy('Тест-драйв'), tr_lazy('Тест-драйвы')),
+    models.Deal: (tr_lazy('Сделка'), tr_lazy('Сделки')),
+    models.CashEmployee: (tr_lazy('Сотрудник'), tr_lazy('Сотрудники')),
+    models.DealExtra: (tr_lazy('Дополнение к сделке'), tr_lazy('Дополнения к сделкам')),
+    models.DealDocument: (tr_lazy('Документ сделки'), tr_lazy('Документы сделок')),
+    models.Payment: (tr_lazy('Платёж'), tr_lazy('Платежи')),
+    models.VehicleExpense: (tr_lazy('Расход по автомобилю'), tr_lazy('Расходы по автомобилям')),
+    models.CashAccount: (tr_lazy('Касса'), tr_lazy('Касса')),
+    models.BankAccount: (tr_lazy('Банковский счёт'), tr_lazy('Банковские счета')),
+    models.CashShift: (tr_lazy('Кассовая смена'), tr_lazy('Кассовые смены')),
+    models.CurrencyRate: (tr_lazy('Курс валюты'), tr_lazy('Курсы валют')),
+    models.CashConversion: (tr_lazy('Обмен валюты'), tr_lazy('Обмены валюты')),
+    models.CreditApplication: (tr_lazy('Кредитная заявка'), tr_lazy('Кредитные заявки')),
+    models.CreditPaymentSchedule: (tr_lazy('Платёж по кредиту'), tr_lazy('Графики кредитных платежей')),
+    models.InsurancePolicy: (tr_lazy('Страховой полис'), tr_lazy('Страховые полисы')),
+    models.Warranty: (tr_lazy('Гарантия'), tr_lazy('Гарантии')),
+    models.AddonSale: (tr_lazy('Дополнительная продажа'), tr_lazy('Дополнительные продажи')),
+    models.ServiceOrder: (tr_lazy('Заказ сервиса'), tr_lazy('Заказы сервиса')),
+    models.ServiceItem: (tr_lazy('Работа сервиса'), tr_lazy('Работы сервиса')),
 }
 for model, (singular, plural) in MODEL_TITLES.items():
     model._meta.verbose_name = singular
@@ -192,11 +193,11 @@ class CustomerAdmin(admin.ModelAdmin):
     list_select_related = ('lead_source', 'assigned_manager')
     ordering = ('full_name',)
     fieldsets = (
-        ('Основная информация', {'fields': ('full_name', 'phone', 'address')}),
-        ('Документы', {'fields': ('inn', 'pinfl', 'passport_series', 'passport_number', 'passport_issued_date', 'passport_issued_by'), 'classes': ('collapse',)}),
-        ('Продажа', {'fields': ('lead_source', 'assigned_manager', 'purchase_type', 'budget', 'preferred_make', 'preferred_model', 'preferred_year')}),
-        ('Контакты и заметки', {'fields': ('telegram', 'instagram', 'notes')}),
-        ('Файлы договора', {'fields': ('contract_number', 'contract_file', 'contract_file_second', 'power_of_attorney_file'), 'classes': ('collapse',)}),
+        (tr_lazy('Основная информация'), {'fields': ('full_name', 'phone', 'address')}),
+        (tr_lazy('Документы'), {'fields': ('inn', 'pinfl', 'passport_series', 'passport_number', 'passport_issued_date', 'passport_issued_by'), 'classes': ('collapse',)}),
+        (tr_lazy('Продажа'), {'fields': ('lead_source', 'assigned_manager', 'purchase_type', 'budget', 'preferred_make', 'preferred_model', 'preferred_year')}),
+        (tr_lazy('Контакты и заметки'), {'fields': ('telegram', 'instagram', 'notes')}),
+        (tr_lazy('Файлы договора'), {'fields': ('contract_number', 'contract_file', 'contract_file_second', 'power_of_attorney_file'), 'classes': ('collapse',)}),
     )
 
 
@@ -244,12 +245,12 @@ class LeadEntryAdmin(admin.ModelAdmin):
     date_hierarchy = 'next_action_date'
     readonly_fields = ('next_action_notified_date', 'created_at', 'updated_at')
     fieldsets = (
-        ('Клиент', {'fields': ('name', 'phone', 'employee', 'manager_rating', 'status')}),
-        ('Источник', {'fields': ('source', 'source_detail')}),
-        ('Следующее действие', {'fields': ('next_action_date', 'next_action_notified_date')}),
-        ('История обращений', {'fields': (('visit_date', 'visit_count'), ('last_call_at', 'call_count'))}),
-        ('Комментарий', {'fields': ('comment',)}),
-        ('Системная информация', {'fields': ('created_at', 'updated_at'), 'classes': ('collapse',)}),
+        (tr_lazy('Клиент'), {'fields': ('name', 'phone', 'employee', 'manager_rating', 'status')}),
+        (tr_lazy('Источник'), {'fields': ('source', 'source_detail')}),
+        (tr_lazy('Следующее действие'), {'fields': ('next_action_date', 'next_action_notified_date')}),
+        (tr_lazy('История обращений'), {'fields': (('visit_date', 'visit_count'), ('last_call_at', 'call_count'))}),
+        (tr_lazy('Комментарий'), {'fields': ('comment',)}),
+        (tr_lazy('Системная информация'), {'fields': ('created_at', 'updated_at'), 'classes': ('collapse',)}),
     )
 
 
@@ -261,11 +262,11 @@ class VehicleAdmin(admin.ModelAdmin):
     ordering = ('-sale_price', '-created_at')
     filter_horizontal = ('options',)
     fieldsets = (
-        ('Автомобиль', {'fields': ('name', ('make', 'model'), ('year', 'model_year'), 'vin', 'engine_number')}),
-        ('Цена и наличие', {'fields': (('purchase_price', 'purchase_currency'), ('sale_price', 'sale_currency'), 'stock_count', 'status')}),
-        ('Характеристики', {'fields': (('condition', 'mileage'), ('color', 'body_type'), ('engine_type', 'engine_volume', 'horsepower'), ('transmission', 'fuel_consumption', 'range_km'), ('seat_count', 'country', 'trim_level', 'gross_weight'))}),
-        ('Закупка', {'fields': ('acquisition_type', 'counterparty_name', 'arrived_at', 'location')}),
-        ('Описание и комплектация', {'fields': ('description', 'options', 'notes')}),
+        (tr_lazy('Автомобиль'), {'fields': ('name', ('make', 'model'), ('year', 'model_year'), 'vin', 'engine_number')}),
+        (tr_lazy('Цена и наличие'), {'fields': (('purchase_price', 'purchase_currency'), ('sale_price', 'sale_currency'), 'stock_count', 'status')}),
+        (tr_lazy('Характеристики'), {'fields': (('condition', 'mileage'), ('color', 'body_type'), ('engine_type', 'engine_volume', 'horsepower'), ('transmission', 'fuel_consumption', 'range_km'), ('seat_count', 'country', 'trim_level', 'gross_weight'))}),
+        (tr_lazy('Закупка'), {'fields': ('acquisition_type', 'counterparty_name', 'arrived_at', 'location')}),
+        (tr_lazy('Описание и комплектация'), {'fields': ('description', 'options', 'notes')}),
     )
 
 
@@ -318,10 +319,10 @@ class DealAdmin(admin.ModelAdmin):
     list_select_related = ('customer', 'vehicle', 'manager')
     ordering = ('-created_at',)
     fieldsets = (
-        ('Участники сделки', {'fields': ('customer', 'vehicle', 'vehicle_unit', 'manager', 'sold_by_name')}),
-        ('Статус и оплата', {'fields': ('status', 'financing_type', 'sale_price', 'discount_amount', 'commission_amount', 'certificate_amount', 'down_payment_amount', 'bank_transfer_amount_uzs', 'bank_rate_used', 'trade_in_value')}),
-        ('Документы', {'fields': ('contract_number', 'contract_file', 'power_of_attorney_file', 'signed_at')}),
-        ('Примечание', {'fields': ('notes',)}),
+        (tr_lazy('Участники сделки'), {'fields': ('customer', 'vehicle', 'vehicle_unit', 'manager', 'sold_by_name')}),
+        (tr_lazy('Статус и оплата'), {'fields': ('status', 'financing_type', 'sale_price', 'discount_amount', 'commission_amount', 'certificate_amount', 'down_payment_amount', 'bank_transfer_amount_uzs', 'bank_rate_used', 'trade_in_value')}),
+        (tr_lazy('Документы'), {'fields': ('contract_number', 'contract_file', 'power_of_attorney_file', 'signed_at')}),
+        (tr_lazy('Примечание'), {'fields': ('notes',)}),
     )
 
 
@@ -333,10 +334,10 @@ class CashEmployeeAdmin(admin.ModelAdmin):
     ordering = ('last_name', 'first_name')
     readonly_fields = ('created_at', 'updated_at')
     fieldsets = (
-        ('Сотрудник', {'fields': ('external_id', ('last_name', 'first_name'), 'position', 'status', 'start_date')}),
-        ('Контакты', {'fields': ('phone_primary', 'phone_secondary')}),
-        ('Зарплата', {'fields': ('salary_amount', 'salary_day')}),
-        ('Системная информация', {'fields': ('created_by', 'updated_by', 'created_at', 'updated_at'), 'classes': ('collapse',)}),
+        (tr_lazy('Сотрудник'), {'fields': ('external_id', ('last_name', 'first_name'), 'position', 'status', 'start_date')}),
+        (tr_lazy('Контакты'), {'fields': ('phone_primary', 'phone_secondary')}),
+        (tr_lazy('Зарплата'), {'fields': ('salary_amount', 'salary_day')}),
+        (tr_lazy('Системная информация'), {'fields': ('created_by', 'updated_by', 'created_at', 'updated_at'), 'classes': ('collapse',)}),
     )
 
 

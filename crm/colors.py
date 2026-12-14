@@ -1,31 +1,33 @@
 """Fixed body / interior colour palettes, so "белый", "Белая" and "oq" mean the same."""
 import re
 
+from .i18n import tr, tr_lazy
+
 BODY_COLORS = [
-    ('white', 'Белый', '#ffffff'),
-    ('black', 'Чёрный', '#111111'),
-    ('matte_black', 'Чёрный матовый', 'linear-gradient(135deg, #3a3a3a, #1c1c1c)'),
-    ('gray', 'Серый', '#7d838a'),
-    ('wet_asphalt', 'Мокрый асфальт', '#4a5059'),
-    ('silver', 'Серебристый', '#c9ced3'),
-    ('blue', 'Синий', '#1f4fa3'),
-    ('red', 'Красный', '#c62828'),
-    ('green', 'Зелёный', '#2e7d32'),
-    ('brown', 'Коричневый', '#6d4c41'),
-    ('beige', 'Бежевый', '#d8c3a0'),
-    ('other', 'Другой', 'conic-gradient(#e53935, #fdd835, #43a047, #1e88e5, #8e24aa, #e53935)'),
+    ('white', tr_lazy('Белый'), '#ffffff'),
+    ('black', tr_lazy('Чёрный'), '#111111'),
+    ('matte_black', tr_lazy('Чёрный матовый'), 'linear-gradient(135deg, #3a3a3a, #1c1c1c)'),
+    ('gray', tr_lazy('Серый'), '#7d838a'),
+    ('wet_asphalt', tr_lazy('Мокрый асфальт'), '#4a5059'),
+    ('silver', tr_lazy('Серебристый'), '#c9ced3'),
+    ('blue', tr_lazy('Синий'), '#1f4fa3'),
+    ('red', tr_lazy('Красный'), '#c62828'),
+    ('green', tr_lazy('Зелёный'), '#2e7d32'),
+    ('brown', tr_lazy('Коричневый'), '#6d4c41'),
+    ('beige', tr_lazy('Бежевый'), '#d8c3a0'),
+    ('other', tr_lazy('Другой'), 'conic-gradient(#e53935, #fdd835, #43a047, #1e88e5, #8e24aa, #e53935)'),
 ]
 
 INTERIOR_COLORS = [
-    ('black', 'Чёрный', '#111111'),
-    ('beige', 'Бежевый', '#d8c3a0'),
-    ('brown', 'Коричневый', '#6d4c41'),
-    ('gray', 'Серый', '#7d838a'),
-    ('white', 'Белый', '#ffffff'),
-    ('red', 'Красный', '#c62828'),
-    ('blue', 'Синий', '#1f4fa3'),
-    ('orange', 'Оранжевый', '#ef6c00'),
-    ('other', 'Другой', 'conic-gradient(#e53935, #fdd835, #43a047, #1e88e5, #8e24aa, #e53935)'),
+    ('black', tr_lazy('Чёрный'), '#111111'),
+    ('beige', tr_lazy('Бежевый'), '#d8c3a0'),
+    ('brown', tr_lazy('Коричневый'), '#6d4c41'),
+    ('gray', tr_lazy('Серый'), '#7d838a'),
+    ('white', tr_lazy('Белый'), '#ffffff'),
+    ('red', tr_lazy('Красный'), '#c62828'),
+    ('blue', tr_lazy('Синий'), '#1f4fa3'),
+    ('orange', tr_lazy('Оранжевый'), '#ef6c00'),
+    ('other', tr_lazy('Другой'), 'conic-gradient(#e53935, #fdd835, #43a047, #1e88e5, #8e24aa, #e53935)'),
 ]
 
 BODY_LABELS = {key: label for key, label, _ in BODY_COLORS}
@@ -77,7 +79,7 @@ def describe_wish(body_keys, interior_keys):
     """"кузов белый/серый · салон бежевый" — empty when any colour is fine."""
     parts = []
     if body_keys:
-        parts.append('кузов ' + '/'.join(label.lower() for label in labels(body_keys, BODY_LABELS)))
+        parts.append(tr('кузов {0}', '/'.join(str(label).lower() for label in labels(body_keys, BODY_LABELS))))
     if interior_keys:
-        parts.append('салон ' + '/'.join(label.lower() for label in labels(interior_keys, INTERIOR_LABELS)))
+        parts.append(tr('салон {0}', '/'.join(str(label).lower() for label in labels(interior_keys, INTERIOR_LABELS))))
     return ' · '.join(parts)

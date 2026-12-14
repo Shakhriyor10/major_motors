@@ -1,0 +1,6502 @@
+{
+ "Переключить навигацию": [
+  "Toggle navigation",
+  "Menyuni ochish/yopish"
+ ],
+ "Главная": [
+  "Home",
+  "Asosiy"
+ ],
+ "Дашборд": [
+  "Dashboard",
+  "Panel"
+ ],
+ "Клиенты": [
+  "Customers",
+  "Mijozlar"
+ ],
+ "Лиды": [
+  "Leads",
+  "Lidlar"
+ ],
+ "Директ": [
+  "Direct",
+  "Direct"
+ ],
+ "Автосалон": [
+  "Showroom",
+  "Avtosalon"
+ ],
+ "Общий список": [
+  "Full list",
+  "Umumiy roʻyxat"
+ ],
+ "Сделки": [
+  "Deals",
+  "Bitimlar"
+ ],
+ "Касса": [
+  "Cash desk",
+  "Kassa"
+ ],
+ "Настройки": [
+  "Settings",
+  "Sozlamalar"
+ ],
+ "Салон": [
+  "Lounge",
+  "Oʻyin zali"
+ ],
+ "Пользователь": [
+  "User",
+  "Foydalanuvchi"
+ ],
+ "Выйти": [
+  "Log out",
+  "Chiqish"
+ ],
+ "CRM автосалона · версия демо интерфейса": [
+  "Car dealership CRM · demo interface version",
+  "Avtosalon CRM · interfeysning demo versiyasi"
+ ],
+ "Конвертация кассы": [
+  "Currency exchange",
+  "Kassa konvertatsiyasi"
+ ],
+ "Закрыть": [
+  "Close",
+  "Yopish"
+ ],
+ "Из валюты": [
+  "From currency",
+  "Qaysi valyutadan"
+ ],
+ "Сум (UZS)": [
+  "Sum (UZS)",
+  "Soʻm (UZS)"
+ ],
+ "Доллар (USD)": [
+  "Dollar (USD)",
+  "Dollar (USD)"
+ ],
+ "В валюту": [
+  "To currency",
+  "Qaysi valyutaga"
+ ],
+ "Сумма": [
+  "Amount",
+  "Summa"
+ ],
+ "Курс": [
+  "Rate",
+  "Kurs"
+ ],
+ "Комментарий": [
+  "Comment",
+  "Izoh"
+ ],
+ "Например: обмен на рынке": [
+  "For example: exchanged at the market",
+  "Masalan: bozorda almashtirildi"
+ ],
+ "Отмена": [
+  "Cancel",
+  "Bekor qilish"
+ ],
+ "Конвертировать": [
+  "Convert",
+  "Konvertatsiya qilish"
+ ],
+ "Касса и банковский счет": [
+  "Cash desk and bank account",
+  "Kassa va bank hisobi"
+ ],
+ "Банковский счет": [
+  "Bank account",
+  "Bank hisobi"
+ ],
+ "Открыть кассу": [
+  "Open cash desk",
+  "Kassani ochish"
+ ],
+ "Вход бухгалтера · Major Motors": [
+  "Accountant login · Major Motors",
+  "Buxgalter kirishi · Major Motors"
+ ],
+ "Major Motors · Финансы": [
+  "Major Motors · Finance",
+  "Major Motors · Moliya"
+ ],
+ "Кабинет бухгалтера": [
+  "Accountant office",
+  "Buxgalter kabineti"
+ ],
+ "Войдите с учётной записью главного бухгалтера.": [
+  "Sign in with the chief accountant account.",
+  "Bosh buxgalter hisobi bilan kiring."
+ ],
+ "Неверный логин или пароль, либо у пользователя нет доступа к кабинету.": [
+  "Wrong username or password, or this user has no access to the office.",
+  "Login yoki parol notoʻgʻri, yoki foydalanuvchida kabinetga ruxsat yoʻq."
+ ],
+ "Логин": [
+  "Username",
+  "Login"
+ ],
+ "Пароль": [
+  "Password",
+  "Parol"
+ ],
+ "Войти в кабинет": [
+  "Open the office",
+  "Kabinetga kirish"
+ ],
+ "Вход · Major Motors": [
+  "Login · Major Motors",
+  "Kirish · Major Motors"
+ ],
+ "Добро пожаловать": [
+  "Welcome",
+  "Xush kelibsiz"
+ ],
+ "Авторизуйтесь, чтобы продолжить работу с системой.": [
+  "Sign in to continue working with the system.",
+  "Tizimda ishlashni davom ettirish uchun kiring."
+ ],
+ "Неверный логин или пароль. Проверьте данные и попробуйте снова.": [
+  "Wrong username or password. Check them and try again.",
+  "Login yoki parol notoʻgʻri. Tekshirib, qayta urinib koʻring."
+ ],
+ "Войти": [
+  "Sign in",
+  "Kirish"
+ ],
+ "Кабинет бухгалтера · Major Motors": [
+  "Accountant office · Major Motors",
+  "Buxgalter kabineti · Major Motors"
+ ],
+ "Major Motors · Бухгалтерия": [
+  "Major Motors · Accounting",
+  "Major Motors · Buxgalteriya"
+ ],
+ "Выберите нужный раздел бухгалтерии.": [
+  "Choose an accounting section.",
+  "Buxgalteriyaning kerakli boʻlimini tanlang."
+ ],
+ "Разделы бухгалтерии": [
+  "Accounting sections",
+  "Buxgalteriya boʻlimlari"
+ ],
+ "Клиенты и сертификаты": [
+  "Customers and certificates",
+  "Mijozlar va sertifikatlar"
+ ],
+ "Клиенты, приход и расходы по ним": [
+  "Customers, their income and expenses",
+  "Mijozlar, ular boʻyicha kirim va xarajatlar"
+ ],
+ "Прочие расходы": [
+  "Other expenses",
+  "Boshqa xarajatlar"
+ ],
+ "Общая касса, приходы и журнал всех расходов": [
+  "Common cash desk, income and the log of all expenses",
+  "Umumiy kassa, kirimlar va barcha xarajatlar jurnali"
+ ],
+ "Зарплаты сотрудников": [
+  "Employee salaries",
+  "Xodimlar oyligi"
+ ],
+ "Зарплаты, авансы и остаток по сотрудникам": [
+  "Salaries, advances and balances by employee",
+  "Xodimlar boʻyicha oylik, avans va qoldiq"
+ ],
+ "Баллы менеджеров": [
+  "Manager points",
+  "Menejerlar ballari"
+ ],
+ "Менеджер": [
+  "Manager",
+  "Menejer"
+ ],
+ "Баллы": [
+  "Points",
+  "Ballar"
+ ],
+ "Оценок": [
+  "Ratings",
+  "Baholar"
+ ],
+ "Средняя": [
+  "Average",
+  "Oʻrtacha"
+ ],
+ "В этом месяце оценок пока нет.": [
+  "No ratings this month yet.",
+  "Bu oyda hali baholar yoʻq."
+ ],
+ "Major Motors CRM · Главная": [
+  "Major Motors CRM · Home",
+  "Major Motors CRM · Bosh sahifa"
+ ],
+ "Единая CRM-экосистема автосалона": [
+  "One CRM for the whole dealership",
+  "Avtosalon uchun yagona CRM tizimi"
+ ],
+ "Вся логика работы с клиентами, складом, кассой и сервисом собрана в одной системе.": [
+  "Customers, stock, cash and service are all handled in one system.",
+  "Mijozlar, ombor, kassa va servis bilan ishlash bitta tizimda jamlangan."
+ ],
+ "Склад": [
+  "Stock",
+  "Ombor"
+ ],
+ "Финансы": [
+  "Finance",
+  "Moliya"
+ ],
+ "Сервис": [
+  "Service",
+  "Servis"
+ ],
+ "Пользователи и роли": [
+  "Users and roles",
+  "Foydalanuvchilar va rollar"
+ ],
+ "Админ, Руководитель отдела продаж, Менеджер, Кредитный специалист, Бухгалтер.": [
+  "Admin, Head of sales, Manager, Credit specialist, Accountant.",
+  "Admin, Savdo boʻlimi rahbari, Menejer, Kredit mutaxassisi, Buxgalter."
+ ],
+ "Склад/логистика, Сервис/СТО, Call-центр.": [
+  "Stock/logistics, Service, Call centre.",
+  "Ombor/logistika, Servis, Call-markaz."
+ ],
+ "Гибкие права: финансы, цены, удаление сделок, экспорт базы.": [
+  "Flexible rights: finance, prices, deleting deals, exporting data.",
+  "Moslashuvchan huquqlar: moliya, narxlar, bitimlarni oʻchirish, bazani eksport qilish."
+ ],
+ "История действий (аудит).": [
+  "Action history (audit).",
+  "Amallar tarixi (audit)."
+ ],
+ "Клиенты и лиды": [
+  "Customers and leads",
+  "Mijozlar va lidlar"
+ ],
+ "CRM-карточка клиента с источниками, интересами и документами.": [
+  "Customer card with sources, interests and documents.",
+  "Manbalar, qiziqishlar va hujjatlar bilan mijoz kartasi."
+ ],
+ "История звонков, сообщений, встреч, напоминания и задачи.": [
+  "History of calls, messages and meetings, reminders and tasks.",
+  "Qoʻngʻiroqlar, xabarlar, uchrashuvlar tarixi, eslatma va vazifalar."
+ ],
+ "Воронка продаж, причины отказов, SLA и авто-распределение.": [
+  "Sales funnel, loss reasons, SLA and automatic assignment.",
+  "Savdo voronkasi, rad etish sabablari, SLA va avtomatik taqsimlash."
+ ],
+ "Автосклад и сделки": [
+  "Car stock and deals",
+  "Avtoombor va bitimlar"
+ ],
+ "Карточка авто, статусы, фото/видео и диагностика.": [
+  "Car card, statuses, photo/video and diagnostics.",
+  "Avto kartasi, holatlar, foto/video va diagnostika."
+ ],
+ "Бронирование, тест-драйвы, сделки и документы.": [
+  "Reservations, test drives, deals and documents.",
+  "Bron qilish, test-drayvlar, bitimlar va hujjatlar."
+ ],
+ "Доп.услуги и комиссионные менеджеров.": [
+  "Extra services and manager commissions.",
+  "Qoʻshimcha xizmatlar va menejerlar komissiyasi."
+ ],
+ "Финансы и аналитика": [
+  "Finance and analytics",
+  "Moliya va tahlil"
+ ],
+ "Платежи, касса, конвертация валют, расходы по авто.": [
+  "Payments, cash desk, currency exchange, car expenses.",
+  "Toʻlovlar, kassa, valyuta konvertatsiyasi, avto xarajatlari."
+ ],
+ "Кредит/лизинг, страховка, гарантия и сервис.": [
+  "Loans/leasing, insurance, warranty and service.",
+  "Kredit/lizing, sugʻurta, kafolat va servis."
+ ],
+ "Отчеты по марже, конверсии, источникам лидов.": [
+  "Reports on margin, conversion and lead sources.",
+  "Marja, konversiya va lid manbalari boʻyicha hisobotlar."
+ ],
+ "Курс валют": [
+  "Exchange rate",
+  "Valyuta kursi"
+ ],
+ "Дата актуальности: {0}": [
+  "Rate date: {0}",
+  "Kurs sanasi: {0}"
+ ],
+ "Курс не задан. Добавьте запись в разделе курса валют.": [
+  "The rate is not set. Add a record in the exchange rate section.",
+  "Kurs kiritilmagan. Valyuta kursi boʻlimida yozuv qoʻshing."
+ ],
+ "Major Motors CRM · Лиды": [
+  "Major Motors CRM · Leads",
+  "Major Motors CRM · Lidlar"
+ ],
+ "Мои лиды · {0}": [
+  "My leads · {0}",
+  "Mening lidlarim · {0}"
+ ],
+ "Добавляйте свои посещения и звонки — ниже только ваши клиенты.": [
+  "Add your visits and calls — only your customers are listed below.",
+  "Tashrif va qoʻngʻiroqlaringizni qoʻshing — quyida faqat sizning mijozlaringiz."
+ ],
+ "Фиксируйте посещения и звонки клиентов.": [
+  "Record customer visits and calls.",
+  "Mijozlarning tashrif va qoʻngʻiroqlarini qayd eting."
+ ],
+ "Имя": [
+  "Name",
+  "Ism"
+ ],
+ "Номер телефона": [
+  "Phone number",
+  "Telefon raqami"
+ ],
+ "Тип обращения": [
+  "Contact type",
+  "Murojaat turi"
+ ],
+ "Посещено": [
+  "Visited",
+  "Tashrif buyurdi"
+ ],
+ "Звонил": [
+  "Called",
+  "Qoʻngʻiroq qildi"
+ ],
+ "Кто обслужил": [
+  "Served by",
+  "Kim xizmat koʻrsatdi"
+ ],
+ "Оценка менеджера": [
+  "Manager rating",
+  "Menejer bahosi"
+ ],
+ "Дата покупки или повторного звонка": [
+  "Purchase or call-back date",
+  "Xarid yoki qayta qoʻngʻiroq sanasi"
+ ],
+ "Дополнительная информация": [
+  "Additional information",
+  "Qoʻshimcha maʼlumot"
+ ],
+ "Добавить лид": [
+  "Add lead",
+  "Lid qoʻshish"
+ ],
+ "Поиск по имени или номеру": [
+  "Search by name or number",
+  "Ism yoki raqam boʻyicha qidirish"
+ ],
+ "Имя или телефон": [
+  "Name or phone",
+  "Ism yoki telefon"
+ ],
+ "Фильтр по статусу": [
+  "Filter by status",
+  "Holat boʻyicha filtr"
+ ],
+ "Активные": [
+  "Active",
+  "Faol"
+ ],
+ "Открытые": [
+  "Open",
+  "Ochiq"
+ ],
+ "В ожидании": [
+  "Waiting",
+  "Kutilmoqda"
+ ],
+ "Закрытые": [
+  "Closed",
+  "Yopilgan"
+ ],
+ "Все": [
+  "All",
+  "Hammasi"
+ ],
+ "Сортировка": [
+  "Sort by",
+  "Saralash"
+ ],
+ "История обращений": [
+  "Contact history",
+  "Murojaatlar tarixi"
+ ],
+ "Комментарий лида": [
+  "Lead comment",
+  "Lid izohi"
+ ],
+ "Новое обращение": [
+  "New contact",
+  "Yangi murojaat"
+ ],
+ "📞 Звонок": [
+  "📞 Call",
+  "📞 Qoʻngʻiroq"
+ ],
+ "🚶 Пришёл в салон": [
+  "🚶 Came to the showroom",
+  "🚶 Salonga keldi"
+ ],
+ "О чём договорились": [
+  "What was agreed",
+  "Nimaga kelishildi"
+ ],
+ "Сохранить": [
+  "Save",
+  "Saqlash"
+ ],
+ "Редактировать лид": [
+  "Edit lead",
+  "Lidni tahrirlash"
+ ],
+ "Телефон": [
+  "Phone",
+  "Telefon"
+ ],
+ "Статус": [
+  "Status",
+  "Holat"
+ ],
+ "Открытый": [
+  "Open",
+  "Ochiq"
+ ],
+ "Закрытый": [
+  "Closed",
+  "Yopilgan"
+ ],
+ "е": null,
+ "Ничего не найдено": [
+  "Nothing found",
+  "Hech narsa topilmadi"
+ ],
+ "В продаже": [
+  "On sale",
+  "Sotuvda"
+ ],
+ "Сейчас нет в наличии": [
+  "Not in stock now",
+  "Hozir mavjud emas"
+ ],
+ "кузов {0}": [
+  "body {0}",
+  "kuzov {0}"
+ ],
+ "салон {0}": [
+  "interior {0}",
+  "salon {0}"
+ ],
+ "Есть в наличии": [
+  "In stock",
+  "Mavjud"
+ ],
+ "Например: готов взять в кредит, бюджет до 300 млн — комментарий попадёт и в напоминание бота": [
+  "For example: ready to take a loan, budget up to 300 million — the comment also goes into the bot reminder",
+  "Masalan: kreditga olishga tayyor, byudjet 300 mln gacha — izoh bot eslatmasiga ham tushadi"
+ ],
+ "цвет не указан": [
+  "colour not specified",
+  "rang koʻrsatilmagan"
+ ],
+ "В продаже сейчас {0} шт.: {1}": [
+  "On sale now: {0} ({1})",
+  "Hozir sotuvda {0} ta: {1}"
+ ],
+ "⚠️ У этой машины в карточке не указан цвет — уточните, есть ли {0}": [
+  "⚠️ No colour in this car’s card — check whether there is {0}",
+  "⚠️ Bu mashina kartasida rang koʻrsatilmagan — {0} borligini aniqlang"
+ ],
+ "Такая машина есть, но не в нужном цвете ({0})": [
+  "This car is available, but not in the wanted colour ({0})",
+  "Bunday mashina bor, lekin kerakli rangda emas ({0})"
+ ],
+ "Этой машины сейчас нет в продаже": [
+  "This car is not on sale now",
+  "Bu mashina hozir sotuvda yoʻq"
+ ],
+ "цена не указана": [
+  "price not specified",
+  "narx koʻrsatilmagan"
+ ],
+ "● В продаже": [
+  "● On sale",
+  "● Sotuvda"
+ ],
+ "В нужном цвете ({0})": [
+  "In the wanted colour ({0})",
+  "Kerakli rangda ({0})"
+ ],
+ "Такая же модель": [
+  "The same model",
+  "Xuddi shu model"
+ ],
+ "💡 {0} есть в продаже:": [
+  "💡 {0} is on sale:",
+  "💡 {0} sotuvda bor:"
+ ],
+ "выбрать её": [
+  "choose it",
+  "uni tanlash"
+ ],
+ "Сообщить при наличии": [
+  "Notify when available",
+  "Mavjud boʻlganda xabar berish"
+ ],
+ "Убрать": [
+  "Remove",
+  "Olib tashlash"
+ ],
+ "Выберите ещё одну машину или оставьте пустым": [
+  "Choose one more car or leave it empty",
+  "Yana bitta mashina tanlang yoki boʻsh qoldiring"
+ ],
+ "Нажмите, чтобы выбрать, или начните вводить название": [
+  "Click to choose or start typing a name",
+  "Tanlash uchun bosing yoki nomini yoza boshlang"
+ ],
+ "Внимание: этому клиенту ({0}) уже звонили сегодня. Всего звонков: {1}.": [
+  "Attention: this customer ({0}) has already been called today. Calls in total: {1}.",
+  "Diqqat: bu mijozga ({0}) bugun qoʻngʻiroq qilingan. Jami qoʻngʻiroqlar: {1}."
+ ],
+ "По этому номеру уже был разговор с клиентом {0}. Последний звонок: {1}. Всего звонков: {2}.": [
+  "There has already been a conversation with {0} at this number. Last call: {1}. Calls in total: {2}.",
+  "Bu raqam boʻyicha {0} ismli mijoz bilan gaplashilgan. Oxirgi qoʻngʻiroq: {1}. Jami qoʻngʻiroqlar: {2}."
+ ],
+ "Клиент {0} уже есть в базе, но звонки ещё не зафиксированы.": [
+  "Customer {0} is already in the database, but no calls are recorded yet.",
+  "{0} ismli mijoz bazada bor, lekin qoʻngʻiroqlar hali qayd etilmagan."
+ ],
+ "Посмотреть комментарий": [
+  "View comment",
+  "Izohni koʻrish"
+ ],
+ "Не удалось сохранить. Попробуйте ещё раз.": [
+  "Could not save. Please try again.",
+  "Saqlab boʻlmadi. Qayta urinib koʻring."
+ ],
+ "История обращений · {0}": [
+  "Contact history · {0}",
+  "Murojaatlar tarixi · {0}"
+ ],
+ "Загрузка…": [
+  "Loading…",
+  "Yuklanmoqda…"
+ ],
+ "Не удалось загрузить историю. Попробуйте ещё раз.": [
+  "Could not load the history. Please try again.",
+  "Tarixni yuklab boʻlmadi. Qayta urinib koʻring."
+ ],
+ "Было {0} — если оставить пустым, дата снимется": [
+  "It was {0} — if left empty, the date will be cleared",
+  "{0} edi — boʻsh qoldirilsa, sana olib tashlanadi"
+ ],
+ "Сохраняю…": [
+  "Saving…",
+  "Saqlanmoqda…"
+ ],
+ "Не удалось сохранить. Проверьте данные и попробуйте ещё раз.": [
+  "Could not save. Check the data and try again.",
+  "Saqlab boʻlmadi. Maʼlumotlarni tekshirib, qayta urinib koʻring."
+ ],
+ "Удалить лид «{0}»?": [
+  "Delete lead “{0}”?",
+  "«{0}» lidi oʻchirilsinmi?"
+ ],
+ "Вы точно хотите удалить этот лид?": [
+  "Are you sure you want to delete this lead?",
+  "Rostdan ham bu lidni oʻchirmoqchimisiz?"
+ ],
+ "Не удалось удалить лид. Попробуйте ещё раз.": [
+  "Could not delete the lead. Please try again.",
+  "Lidni oʻchirib boʻlmadi. Qayta urinib koʻring."
+ ],
+ "Быстрый фильтр лидов": [
+  "Quick lead filter",
+  "Lidlarning tezkor filtri"
+ ],
+ "Дата посещения": [
+  "Visit date",
+  "Tashrif sanasi"
+ ],
+ "Посещений": [
+  "Visits",
+  "Tashriflar"
+ ],
+ "Последний звонок": [
+  "Last call",
+  "Oxirgi qoʻngʻiroq"
+ ],
+ "Звонков": [
+  "Calls",
+  "Qoʻngʻiroqlar"
+ ],
+ "Следующая дата": [
+  "Next date",
+  "Keyingi sana"
+ ],
+ "Добавить обращение": [
+  "Add contact",
+  "Murojaat qoʻshish"
+ ],
+ "Заявка пришла сама из рекламы. Когда позвоните — внесите звонок через форму «Добавить лид» с этим номером.": [
+  "This request came from an ad by itself. After calling, record the call through the “Add lead” form with this number.",
+  "Ariza reklamadan oʻzi kelgan. Qoʻngʻiroq qilgach, uni shu raqam bilan «Lid qoʻshish» formasi orqali kiriting."
+ ],
+ "Новая заявка": [
+  "New request",
+  "Yangi ariza"
+ ],
+ "— позвонить": [
+  "— call back",
+  "— qoʻngʻiroq qiling"
+ ],
+ "Источник: {0}": [
+  "Source: {0}",
+  "Manba: {0}"
+ ],
+ "Позвонить!": [
+  "Call!",
+  "Qoʻngʻiroq qiling!"
+ ],
+ "в наличии": [
+  "in stock",
+  "mavjud"
+ ],
+ "Отметить, что клиенту позвонили": [
+  "Mark that the customer has been called",
+  "Mijozga qoʻngʻiroq qilinganini belgilash"
+ ],
+ "✓ Позвонили": [
+  "✓ Called",
+  "✓ Qoʻngʻiroq qilindi"
+ ],
+ "⏳ Ждёт: {0}": [
+  "⏳ Waiting for: {0}",
+  "⏳ Kutmoqda: {0}"
+ ],
+ "Показать все обращения": [
+  "Show all contacts",
+  "Barcha murojaatlarni koʻrsatish"
+ ],
+ "Повторный · {0} ›": [
+  "Returning · {0} ›",
+  "Takroriy · {0} ›"
+ ],
+ "Клиент приходил в автосалон": [
+  "The customer came to the showroom",
+  "Mijoz avtosalonga kelgan"
+ ],
+ "Был в салоне": [
+  "Visited the showroom",
+  "Salonda boʻlgan"
+ ],
+ "Позвонить": [
+  "Call",
+  "Qoʻngʻiroq qilish"
+ ],
+ "Ведёт клиента сейчас": [
+  "Handles the customer now",
+  "Hozir mijozni yuritmoqda"
+ ],
+ "Тоже обслуживал клиента": [
+  "Also served the customer",
+  "Mijozga u ham xizmat koʻrsatgan"
+ ],
+ "· обращений: {0}": [
+  "· contacts: {0}",
+  "· murojaatlar: {0}"
+ ],
+ "Добавить звонок или визит": [
+  "Add a call or visit",
+  "Qoʻngʻiroq yoki tashrif qoʻshish"
+ ],
+ "Редактировать": [
+  "Edit",
+  "Tahrirlash"
+ ],
+ "Удалить": [
+  "Delete",
+  "Oʻchirish"
+ ],
+ "Лиды не найдены.": [
+  "No leads found.",
+  "Lidlar topilmadi."
+ ],
+ "Навигация по лидам": [
+  "Lead pages",
+  "Lidlar sahifalari"
+ ],
+ "Назад": [
+  "Back",
+  "Orqaga"
+ ],
+ "Вперёд": [
+  "Next",
+  "Oldinga"
+ ],
+ "Желаемый цвет кузова": [
+  "Wanted body colour",
+  "Istalgan kuzov rangi"
+ ],
+ "Желаемый цвет салона": [
+  "Wanted interior colour",
+  "Istalgan salon rangi"
+ ],
+ "Какие машины интересуют": [
+  "Cars of interest",
+  "Qaysi mashinalar qiziqtiradi"
+ ],
+ "(необязательно, можно несколько)": [
+  "(optional, several allowed)",
+  "(ixtiyoriy, bir nechta mumkin)"
+ ],
+ "Убрать машину": [
+  "Remove the car",
+  "Mashinani olib tashlash"
+ ],
+ "Цвет кузова": [
+  "Body colour",
+  "Kuzov rangi"
+ ],
+ "(можно несколько — подойдёт любой)": [
+  "(several allowed — any of them will do)",
+  "(bir nechta mumkin — istalgan biri toʻgʻri keladi)"
+ ],
+ "Цвет салона": [
+  "Interior colour",
+  "Salon rangi"
+ ],
+ "— когда такая машина появится в продаже, бот напишет в группу, что этому клиенту надо позвонить": [
+  "— when such a car goes on sale, the bot will write to the group that this customer should be called",
+  "— bunday mashina sotuvga chiqqanda, bot guruhga shu mijozga qoʻngʻiroq qilish kerakligini yozadi"
+ ],
+ "＋ Добавить ещё машину": [
+  "＋ Add another car",
+  "＋ Yana mashina qoʻshish"
+ ],
+ "эта машина сохранится в списке, а здесь можно выбрать следующую": [
+  "this car stays in the list, and you can choose the next one here",
+  "bu mashina roʻyxatda qoladi, bu yerda esa keyingisini tanlash mumkin"
+ ],
+ "не указан": [
+  "not specified",
+  "koʻrsatilmagan"
+ ],
+ "Телефон:": [
+  "Phone:",
+  "Telefon:"
+ ],
+ "Посещений: {0}": [
+  "Visits: {0}",
+  "Tashriflar: {0}"
+ ],
+ "Не был в салоне": [
+  "Has not visited the showroom",
+  "Salonda boʻlmagan"
+ ],
+ "Звонков не было": [
+  "No calls",
+  "Qoʻngʻiroqlar boʻlmagan"
+ ],
+ "Ранее, до ведения истории": [
+  "Earlier, before the history was kept",
+  "Oldinroq, tarix yuritilishidan avval"
+ ],
+ "· последнее {0}": [
+  "· last one {0}",
+  "· oxirgisi {0}"
+ ],
+ "Звонков: {0}": [
+  "Calls: {0}",
+  "Qoʻngʻiroqlar: {0}"
+ ],
+ "· последний {0}": [
+  "· last one {0}",
+  "· oxirgisi {0}"
+ ],
+ "Подробности по этим обращениям не сохранялись.": [
+  "No details were saved for these contacts.",
+  "Bu murojaatlar tafsilotlari saqlanmagan."
+ ],
+ "{0}-е обращение": [
+  "Contact #{0}",
+  "{0}-murojaat"
+ ],
+ "{0} — онлайн-заявка": [
+  "{0} — online request",
+  "{0} — onlayn ariza"
+ ],
+ "🏢 Посещение салона": [
+  "🏢 Showroom visit",
+  "🏢 Salonga tashrif"
+ ],
+ "Заявка пришла автоматически из рекламы": [
+  "The request came automatically from an ad",
+  "Ariza reklamadan avtomatik kelgan"
+ ],
+ "Кто обслужил: {0}": [
+  "Served by: {0}",
+  "Xizmat koʻrsatdi: {0}"
+ ],
+ "· оценка {0}/10": [
+  "· rating {0}/10",
+  "· baho {0}/10"
+ ],
+ "Следующая дата: {0}": [
+  "Next date: {0}",
+  "Keyingi sana: {0}"
+ ],
+ "🚗 Интересовала:": [
+  "🚗 Interested in:",
+  "🚗 Qiziqqan:"
+ ],
+ "🎨 Цвет: {0}": [
+  "🎨 Colour: {0}",
+  "🎨 Rang: {0}"
+ ],
+ "✅ Позвонили {0}": [
+  "✅ Called on {0}",
+  "✅ {0} kuni qoʻngʻiroq qilindi"
+ ],
+ "📞 В наличии с {0} — надо позвонить": [
+  "📞 In stock since {0} — needs a call",
+  "📞 {0} dan beri mavjud — qoʻngʻiroq qilish kerak"
+ ],
+ "⏳ Ждёт, сообщить при наличии": [
+  "⏳ Waiting, notify when available",
+  "⏳ Kutmoqda, mavjud boʻlganda xabar berish"
+ ],
+ "Обращений пока нет.": [
+  "No contacts yet.",
+  "Hali murojaatlar yoʻq."
+ ],
+ "Major Motors CRM · Директ": [
+  "Major Motors CRM · Direct",
+  "Major Motors CRM · Direct"
+ ],
+ "Загрузить старые переписки из Instagram": [
+  "Load old Instagram conversations",
+  "Instagramdagi eski yozishmalarni yuklash"
+ ],
+ "Поиск": [
+  "Search",
+  "Qidirish"
+ ],
+ "Ваши сообщения": [
+  "Your messages",
+  "Xabarlaringiz"
+ ],
+ "Выберите переписку слева. Новые сообщения из Instagram появляются здесь сами.": [
+  "Choose a conversation on the left. New Instagram messages appear here by themselves.",
+  "Chapdan yozishmani tanlang. Instagramdagi yangi xabarlar bu yerda oʻzi paydo boʻladi."
+ ],
+ "Instagram ещё не подключён": [
+  "Instagram is not connected yet",
+  "Instagram hali ulanmagan"
+ ],
+ "Ошибка: {0}": [
+  "Error: {0}",
+  "Xato: {0}"
+ ],
+ "Добавьте токен Instagram на сервер — после этого здесь появятся сообщения из Директ.": [
+  "Add the Instagram token on the server — Direct messages will then appear here.",
+  "Serverga Instagram tokenini qoʻshing — shundan soʻng Direct xabarlari shu yerda paydo boʻladi."
+ ],
+ "↓ Новые сообщения": [
+  "↓ New messages",
+  "↓ Yangi xabarlar"
+ ],
+ "Ответить отсюда можно в течение 24 часов после последнего сообщения клиента. Теперь — только из приложения Instagram.": [
+  "You can reply from here within 24 hours after the customer’s last message. Now only from the Instagram app.",
+  "Bu yerdan mijozning oxirgi xabaridan keyin 24 soat ichida javob berish mumkin. Endi faqat Instagram ilovasidan."
+ ],
+ "Напишите сообщение…": [
+  "Write a message…",
+  "Xabar yozing…"
+ ],
+ "Отправить фото": [
+  "Send a photo",
+  "Foto yuborish"
+ ],
+ "Отправить": [
+  "Send",
+  "Yuborish"
+ ],
+ "Сегодня": [
+  "Today",
+  "Bugun"
+ ],
+ "Вчера": [
+  "Yesterday",
+  "Kecha"
+ ],
+ "сейчас": [
+  "now",
+  "hozir"
+ ],
+ "{0} мин": [
+  "{0} min",
+  "{0} daq"
+ ],
+ "{0} ч": [
+  "{0} h",
+  "{0} soat"
+ ],
+ "{0} дн": [
+  "{0} d",
+  "{0} kun"
+ ],
+ "{0} нед": [
+  "{0} wk",
+  "{0} hafta"
+ ],
+ "Ошибка {0}": [
+  "Error {0}",
+  "Xato {0}"
+ ],
+ "Сообщений пока нет": [
+  "No messages yet",
+  "Hali xabarlar yoʻq"
+ ],
+ "Вы:": [
+  "You:",
+  "Siz:"
+ ],
+ "лид": [
+  "lead",
+  "lid"
+ ],
+ "Директ · Major Motors": [
+  "Direct · Major Motors",
+  "Direct · Major Motors"
+ ],
+ "📸 Лид: {0} · {1}": [
+  "📸 Lead: {0} · {1}",
+  "📸 Lid: {0} · {1}"
+ ],
+ "+ Сделать лидом": [
+  "+ Make a lead",
+  "+ Lid qilish"
+ ],
+ "Новый лид из Директ": [
+  "New lead from Direct",
+  "Directdan yangi lid"
+ ],
+ "Телефон: 90 123 45 67": [
+  "Phone: 90 123 45 67",
+  "Telefon: 90 123 45 67"
+ ],
+ "Прокрутите вверх, чтобы загрузить ранние сообщения": [
+  "Scroll up to load earlier messages",
+  "Oldingi xabarlarni yuklash uchun yuqoriga suring"
+ ],
+ "Повторить": [
+  "Retry",
+  "Qaytarish"
+ ],
+ "Отправка…": [
+  "Sending…",
+  "Yuborilmoqda…"
+ ],
+ "· Просмотрено": [
+  "· Seen",
+  "· Koʻrildi"
+ ],
+ "Сообщение удалено": [
+  "Message deleted",
+  "Xabar oʻchirilgan"
+ ],
+ "Фото": [
+  "Photo",
+  "Foto"
+ ],
+ "📷 Фото больше недоступно": [
+  "📷 The photo is no longer available",
+  "📷 Foto endi mavjud emas"
+ ],
+ "Ответ на вашу историю": [
+  "Reply to your story",
+  "Hikoyangizga javob"
+ ],
+ "Упомянул вас в истории": [
+  "Mentioned you in a story",
+  "Sizni hikoyada belgiladi"
+ ],
+ "Публикация": [
+  "Post",
+  "Post"
+ ],
+ "Файл": [
+  "File",
+  "Fayl"
+ ],
+ "Вложение": [
+  "Attachment",
+  "Ilova"
+ ],
+ "Не отправлено": [
+  "Not sent",
+  "Yuborilmadi"
+ ],
+ "Загружено переписок: {0}, новых сообщений: {1}": [
+  "Conversations loaded: {0}, new messages: {1}",
+  "Yuklangan yozishmalar: {0}, yangi xabarlar: {1}"
+ ],
+ "Major Motors CRM · Дашборд": [
+  "Major Motors CRM · Dashboard",
+  "Major Motors CRM · Boshqaruv paneli"
+ ],
+ "Операционный дашборд": [
+  "Operations dashboard",
+  "Operatsion boshqaruv paneli"
+ ],
+ "Ключевые показатели по клиентам, лидам, складу и сделкам.": [
+  "Key figures on customers, leads, stock and deals.",
+  "Mijozlar, lidlar, ombor va bitimlar boʻyicha asosiy koʻrsatkichlar."
+ ],
+ "Всего CRM-карточек": [
+  "CRM cards in total",
+  "Jami CRM kartalar"
+ ],
+ "Активные обращения": [
+  "Active contacts",
+  "Faol murojaatlar"
+ ],
+ "Авто в наличии": [
+  "Cars in stock",
+  "Mavjud avtolar"
+ ],
+ "Всего сделок": [
+  "Deals in total",
+  "Jami bitimlar"
+ ],
+ "Аналитика продаж": [
+  "Sales analytics",
+  "Savdo tahlili"
+ ],
+ "Сводка по посещениям, звонкам и проданным авто за период.": [
+  "Visits, calls and cars sold for the period.",
+  "Davr boʻyicha tashriflar, qoʻngʻiroqlar va sotilgan avtolar."
+ ],
+ "Итого за период": [
+  "Total for the period",
+  "Davr boʻyicha jami"
+ ],
+ "Суммарные сделки": [
+  "Deals altogether",
+  "Bitimlar yigʻindisi"
+ ],
+ "Посещения": [
+  "Visits",
+  "Tashriflar"
+ ],
+ "Звонки": [
+  "Calls",
+  "Qoʻngʻiroqlar"
+ ],
+ "Продано": [
+  "Sold",
+  "Sotilgan"
+ ],
+ "График активности": [
+  "Activity chart",
+  "Faollik grafigi"
+ ],
+ "С": [
+  "From",
+  "Dan"
+ ],
+ "По": [
+  "To",
+  "Gacha"
+ ],
+ "Показать": [
+  "Show",
+  "Koʻrsatish"
+ ],
+ "Колёсико": [
+  "Wheel",
+  "Gʻildirakcha"
+ ],
+ "масштаб (по желанию),": [
+  "zoom (optional),",
+  "masshtab (ixtiyoriy),"
+ ],
+ "подсказка": [
+  "tooltip",
+  "maslahat"
+ ],
+ "Последние 7 дней": [
+  "Last 7 days",
+  "Oxirgi 7 kun"
+ ],
+ "Всего за период: посещения 0 • звонки 0 • продано 0": [
+  "Total for the period: visits 0 • calls 0 • sold 0",
+  "Davr boʻyicha jami: tashriflar 0 • qoʻngʻiroqlar 0 • sotilgan 0"
+ ],
+ "Всего за период: посещения {0} • звонки {1} • продано {2}": [
+  "Total for the period: visits {0} • calls {1} • sold {2}",
+  "Davr boʻyicha jami: tashriflar {0} • qoʻngʻiroqlar {1} • sotilgan {2}"
+ ],
+ "Дата: {0}": [
+  "Date: {0}",
+  "Sana: {0}"
+ ],
+ "Количество (Y)": [
+  "Number (Y)",
+  "Soni (Y)"
+ ],
+ "Major Motors CRM · Сделки": [
+  "Major Motors CRM · Deals",
+  "Major Motors CRM · Bitimlar"
+ ],
+ "Связка клиента, автомобиля и финальной цены продажи.": [
+  "The customer, the car and the final sale price together.",
+  "Mijoz, avtomobil va yakuniy sotuv narxi bogʻlanmasi."
+ ],
+ "Сделка": [
+  "Deal",
+  "Bitim"
+ ],
+ "Клиент": [
+  "Customer",
+  "Mijoz"
+ ],
+ "Авто": [
+  "Car",
+  "Avto"
+ ],
+ "Цена": [
+  "Price",
+  "Narx"
+ ],
+ "Сделок пока нет.": [
+  "No deals yet.",
+  "Hali bitimlar yoʻq."
+ ],
+ "Major Motors CRM · Склад": [
+  "Major Motors CRM · Stock",
+  "Major Motors CRM · Ombor"
+ ],
+ "Автосклад": [
+  "Car stock",
+  "Avtoombor"
+ ],
+ "Статусы, цены и ключевые характеристики автомобилей.": [
+  "Statuses, prices and key specifications of cars.",
+  "Avtomobillar holati, narxi va asosiy xususiyatlari."
+ ],
+ "Год": [
+  "Year",
+  "Yil"
+ ],
+ "Цена продажи": [
+  "Sale price",
+  "Sotuv narxi"
+ ],
+ "Автомобили пока не добавлены.": [
+  "No cars added yet.",
+  "Hali avtomobillar qoʻshilmagan."
+ ],
+ "Да,Нет": [
+  "Yes,No",
+  "Ha,Yoʻq"
+ ],
+ "Major Motors CRM · Роли": [
+  "Major Motors CRM · Roles",
+  "Major Motors CRM · Rollar"
+ ],
+ "Управляйте доступами к финансам, ценам, документам и операциям.": [
+  "Manage access to finance, prices, documents and operations.",
+  "Moliya, narxlar, hujjatlar va amallarga ruxsatlarni boshqaring."
+ ],
+ "Роль": [
+  "Role",
+  "Rol"
+ ],
+ "Цены": [
+  "Prices",
+  "Narxlar"
+ ],
+ "Удаление сделок": [
+  "Deleting deals",
+  "Bitimlarni oʻchirish"
+ ],
+ "Экспорт": [
+  "Export",
+  "Eksport"
+ ],
+ "Документы": [
+  "Documents",
+  "Hujjatlar"
+ ],
+ "Роли пока не созданы.": [
+  "No roles created yet.",
+  "Hali rollar yaratilmagan."
+ ],
+ "Настройки дизайна · Major Motors": [
+  "Design settings · Major Motors",
+  "Dizayn sozlamalari · Major Motors"
+ ],
+ "Персонализация CRM": [
+  "CRM personalisation",
+  "CRMni moslash"
+ ],
+ "Дизайн интерфейса": [
+  "Interface design",
+  "Interfeys dizayni"
+ ],
+ "Выберите готовую тему, расположение меню и стиль элементов. Настройки сохраняются в базе и применяются ко всей системе.": [
+  "Choose a ready theme, the menu position and the style of elements. The settings are stored in the database and apply to the whole system.",
+  "Tayyor mavzu, menyu joylashuvi va elementlar uslubini tanlang. Sozlamalar bazada saqlanadi va butun tizimga qoʻllanadi."
+ ],
+ "Дизайн сохранён и уже применяется ко всем страницам.": [
+  "The design is saved and already applied to all pages.",
+  "Dizayn saqlandi va barcha sahifalarga qoʻllandi."
+ ],
+ "1. Готовый дизайн": [
+  "1. Ready design",
+  "1. Tayyor dizayn"
+ ],
+ "2. Расположение навигации": [
+  "2. Menu position",
+  "2. Menyu joylashuvi"
+ ],
+ "Меню сверху": [
+  "Menu on top",
+  "Menyu yuqorida"
+ ],
+ "Классический компактный вариант": [
+  "Classic compact layout",
+  "Klassik ixcham koʻrinish"
+ ],
+ "Меню слева": [
+  "Menu on the left",
+  "Menyu chapda"
+ ],
+ "Современный рабочий кабинет": [
+  "Modern workspace",
+  "Zamonaviy ish kabineti"
+ ],
+ "3. Карточки и элементы": [
+  "3. Cards and elements",
+  "3. Kartalar va elementlar"
+ ],
+ "Стиль карточек": [
+  "Card style",
+  "Kartalar uslubi"
+ ],
+ "Скругление": [
+  "Corner rounding",
+  "Burchak yumaloqligi"
+ ],
+ "Без скругления": [
+  "No rounding",
+  "Yumaloqliksiz"
+ ],
+ "Небольшое": [
+  "Small",
+  "Kichik"
+ ],
+ "Среднее": [
+  "Medium",
+  "Oʻrtacha"
+ ],
+ "Большое": [
+  "Large",
+  "Katta"
+ ],
+ "Акцентный цвет": [
+  "Accent colour",
+  "Asosiy rang"
+ ],
+ "Компактный режим — меньше отступов, больше информации на экране": [
+  "Compact mode — less spacing, more information on the screen",
+  "Ixcham rejim — oraliqlar kamroq, ekranda maʼlumot koʻproq"
+ ],
+ "4. Дизайн автомобильных карточек": [
+  "4. Car card design",
+  "4. Avtomobil kartalari dizayni"
+ ],
+ "Эта настройка меняет карточки автомобилей непосредственно в витрине автосалона.": [
+  "This setting changes the car cards right in the showroom.",
+  "Bu sozlama avtosalon vitrinasidagi avtomobil kartalarini oʻzgartiradi."
+ ],
+ "Сохранить дизайн": [
+  "Save design",
+  "Dizaynni saqlash"
+ ],
+ "Политика конфиденциальности — Autocenter Samarqand": [
+  "Privacy policy — Autocenter Samarqand",
+  "Maxfiylik siyosati — Autocenter Samarqand"
+ ],
+ "Русский": [
+  "Language of the text",
+  "Matn tili"
+ ],
+ "Политика конфиденциальности": [
+  "Privacy policy",
+  "Maxfiylik siyosati"
+ ],
+ "Autocenter Samarqand (Major Motors) · г. Самарканд, ул. Ибн Сино, 25 · действует с 7 декабря 2026 г.": [
+  "Autocenter Samarqand (Major Motors) · 25 Ibn Sino St., Samarkand · effective from 7 December 2026",
+  "Autocenter Samarqand (Major Motors) · Samarqand sh., Ibn Sino koʻchasi, 25 · 2026-yil 7-dekabrdan amal qiladi"
+ ],
+ "1. Какие данные мы получаем": [
+  "1. What data we receive",
+  "1. Qanday maʼlumotlarni olamiz"
+ ],
+ "Когда вы оставляете заявку на нашем сайте, в рекламе Instagram или Facebook, звоните нам или приходите в автосалон, мы можем получить: имя, номер телефона, ответы на вопросы формы (например, какой автомобиль вас интересует), а также дату и источник обращения.": [
+  "When you leave a request on our website or in an Instagram or Facebook ad, call us or visit the showroom, we may receive: your name, phone number, answers to the form questions (for example, which car interests you), and the date and source of the request.",
+  "Saytimizda, Instagram yoki Facebook reklamasida ariza qoldirganingizda, bizga qoʻngʻiroq qilganingizda yoki avtosalonga kelganingizda biz quyidagilarni olishimiz mumkin: ism, telefon raqami, forma savollariga javoblar (masalan, qaysi avtomobil qiziqtirishi), shuningdek murojaat sanasi va manbasi."
+ ],
+ "2. Зачем мы их используем": [
+  "2. Why we use it",
+  "2. Ulardan nima uchun foydalanamiz"
+ ],
+ "Только чтобы связаться с вами по вашему запросу: проконсультировать по автомобилю, сообщить о его наличии, цене и условиях покупки, записать на тест-драйв или сервис. Мы не используем ваши данные для других целей.": [
+  "Only to contact you about your request: to advise you on a car, tell you about its availability, price and purchase terms, or book a test drive or service. We do not use your data for any other purpose.",
+  "Faqat soʻrovingiz boʻyicha siz bilan bogʻlanish uchun: avtomobil boʻyicha maslahat berish, uning mavjudligi, narxi va xarid shartlarini aytish, test-drayv yoki servisga yozish. Maʼlumotlaringizdan boshqa maqsadlarda foydalanmaymiz."
+ ],
+ "3. Кто видит ваши данные": [
+  "3. Who sees your data",
+  "3. Maʼlumotlaringizni kim koʻradi"
+ ],
+ "Данные хранятся в нашей внутренней системе учёта клиентов и доступны только сотрудникам автосалона, которые работают с вашим обращением. Мы не продаём и не передаём ваши данные третьим лицам, кроме случаев, предусмотренных законодательством Республики Узбекистан.": [
+  "The data is stored in our internal customer system and is available only to the showroom employees who work with your request. We do not sell or pass your data to third parties, except in cases provided for by the law of the Republic of Uzbekistan.",
+  "Maʼlumotlar ichki mijozlar tizimimizda saqlanadi va faqat murojaatingiz bilan ishlaydigan avtosalon xodimlariga ochiq. Oʻzbekiston Respublikasi qonunchiligida koʻzda tutilgan hollardan tashqari, maʼlumotlaringizni sotmaymiz va uchinchi shaxslarga bermaymiz."
+ ],
+ "4. Как мы их храним": [
+  "4. How we store it",
+  "4. Qanday saqlaymiz"
+ ],
+ "Данные передаются по защищённому соединению (HTTPS) и хранятся на защищённом сервере. Доступ к системе есть только у сотрудников по личным учётным записям.": [
+  "The data is sent over a secure connection (HTTPS) and stored on a protected server. Only employees with personal accounts have access to the system.",
+  "Maʼlumotlar himoyalangan ulanish (HTTPS) orqali uzatiladi va himoyalangan serverda saqlanadi. Tizimga faqat shaxsiy hisobga ega xodimlar kira oladi."
+ ],
+ "5. Сколько мы их храним": [
+  "5. How long we store it",
+  "5. Qancha muddat saqlaymiz"
+ ],
+ "Пока это нужно для работы с вашим обращением и обслуживания вашего автомобиля, либо пока вы не попросите их удалить.": [
+  "For as long as it is needed to work with your request and service your car, or until you ask us to delete it.",
+  "Murojaatingiz bilan ishlash va avtomobilingizga xizmat koʻrsatish uchun kerak boʻlguncha yoki siz oʻchirishni soʻraguningizcha."
+ ],
+ "6. Ваши права": [
+  "6. Your rights",
+  "6. Sizning huquqlaringiz"
+ ],
+ "Вы можете узнать, какие данные о вас у нас есть, исправить их или попросить удалить. Для этого позвоните нам по номеру": [
+  "You can find out what data we have about you, correct it or ask us to delete it. To do this, call us at",
+  "Siz haqingizda qanday maʼlumotlar borligini bilishingiz, ularni tuzatishingiz yoki oʻchirishni soʻrashingiz mumkin. Buning uchun bizga qoʻngʻiroq qiling:"
+ ],
+ "или напишите в Instagram. Мы выполним запрос в течение 10 рабочих дней.": [
+  "or write to us on Instagram. We will fulfil the request within 10 working days.",
+  "yoki Instagram orqali yozing. Soʻrovni 10 ish kuni ichida bajaramiz."
+ ],
+ "7. Контакты": [
+  "7. Contacts",
+  "7. Aloqa"
+ ],
+ "Autocenter Samarqand, г. Самарканд, ул. Ибн Сино, 25.": [
+  "Autocenter Samarqand, 25 Ibn Sino St., Samarkand.",
+  "Autocenter Samarqand, Samarqand sh., Ibn Sino koʻchasi, 25."
+ ],
+ "Отдел продаж:": [
+  "Sales department:",
+  "Savdo boʻlimi:"
+ ],
+ "· Сервис:": [
+  "· Service:",
+  "· Servis:"
+ ],
+ "Major Motors CRM · Клиенты": [
+  "Major Motors CRM · Customers",
+  "Major Motors CRM · Mijozlar"
+ ],
+ "Быстро добавляйте новые карточки клиентов и находите их за секунды.": [
+  "Quickly add customer cards and find them in seconds.",
+  "Yangi mijoz kartalarini tez qoʻshing va soniyalarda toping."
+ ],
+ "Алфавитная сортировка по умолчанию": [
+  "Sorted alphabetically by default",
+  "Odatda alifbo boʻyicha saralanadi"
+ ],
+ "Быстрый поиск по имени": [
+  "Quick search by name",
+  "Ism boʻyicha tezkor qidiruv"
+ ],
+ "Введите имя клиента": [
+  "Enter the customer name",
+  "Mijoz ismini kiriting"
+ ],
+ "Дата добавления (с)": [
+  "Date added (from)",
+  "Qoʻshilgan sana (dan)"
+ ],
+ "Дата добавления (по)": [
+  "Date added (to)",
+  "Qoʻshilgan sana (gacha)"
+ ],
+ "+ Добавить клиента": [
+  "+ Add customer",
+  "+ Mijoz qoʻshish"
+ ],
+ "ФИО": [
+  "Full name",
+  "F.I.Sh."
+ ],
+ "ИНН": [
+  "TIN",
+  "STIR"
+ ],
+ "ПИНФЛ": [
+  "PINFL",
+  "JSHSHIR"
+ ],
+ "Добавлено": [
+  "Added",
+  "Qoʻshilgan"
+ ],
+ "Карточка": [
+  "Card",
+  "Karta"
+ ],
+ "Вы действительно хотите удалить клиента?": [
+  "Do you really want to delete the customer?",
+  "Rostdan ham mijozni oʻchirmoqchimisiz?"
+ ],
+ "Клиенты пока не добавлены.": [
+  "No customers added yet.",
+  "Hali mijozlar qoʻshilmagan."
+ ],
+ "Карточка клиента": [
+  "Customer card",
+  "Mijoz kartasi"
+ ],
+ "Источник": [
+  "Source",
+  "Manba"
+ ],
+ "Адрес": [
+  "Address",
+  "Manzil"
+ ],
+ "Серия и номер паспорта": [
+  "Passport series and number",
+  "Pasport seriyasi va raqami"
+ ],
+ "Дата выдачи паспорта": [
+  "Passport issue date",
+  "Pasport berilgan sana"
+ ],
+ "Кем выдан": [
+  "Issued by",
+  "Kim tomonidan berilgan"
+ ],
+ "Заметки": [
+  "Notes",
+  "Eslatmalar"
+ ],
+ "Создано": [
+  "Created",
+  "Yaratilgan"
+ ],
+ "Покупки и документы": [
+  "Purchases and documents",
+  "Xaridlar va hujjatlar"
+ ],
+ "Паспорт (лицевая сторона)": [
+  "Passport (front side)",
+  "Pasport (old tomoni)"
+ ],
+ "Паспорт лицевая сторона": [
+  "Passport front side",
+  "Pasport old tomoni"
+ ],
+ "Фото не загружено": [
+  "Photo not uploaded",
+  "Foto yuklanmagan"
+ ],
+ "Паспорт (обратная сторона)": [
+  "Passport (back side)",
+  "Pasport (orqa tomoni)"
+ ],
+ "Паспорт обратная сторона": [
+  "Passport back side",
+  "Pasport orqa tomoni"
+ ],
+ "Редактировать клиента": [
+  "Edit customer",
+  "Mijozni tahrirlash"
+ ],
+ "Документы по покупкам": [
+  "Purchase documents",
+  "Xaridlar boʻyicha hujjatlar"
+ ],
+ "Номер договора, файл договора и доверенность привязываются к конкретной покупке.": [
+  "The contract number, the contract file and the power of attorney belong to a particular purchase.",
+  "Shartnoma raqami, shartnoma fayli va ishonchnoma aniq xaridga biriktiriladi."
+ ],
+ "Фото паспорта (лицевая сторона)": [
+  "Passport photo (front side)",
+  "Pasport fotosi (old tomoni)"
+ ],
+ "Фото не загружено.": [
+  "Photo not uploaded.",
+  "Foto yuklanmagan."
+ ],
+ "Фото паспорта (обратная сторона)": [
+  "Passport photo (back side)",
+  "Pasport fotosi (orqa tomoni)"
+ ],
+ "Добавить клиента": [
+  "Add customer",
+  "Mijoz qoʻshish"
+ ],
+ "Тип клиента": [
+  "Customer type",
+  "Mijoz turi"
+ ],
+ "Физ. лицо": [
+  "Individual",
+  "Jismoniy shaxs"
+ ],
+ "Юр. лицо": [
+  "Company",
+  "Yuridik shaxs"
+ ],
+ "Например, Алиев Джамшид": [
+  "For example, Aliyev Jamshid",
+  "Masalan, Aliyev Jamshid"
+ ],
+ "Необязательно": [
+  "Optional",
+  "Ixtiyoriy"
+ ],
+ "Источник лида": [
+  "Lead source",
+  "Lid manbasi"
+ ],
+ "Не выбран": [
+  "Not selected",
+  "Tanlanmagan"
+ ],
+ "ОВД ...": [
+  "Police department ...",
+  "IIB ..."
+ ],
+ "Город, улица, дом": [
+  "City, street, house",
+  "Shahar, koʻcha, uy"
+ ],
+ "Загрузка фото необязательна.": [
+  "Uploading photos is optional.",
+  "Foto yuklash ixtiyoriy."
+ ],
+ "Что важно помнить о клиенте": [
+  "What is important to remember about the customer",
+  "Mijoz haqida nimalarni yodda tutish muhim"
+ ],
+ "Сохранить клиента": [
+  "Save customer",
+  "Mijozni saqlash"
+ ],
+ "Введите 2 латинские буквы и 7 цифр.": [
+  "Enter 2 Latin letters and 7 digits.",
+  "2 ta lotin harfi va 7 ta raqam kiriting."
+ ],
+ "Название юр. лица": [
+  "Company name",
+  "Yuridik shaxs nomi"
+ ],
+ "Например, ООО «Major Motors»": [
+  "For example, Major Motors LLC",
+  "Masalan, «Major Motors» MChJ"
+ ],
+ "Покупок пока нет.": [
+  "No purchases yet.",
+  "Hali xaridlar yoʻq."
+ ],
+ "Оплачено": [
+  "Paid",
+  "Toʻlangan"
+ ],
+ "Взнос": [
+  "Down payment",
+  "Boshlangʻich toʻlov"
+ ],
+ "Сертификат": [
+  "Certificate",
+  "Sertifikat"
+ ],
+ "Договор №": [
+  "Contract No.",
+  "Shartnoma №"
+ ],
+ "Файл договора": [
+  "Contract file",
+  "Shartnoma fayli"
+ ],
+ "Доверенность": [
+  "Power of attorney",
+  "Ishonchnoma"
+ ],
+ "Скачать": [
+  "Download",
+  "Yuklab olish"
+ ],
+ "Текущее фото": [
+  "Current photo",
+  "Joriy foto"
+ ],
+ "Покупка": [
+  "Purchase",
+  "Xarid"
+ ],
+ "VIN: {0} · Модель: {1}": [
+  "VIN: {0} · Model: {1}",
+  "VIN: {0} · Model: {1}"
+ ],
+ "Отменить покупку": [
+  "Cancel purchase",
+  "Xaridni bekor qilish"
+ ],
+ "Вернуть автомобиль в автосалон?": [
+  "Return the car to the showroom?",
+  "Avtomobil avtosalonga qaytarilsinmi?"
+ ],
+ "Номер договора": [
+  "Contract number",
+  "Shartnoma raqami"
+ ],
+ "Текущий файл": [
+  "Current file",
+  "Joriy fayl"
+ ],
+ "Файл не загружен.": [
+  "File not uploaded.",
+  "Fayl yuklanmagan."
+ ],
+ "Major Motors CRM · Касса": [
+  "Major Motors CRM · Cash desk",
+  "Major Motors CRM · Kassa"
+ ],
+ "Касса и расходы": [
+  "Cash desk and expenses",
+  "Kassa va xarajatlar"
+ ],
+ "Касса доступна прямо в шапке. Все операции пересчитываются без перезагрузки.": [
+  "The cash desk is available right in the header. All operations are recalculated without reloading.",
+  "Kassa sahifa tepasida mavjud. Barcha amallar sahifani yangilamasdan qayta hisoblanadi."
+ ],
+ "Текущий баланс": [
+  "Current balance",
+  "Joriy qoldiq"
+ ],
+ "Текущая касса": [
+  "Current cash desk",
+  "Joriy kassa"
+ ],
+ "Доступно только суперпользователю": [
+  "Superuser only",
+  "Faqat superfoydalanuvchi uchun"
+ ],
+ "Обновить кассу": [
+  "Update cash desk",
+  "Kassani yangilash"
+ ],
+ "Текущую кассу может менять только суперпользователь.": [
+  "Only a superuser can change the current cash desk.",
+  "Joriy kassani faqat superfoydalanuvchi oʻzgartira oladi."
+ ],
+ "Кредитные поступления": [
+  "Loan receipts",
+  "Kredit tushumlari"
+ ],
+ "Обновить счет": [
+  "Update account",
+  "Hisobni yangilash"
+ ],
+ "Изменение баланса доступно только суперпользователю.": [
+  "Only a superuser can change the balance.",
+  "Qoldiqni faqat superfoydalanuvchi oʻzgartira oladi."
+ ],
+ "Перевод между счетами": [
+  "Transfer between accounts",
+  "Hisoblar orasida oʻtkazma"
+ ],
+ "Банк ↔ Касса": [
+  "Bank ↔ Cash desk",
+  "Bank ↔ Kassa"
+ ],
+ "Направление": [
+  "Direction",
+  "Yoʻnalish"
+ ],
+ "Банк → Касса": [
+  "Bank → Cash desk",
+  "Bank → Kassa"
+ ],
+ "Касса → Банк": [
+  "Cash desk → Bank",
+  "Kassa → Bank"
+ ],
+ "Валюта": [
+  "Currency",
+  "Valyuta"
+ ],
+ "Перевести": [
+  "Transfer",
+  "Oʻtkazish"
+ ],
+ "Переводы доступны только суперпользователю.": [
+  "Only a superuser can make transfers.",
+  "Oʻtkazmalar faqat superfoydalanuvchiga ochiq."
+ ],
+ "Курс конвертации": [
+  "Exchange rate",
+  "Konvertatsiya kursi"
+ ],
+ "обновлено сегодня": [
+  "updated today",
+  "bugun yangilangan"
+ ],
+ "Используется для расчетов в модальном окне конвертации.": [
+  "Used for calculations in the exchange window.",
+  "Konvertatsiya oynasidagi hisob-kitoblar uchun ishlatiladi."
+ ],
+ "Курс USD → UZS": [
+  "USD → UZS rate",
+  "USD → UZS kursi"
+ ],
+ "Например: курс на рынке": [
+  "For example: market rate",
+  "Masalan: bozordagi kurs"
+ ],
+ "Сохранить курс": [
+  "Save rate",
+  "Kursni saqlash"
+ ],
+ "История конвертаций": [
+  "Exchange history",
+  "Konvertatsiyalar tarixi"
+ ],
+ "Конвертаций пока нет.": [
+  "No exchanges yet.",
+  "Hali konvertatsiyalar yoʻq."
+ ],
+ "Показать еще": [
+  "Show more",
+  "Yana koʻrsatish"
+ ],
+ "Добавить расход": [
+  "Add expense",
+  "Xarajat qoʻshish"
+ ],
+ "Добавляет: Администратор": [
+  "Added by: Administrator",
+  "Qoʻshmoqda: Administrator"
+ ],
+ "Категория": [
+  "Category",
+  "Toifa"
+ ],
+ "Выберите категорию": [
+  "Choose a category",
+  "Toifani tanlang"
+ ],
+ "Аренда": [
+  "Rent",
+  "Ijara"
+ ],
+ "Маркетинг": [
+  "Marketing",
+  "Marketing"
+ ],
+ "Коммунальные": [
+  "Utilities",
+  "Kommunal toʻlovlar"
+ ],
+ "Логистика": [
+  "Logistics",
+  "Logistika"
+ ],
+ "Офисные расходы": [
+  "Office expenses",
+  "Ofis xarajatlari"
+ ],
+ "Другое": [
+  "Other",
+  "Boshqa"
+ ],
+ "Зарплата сотрудникам": [
+  "Employee salary",
+  "Xodimlar oyligi"
+ ],
+ "Например: счет за электричество": [
+  "For example: electricity bill",
+  "Masalan: elektr energiyasi hisobi"
+ ],
+ "Дата и время": [
+  "Date and time",
+  "Sana va vaqt"
+ ],
+ "Сотрудник": [
+  "Employee",
+  "Xodim"
+ ],
+ "Тип выплаты": [
+  "Payout type",
+  "Toʻlov turi"
+ ],
+ "Зарплата": [
+  "Salary",
+  "Oylik"
+ ],
+ "Аванс": [
+  "Advance",
+  "Avans"
+ ],
+ "С какой кассы списать": [
+  "Which cash desk to charge",
+  "Qaysi kassadan yechiladi"
+ ],
+ "Комментарий к выплате": [
+  "Payout comment",
+  "Toʻlov izohi"
+ ],
+ "Например: доплата за смены": [
+  "For example: extra pay for shifts",
+  "Masalan: smenalar uchun qoʻshimcha haq"
+ ],
+ "Журнал расходов": [
+  "Expense log",
+  "Xarajatlar jurnali"
+ ],
+ "Расходов пока нет.": [
+  "No expenses yet.",
+  "Hali xarajatlar yoʻq."
+ ],
+ "Приходы по сделкам": [
+  "Income from deals",
+  "Bitimlar boʻyicha kirimlar"
+ ],
+ "Автоматически из продаж": [
+  "Automatically from sales",
+  "Sotuvlardan avtomatik"
+ ],
+ "Дата": [
+  "Date",
+  "Sana"
+ ],
+ "Автомобиль": [
+  "Car",
+  "Avtomobil"
+ ],
+ "Тип прихода": [
+  "Income type",
+  "Kirim turi"
+ ],
+ "Поступлений пока нет.": [
+  "No income yet.",
+  "Hali tushumlar yoʻq."
+ ],
+ "Сотрудники": [
+  "Employees",
+  "Xodimlar"
+ ],
+ "Фамилия": [
+  "Last name",
+  "Familiya"
+ ],
+ "Должность": [
+  "Position",
+  "Lavozim"
+ ],
+ "Дата начала работы": [
+  "Start date",
+  "Ish boshlagan sana"
+ ],
+ "Телефон (доп.)": [
+  "Phone (extra)",
+  "Telefon (qoʻshimcha)"
+ ],
+ "Дата выплаты": [
+  "Payday",
+  "Toʻlov sanasi"
+ ],
+ "например 25": [
+  "for example 25",
+  "masalan 25"
+ ],
+ "Сумма зарплаты (сум)": [
+  "Salary amount (sum)",
+  "Oylik summasi (soʻm)"
+ ],
+ "Стажер": [
+  "Trainee",
+  "Stajyor"
+ ],
+ "Добавить сотрудника": [
+  "Add employee",
+  "Xodim qoʻshish"
+ ],
+ "Контакты": [
+  "Contacts",
+  "Aloqa"
+ ],
+ "Дата начала": [
+  "Start date",
+  "Boshlanish sanasi"
+ ],
+ "Добавил": [
+  "Added by",
+  "Kim qoʻshdi"
+ ],
+ "Действия": [
+  "Actions",
+  "Amallar"
+ ],
+ "Сотрудников пока нет.": [
+  "No employees yet.",
+  "Hali xodimlar yoʻq."
+ ],
+ "Должны получить": [
+  "To be paid",
+  "Olishi kerak"
+ ],
+ "Уже получили": [
+  "Already paid",
+  "Olib boʻlgan"
+ ],
+ "Нет данных по выплатам.": [
+  "No payout data.",
+  "Toʻlovlar boʻyicha maʼlumot yoʻq."
+ ],
+ "Отчет по расходам": [
+  "Expense report",
+  "Xarajatlar hisoboti"
+ ],
+ "Печать отчета": [
+  "Print report",
+  "Hisobotni chop etish"
+ ],
+ "Период с": [
+  "Period from",
+  "Davr boshi"
+ ],
+ "Период по": [
+  "Period to",
+  "Davr oxiri"
+ ],
+ "Все расходы": [
+  "All expenses",
+  "Barcha xarajatlar"
+ ],
+ "Только зарплаты": [
+  "Salaries only",
+  "Faqat oyliklar"
+ ],
+ "Изменить сотрудника": [
+  "Edit employee",
+  "Xodimni tahrirlash"
+ ],
+ "Комментарий к расходу": [
+  "Expense comment",
+  "Xarajat izohi"
+ ],
+ "Администратор": [
+  "Administrator",
+  "Administrator"
+ ],
+ "{0} (Аванс)": [
+  "{0} (Advance)",
+  "{0} (Avans)"
+ ],
+ "Открыть комментарий": [
+  "Open comment",
+  "Izohni ochish"
+ ],
+ "курс {0}": [
+  "rate {0}",
+  "kurs {0}"
+ ],
+ "Выберите сотрудника": [
+  "Choose an employee",
+  "Xodimni tanlang"
+ ],
+ "не указана": [
+  "not specified",
+  "koʻrsatilmagan"
+ ],
+ "Изменить": [
+  "Edit",
+  "Oʻzgartirish"
+ ],
+ "Без комментария": [
+  "No comment",
+  "Izohsiz"
+ ],
+ "не было": [
+  "none",
+  "boʻlmagan"
+ ],
+ "Авансы: {0} · К выплате: {1}": [
+  "Advances: {0} · To pay: {1}",
+  "Avanslar: {0} · Toʻlanadi: {1}"
+ ],
+ "Сумма зарплаты не указана": [
+  "Salary amount not specified",
+  "Oylik summasi koʻrsatilmagan"
+ ],
+ "дата {0}": [
+  "date {0}",
+  "sana {0}"
+ ],
+ "дата не указана": [
+  "date not specified",
+  "sana koʻrsatilmagan"
+ ],
+ "Последняя выплата: {0}": [
+  "Last payout: {0}",
+  "Oxirgi toʻlov: {0}"
+ ],
+ "Нет расходов за выбранный период.": [
+  "No expenses for the selected period.",
+  "Tanlangan davrda xarajatlar yoʻq."
+ ],
+ "Сотрудник: {0}": [
+  "Employee: {0}",
+  "Xodim: {0}"
+ ],
+ "Итого (сум)": [
+  "Total (sum)",
+  "Jami (soʻm)"
+ ],
+ "Итого (USD)": [
+  "Total (USD)",
+  "Jami (USD)"
+ ],
+ "Период: {0}": [
+  "Period: {0}",
+  "Davr: {0}"
+ ],
+ "Фильтр: {0}": [
+  "Filter: {0}",
+  "Filtr: {0}"
+ ],
+ "Сформировано: {0}": [
+  "Generated: {0}",
+  "Tuzilgan: {0}"
+ ],
+ "Зарплата сотрудникам (Аванс)": [
+  "Employee salary (Advance)",
+  "Xodimlar oyligi (Avans)"
+ ],
+ "Удалить сотрудника?": [
+  "Delete the employee?",
+  "Xodim oʻchirilsinmi?"
+ ],
+ "Введите число от 1 до 31": [
+  "Enter a number from 1 to 31",
+  "1 dan 31 gacha son kiriting"
+ ],
+ "обновлено {0}": [
+  "updated {0}",
+  "{0} yangilangan"
+ ],
+ "Бухгалтерия · Major Motors": [
+  "Accounting · Major Motors",
+  "Buxgalteriya · Major Motors"
+ ],
+ "＋ Добавить клиента": [
+  "＋ Add customer",
+  "＋ Mijoz qoʻshish"
+ ],
+ "Приход сертификатов": [
+  "Certificate income",
+  "Sertifikatlar kirimi"
+ ],
+ "Расходы": [
+  "Expenses",
+  "Xarajatlar"
+ ],
+ "Остаток кассы": [
+  "Cash balance",
+  "Kassa qoldigʻi"
+ ],
+ "Показать фильтры": [
+  "Show filters",
+  "Filtrlarni koʻrsatish"
+ ],
+ "Поиск: клиент или машина": [
+  "Search: customer or car",
+  "Qidiruv: mijoz yoki mashina"
+ ],
+ "Дата с": [
+  "Date from",
+  "Sana (dan)"
+ ],
+ "Дата по": [
+  "Date to",
+  "Sana (gacha)"
+ ],
+ "Фильтр по менеджеру": [
+  "Filter by manager",
+  "Menejer boʻyicha filtr"
+ ],
+ "Все менеджеры": [
+  "All managers",
+  "Barcha menejerlar"
+ ],
+ "Без менеджера": [
+  "No manager",
+  "Menejersiz"
+ ],
+ "Сбросить фильтры": [
+  "Reset filters",
+  "Filtrlarni tozalash"
+ ],
+ "По 50 записей": [
+  "50 per page",
+  "50 tadan yozuv"
+ ],
+ "Загрузка данных…": [
+  "Loading data…",
+  "Maʼlumotlar yuklanmoqda…"
+ ],
+ "Страницы": [
+  "Pages",
+  "Sahifalar"
+ ],
+ "Далее": [
+  "Next",
+  "Keyingi"
+ ],
+ "сум": [
+  "sum",
+  "soʻm"
+ ],
+ "Скрыть фильтры": [
+  "Hide filters",
+  "Filtrlarni yashirish"
+ ],
+ "Не удалось загрузить список.": [
+  "Could not load the list.",
+  "Roʻyxatni yuklab boʻlmadi."
+ ],
+ "Расходы клиентов": [
+  "Customer expenses",
+  "Mijozlar xarajatlari"
+ ],
+ "Расходы клиентов и выплаты сотрудникам": [
+  "Customer expenses and employee payouts",
+  "Mijozlar xarajatlari va xodimlarga toʻlovlar"
+ ],
+ "Найдено: {0}": [
+  "Found: {0}",
+  "Topildi: {0}"
+ ],
+ "Расходов пока нет": [
+  "No expenses yet",
+  "Hali xarajatlar yoʻq"
+ ],
+ "Менеджер: {0}": [
+  "Manager: {0}",
+  "Menejer: {0}"
+ ],
+ "Остаток клиента": [
+  "Customer balance",
+  "Mijoz qoldigʻi"
+ ],
+ "Расходы ({0})": [
+  "Expenses ({0})",
+  "Xarajatlar ({0})"
+ ],
+ "＋ Расход": [
+  "＋ Expense",
+  "＋ Xarajat"
+ ],
+ "Клиенты не найдены. Добавьте первую запись.": [
+  "No customers found. Add the first record.",
+  "Mijozlar topilmadi. Birinchi yozuvni qoʻshing."
+ ],
+ "Показать подробности: {0}": [
+  "Show details: {0}",
+  "Tafsilotlarni koʻrsatish: {0}"
+ ],
+ "Машина": [
+  "Car",
+  "Mashina"
+ ],
+ "Имя клиента": [
+  "Customer name",
+  "Mijoz ismi"
+ ],
+ "Название машины": [
+  "Car name",
+  "Mashina nomi"
+ ],
+ "Выберите менеджера": [
+  "Choose a manager",
+  "Menejerni tanlang"
+ ],
+ "Дата клиента": [
+  "Customer date",
+  "Mijoz sanasi"
+ ],
+ "Сумма сертификата, сум": [
+  "Certificate amount, sum",
+  "Sertifikat summasi, soʻm"
+ ],
+ "Новый клиент": [
+  "New customer",
+  "Yangi mijoz"
+ ],
+ "Свернуть": [
+  "Collapse",
+  "Yigʻish"
+ ],
+ "{0} подробности: {1}": [
+  "{0} details: {1}",
+  "{0} tafsilotlar: {1}"
+ ],
+ "Изменить клиента": [
+  "Edit customer",
+  "Mijozni oʻzgartirish"
+ ],
+ "Расход клиента": [
+  "Customer expense",
+  "Mijoz xarajati"
+ ],
+ "Описание расхода": [
+  "Expense description",
+  "Xarajat tavsifi"
+ ],
+ "Сумма, сум": [
+  "Amount, sum",
+  "Summa, soʻm"
+ ],
+ "Расход не найден": [
+  "Expense not found",
+  "Xarajat topilmadi"
+ ],
+ "Изменить расход": [
+  "Edit expense",
+  "Xarajatni oʻzgartirish"
+ ],
+ "Дата расхода": [
+  "Expense date",
+  "Xarajat sanasi"
+ ],
+ "Удалить клиента вместе со всеми его расходами?": [
+  "Delete the customer together with all their expenses?",
+  "Mijoz barcha xarajatlari bilan birga oʻchirilsinmi?"
+ ],
+ "Удалить этот расход?": [
+  "Delete this expense?",
+  "Bu xarajat oʻchirilsinmi?"
+ ],
+ "Удалено": [
+  "Deleted",
+  "Oʻchirildi"
+ ],
+ "Прочие расходы · Major Motors": [
+  "Other expenses · Major Motors",
+  "Boshqa xarajatlar · Major Motors"
+ ],
+ "← Главная бухгалтерии": [
+  "← Accounting home",
+  "← Buxgalteriya bosh sahifasi"
+ ],
+ "Бухгалтерия": [
+  "Accounting",
+  "Buxgalteriya"
+ ],
+ "Касса и прочие расходы": [
+  "Cash desk and other expenses",
+  "Kassa va boshqa xarajatlar"
+ ],
+ "Все приходы и расходы общей кассы в одном журнале.": [
+  "All income and expenses of the common cash desk in one log.",
+  "Umumiy kassaning barcha kirim va xarajatlari bitta jurnalda."
+ ],
+ "＋ Добавить расход": [
+  "＋ Add expense",
+  "＋ Xarajat qoʻshish"
+ ],
+ "Сводка общей кассы": [
+  "Common cash desk summary",
+  "Umumiy kassa hisobi"
+ ],
+ "Клиентов за период": [
+  "Customers for the period",
+  "Davr boʻyicha mijozlar"
+ ],
+ "Общие приходы": [
+  "Total income",
+  "Umumiy kirimlar"
+ ],
+ "Общие расходы и выплаты": [
+  "Total expenses and payouts",
+  "Umumiy xarajat va toʻlovlar"
+ ],
+ "Остаток общей кассы": [
+  "Common cash desk balance",
+  "Umumiy kassa qoldigʻi"
+ ],
+ "Поиск по клиенту, сотруднику или расходу": [
+  "Search by customer, employee or expense",
+  "Mijoz, xodim yoki xarajat boʻyicha qidirish"
+ ],
+ "Сбросить": [
+  "Reset",
+  "Tozalash"
+ ],
+ "Движение общей кассы": [
+  "Common cash desk movements",
+  "Umumiy kassa harakati"
+ ],
+ "Операция": [
+  "Operation",
+  "Amal"
+ ],
+ "Загрузка операций…": [
+  "Loading operations…",
+  "Amallar yuklanmoqda…"
+ ],
+ "Новый расход": [
+  "New expense",
+  "Yangi xarajat"
+ ],
+ "Название расхода": [
+  "Expense name",
+  "Xarajat nomi"
+ ],
+ "Например, хозяйственные расходы": [
+  "For example, household expenses",
+  "Masalan, xoʻjalik xarajatlari"
+ ],
+ "Примечание": [
+  "Note",
+  "Eslatma"
+ ],
+ "Сессия завершилась. Войдите в кабинет заново.": [
+  "The session has ended. Sign in to the office again.",
+  "Sessiya tugadi. Kabinetga qaytadan kiring."
+ ],
+ "Сервер вернул ошибку вместо данных. Проверьте журнал сервера.": [
+  "The server returned an error instead of data. Check the server log.",
+  "Server maʼlumot oʻrniga xato qaytardi. Server jurnalini tekshiring."
+ ],
+ "Операций за выбранный период не найдено.": [
+  "No operations found for the selected period.",
+  "Tanlangan davrda amallar topilmadi."
+ ],
+ "Удалить расход": [
+  "Delete expense",
+  "Xarajatni oʻchirish"
+ ],
+ "Не удалось загрузить кассу.": [
+  "Could not load the cash desk.",
+  "Kassani yuklab boʻlmadi."
+ ],
+ "Остаток за выбранный период": [
+  "Balance for the selected period",
+  "Tanlangan davr qoldigʻi"
+ ],
+ "Всего операций: {0}": [
+  "Operations in total: {0}",
+  "Jami amallar: {0}"
+ ],
+ "Не удалось сохранить расход.": [
+  "Could not save the expense.",
+  "Xarajatni saqlab boʻlmadi."
+ ],
+ "Удалить расход? Сумма вернётся в общую кассу.": [
+  "Delete the expense? The amount will return to the common cash desk.",
+  "Xarajat oʻchirilsinmi? Summa umumiy kassaga qaytadi."
+ ],
+ "Не удалось удалить расход.": [
+  "Could not delete the expense.",
+  "Xarajatni oʻchirib boʻlmadi."
+ ],
+ "Зарплаты сотрудников · Major Motors": [
+  "Employee salaries · Major Motors",
+  "Xodimlar oyligi · Major Motors"
+ ],
+ "← Кабинет бухгалтера": [
+  "← Accountant office",
+  "← Buxgalter kabineti"
+ ],
+ "＋ Сотрудник": [
+  "＋ Employee",
+  "＋ Xodim"
+ ],
+ "Касса общая с сертификатами: сертификаты увеличивают остаток, расходы клиентов, зарплаты и авансы уменьшают его.": [
+  "The cash desk is shared with certificates: certificates increase the balance; customer expenses, salaries and advances reduce it.",
+  "Kassa sertifikatlar bilan umumiy: sertifikatlar qoldiqni oshiradi, mijozlar xarajatlari, oylik va avanslar kamaytiradi."
+ ],
+ "Остаток в кассе": [
+  "Cash desk balance",
+  "Kassadagi qoldiq"
+ ],
+ "Выдано зарплат за месяц": [
+  "Salaries paid this month",
+  "Oy davomida berilgan oyliklar"
+ ],
+ "Выдано авансов за месяц": [
+  "Advances paid this month",
+  "Oy davomida berilgan avanslar"
+ ],
+ "Всего выдано за месяц": [
+  "Total paid this month",
+  "Oy davomida jami berilgan"
+ ],
+ "Поиск по сотруднику или примечанию": [
+  "Search by employee or note",
+  "Xodim yoki eslatma boʻyicha qidirish"
+ ],
+ "Месяц": [
+  "Month",
+  "Oy"
+ ],
+ "Загрузка сотрудников…": [
+  "Loading employees…",
+  "Xodimlar yuklanmoqda…"
+ ],
+ "История выплат": [
+  "Payout history",
+  "Toʻlovlar tarixi"
+ ],
+ "Загрузка истории…": [
+  "Loading history…",
+  "Tarix yuklanmoqda…"
+ ],
+ "Страницы выплат": [
+  "Payout pages",
+  "Toʻlovlar sahifalari"
+ ],
+ "Месячная зарплата, сум": [
+  "Monthly salary, sum",
+  "Oylik maosh, soʻm"
+ ],
+ "День выплаты": [
+  "Payday",
+  "Toʻlov kuni"
+ ],
+ "Например, 5": [
+  "For example, 5",
+  "Masalan, 5"
+ ],
+ "Вид выплаты": [
+  "Payout kind",
+  "Toʻlov turi"
+ ],
+ "Сохранить выплату": [
+  "Save payout",
+  "Toʻlovni saqlash"
+ ],
+ "Сессия завершилась. Войдите в кабинет бухгалтера заново.": [
+  "The session has ended. Sign in to the accountant office again.",
+  "Sessiya tugadi. Buxgalter kabinetiga qaytadan kiring."
+ ],
+ "Сервер вернул HTML вместо данных. Проверьте, что на сервере применены миграции: python manage.py migrate.": [
+  "The server returned HTML instead of data. Check that migrations are applied on the server: python manage.py migrate.",
+  "Server maʼlumot oʻrniga HTML qaytardi. Serverda migratsiyalar qoʻllanganini tekshiring: python manage.py migrate."
+ ],
+ "{0} сотрудников": [
+  "{0} employees",
+  "{0} xodim"
+ ],
+ "Сотрудники не найдены.": [
+  "No employees found.",
+  "Xodimlar topilmadi."
+ ],
+ "Должность не указана": [
+  "Position not specified",
+  "Lavozim koʻrsatilmagan"
+ ],
+ "· Выплата до {0}-го числа": [
+  "· Payout by day {0}",
+  "· Toʻlov {0}-sanagacha"
+ ],
+ "Переплата": [
+  "Overpayment",
+  "Ortiqcha toʻlov"
+ ],
+ "Остаток зарплаты": [
+  "Salary left to pay",
+  "Oylik qoldigʻi"
+ ],
+ "Баллы за месяц": [
+  "Points for the month",
+  "Oy davomidagi ballar"
+ ],
+ "Баллы за месяц: {0}": [
+  "Points for the month: {0}",
+  "Oy davomidagi ballar: {0}"
+ ],
+ "Зарплата за месяц": [
+  "Salary for the month",
+  "Oy uchun oylik"
+ ],
+ "Выдано зарплатой": [
+  "Paid as salary",
+  "Oylik sifatida berilgan"
+ ],
+ "Авансы": [
+  "Advances",
+  "Avanslar"
+ ],
+ "＋ Зарплата": [
+  "＋ Salary",
+  "＋ Oylik"
+ ],
+ "＋ Аванс": [
+  "＋ Advance",
+  "＋ Avans"
+ ],
+ "За этот месяц выплат пока нет.": [
+  "No payouts this month yet.",
+  "Bu oyda hali toʻlovlar yoʻq."
+ ],
+ "Изменить выплату": [
+  "Edit payout",
+  "Toʻlovni oʻzgartirish"
+ ],
+ "Удалить выплату": [
+  "Delete payout",
+  "Toʻlovni oʻchirish"
+ ],
+ "Не удалось загрузить зарплаты.": [
+  "Could not load salaries.",
+  "Oyliklarni yuklab boʻlmadi."
+ ],
+ "{0} выплат": [
+  "{0} payouts",
+  "{0} toʻlov"
+ ],
+ "Не удалось сохранить данные.": [
+  "Could not save the data.",
+  "Maʼlumotlarni saqlab boʻlmadi."
+ ],
+ "Новый сотрудник": [
+  "New employee",
+  "Yangi xodim"
+ ],
+ "Выдать аванс": [
+  "Pay an advance",
+  "Avans berish"
+ ],
+ "Выдать зарплату": [
+  "Pay a salary",
+  "Oylik berish"
+ ],
+ "Удалить выплату? Сумма вернётся в кассу.": [
+  "Delete the payout? The amount will return to the cash desk.",
+  "Toʻlov oʻchirilsinmi? Summa kassaga qaytadi."
+ ],
+ "Не удалось удалить выплату.": [
+  "Could not delete the payout.",
+  "Toʻlovni oʻchirib boʻlmadi."
+ ],
+ "Major Motors CRM · Общий список": [
+  "Major Motors CRM · Full list",
+  "Major Motors CRM · Umumiy roʻyxat"
+ ],
+ "Полный каталог автомобилей, статусов и клиентов. Отсюда можно вернуть авто в автосалон.": [
+  "Full catalogue of cars, statuses and customers. From here a car can be returned to the showroom.",
+  "Avtomobillar, holatlar va mijozlarning toʻliq katalogi. Bu yerdan avtoni avtosalonga qaytarish mumkin."
+ ],
+ "Фото авто": [
+  "Car photo",
+  "Avto fotosi"
+ ],
+ "Статусы продаж": [
+  "Sale statuses",
+  "Savdo holatlari"
+ ],
+ "Добавление автомобиля": [
+  "Adding a car",
+  "Avtomobil qoʻshish"
+ ],
+ "Форма скрыта по умолчанию — откройте её, когда нужно внести новый автомобиль.": [
+  "The form is hidden by default — open it when you need to add a new car.",
+  "Forma odatda yashirin — yangi avtomobil kiritish kerak boʻlganda oching."
+ ],
+ "+ Добавить автомобиль": [
+  "+ Add car",
+  "+ Avtomobil qoʻshish"
+ ],
+ "Новый автомобиль": [
+  "New car",
+  "Yangi avtomobil"
+ ],
+ "Заполните основные параметры авто, чтобы оно появилось в списке.": [
+  "Fill in the main details of the car so that it appears in the list.",
+  "Avto roʻyxatda paydo boʻlishi uchun asosiy parametrlarini toʻldiring."
+ ],
+ "Обязательные поля отмечены": [
+  "Required fields are marked",
+  "Majburiy maydonlar belgilangan"
+ ],
+ "Модель": [
+  "Model",
+  "Model"
+ ],
+ "Описание": [
+  "Description",
+  "Tavsif"
+ ],
+ "Например: полный сервис, один владелец, расширенная гарантия.": [
+  "For example: full service history, one owner, extended warranty.",
+  "Masalan: toʻliq servis, bitta egasi, kengaytirilgan kafolat."
+ ],
+ "Характеристики и цены": [
+  "Specifications and prices",
+  "Xususiyatlar va narxlar"
+ ],
+ "Стоимость, двигатель, состояние": [
+  "Price, engine, condition",
+  "Narx, dvigatel, holat"
+ ],
+ "Тип кузова": [
+  "Body type",
+  "Kuzov turi"
+ ],
+ "Укажите сумму в сумах.": [
+  "Enter the amount in sums.",
+  "Summani soʻmda kiriting."
+ ],
+ "Количество посадочных мест": [
+  "Number of seats",
+  "Oʻrindiqlar soni"
+ ],
+ "Например: 5": [
+  "For example: 5",
+  "Masalan: 5"
+ ],
+ "Тип двигателя": [
+  "Engine type",
+  "Dvigatel turi"
+ ],
+ "Электро": [
+  "Electric",
+  "Elektro"
+ ],
+ "Атмосферный": [
+  "Naturally aspirated",
+  "Atmosferali"
+ ],
+ "Турбина": [
+  "Turbo",
+  "Turbina"
+ ],
+ "Гибрид": [
+  "Hybrid",
+  "Gibrid"
+ ],
+ "Можно выбрать несколько вариантов.": [
+  "You can choose several options.",
+  "Bir nechta variantni tanlash mumkin."
+ ],
+ "Объём двигателя (см3)": [
+  "Engine volume (cc)",
+  "Dvigatel hajmi (sm3)"
+ ],
+ "Мощность (л.с.)": [
+  "Power (hp)",
+  "Quvvat (o.k.)"
+ ],
+ "Коробка передач": [
+  "Gearbox",
+  "Uzatmalar qutisi"
+ ],
+ "Автомат": [
+  "Automatic",
+  "Avtomat"
+ ],
+ "Механика": [
+  "Manual",
+  "Mexanika"
+ ],
+ "Робот": [
+  "Robotic",
+  "Robot"
+ ],
+ "Вариатор": [
+  "CVT",
+  "Variator"
+ ],
+ "Расход топлива (л/100км)": [
+  "Fuel consumption (l/100 km)",
+  "Yoqilgʻi sarfi (l/100 km)"
+ ],
+ "Запас хода, км (электро/общий)": [
+  "Range, km (electric/total)",
+  "Yurish zaxirasi, km (elektro/umumiy)"
+ ],
+ "Например, 50/1000": [
+  "For example, 50/1000",
+  "Masalan, 50/1000"
+ ],
+ "Состояние": [
+  "Condition",
+  "Holati"
+ ],
+ "Новая": [
+  "New",
+  "Yangi"
+ ],
+ "С пробегом": [
+  "Used",
+  "Yurgan"
+ ],
+ "Пробег (км)": [
+  "Mileage (km)",
+  "Yurgan masofasi (km)"
+ ],
+ "Например: 45000": [
+  "For example: 45000",
+  "Masalan: 45000"
+ ],
+ "Страна производства": [
+  "Country of manufacture",
+  "Ishlab chiqarilgan mamlakat"
+ ],
+ "Полная масса (кг)": [
+  "Gross weight (kg)",
+  "Toʻliq massa (kg)"
+ ],
+ "(можно несколько — какие есть в наличии)": [
+  "(several allowed — the ones in stock)",
+  "(bir nechta mumkin — mavjudlari)"
+ ],
+ "(можно несколько)": [
+  "(several allowed)",
+  "(bir nechta mumkin)"
+ ],
+ "Бронь": [
+  "Reserved",
+  "Bron"
+ ],
+ "Неактивный": [
+  "Inactive",
+  "Nofaol"
+ ],
+ "Фото (несколько)": [
+  "Photos (several)",
+  "Fotolar (bir nechta)"
+ ],
+ "Добавить в автосалон": [
+  "Add to showroom",
+  "Avtosalonga qoʻshish"
+ ],
+ "Добавить VIN к существующему авто": [
+  "Add a VIN to an existing car",
+  "Mavjud avtoga VIN qoʻshish"
+ ],
+ "Выберите автомобиль из списка и внесите уникальные данные (VIN, двигатель, цвет).": [
+  "Choose a car from the list and enter its unique data (VIN, engine, colour).",
+  "Roʻyxatdan avtomobilni tanlang va noyob maʼlumotlarini kiriting (VIN, dvigatel, rang)."
+ ],
+ "VIN / Двигатель": [
+  "VIN / Engine",
+  "VIN / Dvigatel"
+ ],
+ "Выберите автомобиль": [
+  "Choose a car",
+  "Avtomobilni tanlang"
+ ],
+ "Введите VIN": [
+  "Enter the VIN",
+  "VIN kiriting"
+ ],
+ "Номер двигателя": [
+  "Engine number",
+  "Dvigatel raqami"
+ ],
+ "Введите номер двигателя": [
+  "Enter the engine number",
+  "Dvigatel raqamini kiriting"
+ ],
+ "Цвет": [
+  "Colour",
+  "Rang"
+ ],
+ "Например: белый": [
+  "For example: white",
+  "Masalan: oq"
+ ],
+ "Год выпуска": [
+  "Year of manufacture",
+  "Ishlab chiqarilgan yil"
+ ],
+ "Например: 2023": [
+  "For example: 2023",
+  "Masalan: 2023"
+ ],
+ "Добавить VIN": [
+  "Add VIN",
+  "VIN qoʻshish"
+ ],
+ "Поиск по авто": [
+  "Car search",
+  "Avto qidirish"
+ ],
+ "Марка, модель, VIN или описание": [
+  "Make, model, VIN or description",
+  "Marka, model, VIN yoki tavsif"
+ ],
+ "Фильтр по модели": [
+  "Filter by model",
+  "Model boʻyicha filtr"
+ ],
+ "Все модели": [
+  "All models",
+  "Barcha modellar"
+ ],
+ "Статусы": [
+  "Statuses",
+  "Holatlar"
+ ],
+ "Активные (в продаже/бронь)": [
+  "Active (on sale/reserved)",
+  "Faol (sotuvda/bron)"
+ ],
+ "Проданные": [
+  "Sold",
+  "Sotilgan"
+ ],
+ "Неактивные": [
+  "Inactive",
+  "Nofaol"
+ ],
+ "По умолчанию": [
+  "Default",
+  "Odatiy"
+ ],
+ "Модель A → Z": [
+  "Model A → Z",
+  "Model A → Z"
+ ],
+ "Модель Z → A": [
+  "Model Z → A",
+  "Model Z → A"
+ ],
+ "По умолчанию проданные автомобили размещаются внизу списка.": [
+  "By default, sold cars are placed at the bottom of the list.",
+  "Odatda sotilgan avtomobillar roʻyxat oxirida turadi."
+ ],
+ "Автомобили в общем списке": [
+  "Cars in the full list",
+  "Umumiy roʻyxatdagi avtomobillar"
+ ],
+ "Кузов:": [
+  "Body:",
+  "Kuzov:"
+ ],
+ "Цвет:": [
+  "Colour:",
+  "Rang:"
+ ],
+ "VIN в наличии:": [
+  "VINs in stock:",
+  "Mavjud VINlar:"
+ ],
+ "В наличии:": [
+  "In stock:",
+  "Mavjud:"
+ ],
+ "{0} шт": [
+  "{0} pcs",
+  "{0} ta"
+ ],
+ "Модельный год:": [
+  "Model year:",
+  "Model yili:"
+ ],
+ "Двигатель:": [
+  "Engine:",
+  "Dvigatel:"
+ ],
+ ", {0} см3": [
+  ", {0} cc",
+  ", {0} sm3"
+ ],
+ "{0} см3": [
+  "{0} cc",
+  "{0} sm3"
+ ],
+ "Мощность:": [
+  "Power:",
+  "Quvvat:"
+ ],
+ "{0} л.с.": [
+  "{0} hp",
+  "{0} o.k."
+ ],
+ "КПП:": [
+  "Gearbox:",
+  "Uzatmalar qutisi:"
+ ],
+ "Расход:": [
+  "Consumption:",
+  "Sarf:"
+ ],
+ "{0} л/100км": [
+  "{0} l/100 km",
+  "{0} l/100 km"
+ ],
+ "Запас хода:": [
+  "Range:",
+  "Yurish zaxirasi:"
+ ],
+ "{0} км": [
+  "{0} km",
+  "{0} km"
+ ],
+ "Страна:": [
+  "Country:",
+  "Mamlakat:"
+ ],
+ "Посадочные места:": [
+  "Seats:",
+  "Oʻrindiqlar:"
+ ],
+ "Пробег:": [
+  "Mileage:",
+  "Yurgan masofasi:"
+ ],
+ "Полная масса:": [
+  "Gross weight:",
+  "Toʻliq massa:"
+ ],
+ "{0} кг": [
+  "{0} kg",
+  "{0} kg"
+ ],
+ "Фото:": [
+  "Photo:",
+  "Foto:"
+ ],
+ "Добавленные VIN для авто": [
+  "VINs added to the car",
+  "Avtoga qoʻshilgan VINlar"
+ ],
+ "Можно редактировать или удалить": [
+  "Can be edited or deleted",
+  "Tahrirlash yoki oʻchirish mumkin"
+ ],
+ "Двигатель: {0} · Цвет: {1} · Год: {2} · Пробег: {3} км": [
+  "Engine: {0} · Colour: {1} · Year: {2} · Mileage: {3} km",
+  "Dvigatel: {0} · Rang: {1} · Yil: {2} · Yurgani: {3} km"
+ ],
+ "Редактировать VIN": [
+  "Edit VIN",
+  "VINni tahrirlash"
+ ],
+ "Удалить данные по VIN?": [
+  "Delete the VIN data?",
+  "VIN maʼlumotlari oʻchirilsinmi?"
+ ],
+ "Сохранить изменения": [
+  "Save changes",
+  "Oʻzgarishlarni saqlash"
+ ],
+ "Покупатель:": [
+  "Buyer:",
+  "Xaridor:"
+ ],
+ "Паспорт:": [
+  "Passport:",
+  "Pasport:"
+ ],
+ "Сумма сделки:": [
+  "Deal amount:",
+  "Bitim summasi:"
+ ],
+ "Вернуть в автосалон": [
+  "Return to showroom",
+  "Avtosalonga qaytarish"
+ ],
+ "Редактировать данные": [
+  "Edit data",
+  "Maʼlumotlarni tahrirlash"
+ ],
+ "Удалить автомобиль из общего списка?": [
+  "Delete the car from the full list?",
+  "Avtomobil umumiy roʻyxatdan oʻchirilsinmi?"
+ ],
+ "VIN code (номер кузова)": [
+  "VIN code (body number)",
+  "VIN code (kuzov raqami)"
+ ],
+ "Модельный год": [
+  "Model year",
+  "Model yili"
+ ],
+ "Цвет (для документов)": [
+  "Colour (for documents)",
+  "Rang (hujjatlar uchun)"
+ ],
+ "Цвет кузова в наличии": [
+  "Body colours in stock",
+  "Mavjud kuzov ranglari"
+ ],
+ "Цвет салона в наличии": [
+  "Interior colours in stock",
+  "Mavjud salon ranglari"
+ ],
+ "Текущие фото": [
+  "Current photos",
+  "Joriy fotolar"
+ ],
+ "Отметьте, какие нужно удалить": [
+  "Mark the ones to delete",
+  "Oʻchirish keraklarini belgilang"
+ ],
+ "Добавить фото": [
+  "Add photos",
+  "Foto qoʻshish"
+ ],
+ "Нет автомобилей по выбранным фильтрам.": [
+  "No cars match the chosen filters.",
+  "Tanlangan filtrlar boʻyicha avtomobillar yoʻq."
+ ],
+ "Выберите цвет кузова — без него машина не может быть в продаже": [
+  "Choose a body colour — without it the car cannot be on sale",
+  "Kuzov rangini tanlang — usiz mashina sotuvda boʻla olmaydi"
+ ],
+ "Выберите цвет салона — он обязателен вместе с цветом кузова": [
+  "Choose an interior colour — it is required together with the body colour",
+  "Salon rangini tanlang — u kuzov rangi bilan birga majburiy"
+ ],
+ "● Цвета указаны — машина может быть в продаже.": [
+  "● Colours are set — the car can be on sale.",
+  "● Ranglar koʻrsatilgan — mashina sotuvda boʻlishi mumkin."
+ ],
+ "● Пока не выбраны цвет кузова и цвет салона, машина будет": [
+  "● Until the body colour and interior colour are chosen, the car will be",
+  "● Kuzov va salon rangi tanlanmaguncha, mashina shunday boʻladi:"
+ ],
+ "неактивной": [
+  "inactive",
+  "nofaol"
+ ],
+ "Скрыть форму": [
+  "Hide form",
+  "Formani yashirish"
+ ],
+ "Major Motors CRM · Автосалон": [
+  "Major Motors CRM · Showroom",
+  "Major Motors CRM · Avtosalon"
+ ],
+ "Квитанция о покупке автомобиля № {0}": [
+  "Car purchase receipt No. {0}",
+  "Avtomobil xaridi kvitansiyasi № {0}"
+ ],
+ "Тел: +998 (00) 000-00-00": [
+  "Tel: +998 (00) 000-00-00",
+  "Tel: +998 (00) 000-00-00"
+ ],
+ "Адрес: ул. Демонстрационная, 10": [
+  "Address: 10 Demonstratsionnaya St.",
+  "Manzil: Demonstratsionnaya koʻchasi, 10"
+ ],
+ "ИНН: 000000000 • Банк: Major Bank • Р/с: 0000 0000 0000 0000": [
+  "TIN: 000000000 • Bank: Major Bank • Account: 0000 0000 0000 0000",
+  "STIR: 000000000 • Bank: Major Bank • H/r: 0000 0000 0000 0000"
+ ],
+ "КВИТАНЦИЯ / ЧЕК": [
+  "RECEIPT",
+  "KVITANSIYA / CHEK"
+ ],
+ "Номер документа": [
+  "Document number",
+  "Hujjat raqami"
+ ],
+ "Номер заказа": [
+  "Order number",
+  "Buyurtma raqami"
+ ],
+ "Способ оплаты": [
+  "Payment method",
+  "Toʻlov usuli"
+ ],
+ "Кассир": [
+  "Cashier",
+  "Kassir"
+ ],
+ "Покупатель": [
+  "Buyer",
+  "Xaridor"
+ ],
+ "ФИО:": [
+  "Full name:",
+  "F.I.Sh.:"
+ ],
+ "Адрес:": [
+  "Address:",
+  "Manzil:"
+ ],
+ "Комментарий:": [
+  "Comment:",
+  "Izoh:"
+ ],
+ "Информация о доставке": [
+  "Delivery information",
+  "Yetkazib berish maʼlumoti"
+ ],
+ "Способ:": [
+  "Method:",
+  "Usul:"
+ ],
+ "Самовывоз": [
+  "Self pickup",
+  "Oʻzi olib ketish"
+ ],
+ "Окно:": [
+  "Time slot:",
+  "Vaqt oraligʻi:"
+ ],
+ "По договоренности": [
+  "By agreement",
+  "Kelishuv boʻyicha"
+ ],
+ "Стоимость:": [
+  "Cost:",
+  "Narxi:"
+ ],
+ "Трек/номер:": [
+  "Track/number:",
+  "Trek/raqam:"
+ ],
+ "Получатель:": [
+  "Recipient:",
+  "Qabul qiluvchi:"
+ ],
+ "Автомобиль / услуги": [
+  "Car / services",
+  "Avtomobil / xizmatlar"
+ ],
+ "Наименование": [
+  "Item",
+  "Nomi"
+ ],
+ "· Пробег {0} км": [
+  "· Mileage {0} km",
+  "· Yurgani {0} km"
+ ],
+ "Дополнительная опция": [
+  "Additional option",
+  "Qoʻshimcha opsiya"
+ ],
+ "Условия:": [
+  "Terms:",
+  "Shartlar:"
+ ],
+ "Автомобиль передан покупателю после оплаты.": [
+  "The car was handed over to the buyer after payment.",
+  "Avtomobil toʻlovdan soʻng xaridorga topshirildi."
+ ],
+ "Гарантия:": [
+  "Warranty:",
+  "Kafolat:"
+ ],
+ "Согласно условиям дилера и законодательства.": [
+  "According to the dealer terms and the law.",
+  "Diler shartlari va qonunchilikka muvofiq."
+ ],
+ "Примечание:": [
+  "Note:",
+  "Eslatma:"
+ ],
+ "Данный документ является подтверждением покупки автомобиля.": [
+  "This document confirms the purchase of the car.",
+  "Ushbu hujjat avtomobil xaridini tasdiqlaydi."
+ ],
+ "Подытог": [
+  "Subtotal",
+  "Oraliq jami"
+ ],
+ "Скидка": [
+  "Discount",
+  "Chegirma"
+ ],
+ "Доставка": [
+  "Delivery",
+  "Yetkazib berish"
+ ],
+ "Налог (если есть)": [
+  "Tax (if any)",
+  "Soliq (boʻlsa)"
+ ],
+ "ИТОГО К ОПЛАТЕ": [
+  "TOTAL TO PAY",
+  "JAMI TOʻLOVGA"
+ ],
+ "Подпись продавца": [
+  "Seller signature",
+  "Sotuvchi imzosi"
+ ],
+ "Подпись покупателя": [
+  "Buyer signature",
+  "Xaridor imzosi"
+ ],
+ "Служба поддержки: +998 (00) 000-00-00 • majormotors.uz": [
+  "Support: +998 (00) 000-00-00 • majormotors.uz",
+  "Qoʻllab-quvvatlash: +998 (00) 000-00-00 • majormotors.uz"
+ ],
+ "Стр. 1 / 1": [
+  "Page 1 / 1",
+  "1 / 1-bet"
+ ],
+ "Печать": [
+  "Print",
+  "Chop etish"
+ ],
+ "Кредитный калькулятор": [
+  "Loan calculator",
+  "Kredit kalkulyatori"
+ ],
+ "Поиск автомобиля": [
+  "Car search",
+  "Avtomobil qidirish"
+ ],
+ "Наличие": [
+  "Availability",
+  "Mavjudligi"
+ ],
+ "В наличии": [
+  "In stock",
+  "Mavjud"
+ ],
+ "Цена ↑": [
+  "Price ↑",
+  "Narx ↑"
+ ],
+ "Цена ↓": [
+  "Price ↓",
+  "Narx ↓"
+ ],
+ "Результаты": [
+  "Results",
+  "Natijalar"
+ ],
+ "Показывать цены": [
+  "Show prices",
+  "Narxlarni koʻrsatish"
+ ],
+ "Текущая цена": [
+  "Current price",
+  "Joriy narx"
+ ],
+ "Рассрочка": [
+  "Instalments",
+  "Muddatli toʻlov"
+ ],
+ "Фото отсутствует": [
+  "No photo",
+  "Foto yoʻq"
+ ],
+ "Открыть кредитный калькулятор": [
+  "Open the loan calculator",
+  "Kredit kalkulyatorini ochish"
+ ],
+ "Открыть расчёт рассрочки": [
+  "Open the instalment calculation",
+  "Muddatli toʻlov hisobini ochish"
+ ],
+ "Детали брони": [
+  "Reservation details",
+  "Bron tafsilotlari"
+ ],
+ "КПП": [
+  "Gearbox",
+  "Uzatmalar qutisi"
+ ],
+ "Двигатель": [
+  "Engine",
+  "Dvigatel"
+ ],
+ "Посадочные места": [
+  "Seats",
+  "Oʻrindiqlar"
+ ],
+ "Расход": [
+  "Consumption",
+  "Sarf"
+ ],
+ "Запас хода": [
+  "Range",
+  "Yurish zaxirasi"
+ ],
+ "Продать": [
+  "Sell",
+  "Sotish"
+ ],
+ "Подробнее": [
+  "Details",
+  "Batafsil"
+ ],
+ "Кредит": [
+  "Loan",
+  "Kredit"
+ ],
+ "Ничего не найдено. Измените параметры поиска или фильтр.": [
+  "Nothing found. Change the search or the filter.",
+  "Hech narsa topilmadi. Qidiruv yoki filtrni oʻzgartiring."
+ ],
+ "Витрина пустая. Добавьте авто в общем списке и переведите статус в продажу.": [
+  "The showroom is empty. Add a car in the full list and set its status to on sale.",
+  "Vitrina boʻsh. Umumiy roʻyxatda avto qoʻshing va holatini sotuvga oʻtkazing."
+ ],
+ "Номер телефона:": [
+  "Phone number:",
+  "Telefon raqami:"
+ ],
+ "Автомобиль:": [
+  "Car:",
+  "Avtomobil:"
+ ],
+ "Дата печати:": [
+  "Print date:",
+  "Chop etilgan sana:"
+ ],
+ "Параметры кредита": [
+  "Loan parameters",
+  "Kredit parametrlari"
+ ],
+ "Итоги расчета": [
+  "Calculation results",
+  "Hisob natijalari"
+ ],
+ "Стоимость автомобиля": [
+  "Car price",
+  "Avtomobil narxi"
+ ],
+ "Первоначальный взнос": [
+  "Down payment",
+  "Boshlangʻich toʻlov"
+ ],
+ "Годовая ставка": [
+  "Annual rate",
+  "Yillik stavka"
+ ],
+ "Срок кредита": [
+  "Loan term",
+  "Kredit muddati"
+ ],
+ "Сертификат соответствия": [
+  "Certificate of conformity",
+  "Muvofiqlik sertifikati"
+ ],
+ "Сумма кредита": [
+  "Loan amount",
+  "Kredit summasi"
+ ],
+ "Первоначальная сумма": [
+  "Initial amount",
+  "Boshlangʻich summa"
+ ],
+ "Страхование (за весь срок)": [
+  "Insurance (for the whole term)",
+  "Sugʻurta (butun muddat uchun)"
+ ],
+ "Все предварительные расходы": [
+  "All upfront expenses",
+  "Barcha dastlabki xarajatlar"
+ ],
+ "Автомобиль не выбран": [
+  "No car selected",
+  "Avtomobil tanlanmagan"
+ ],
+ "Печать графика": [
+  "Print the schedule",
+  "Grafikni chop etish"
+ ],
+ "Экспорт в Excel": [
+  "Export to Excel",
+  "Excelga eksport"
+ ],
+ "Фамилия Имя": [
+  "Last name, first name",
+  "Familiya Ism"
+ ],
+ "Например, Иванов Иван": [
+  "For example, Ivanov Ivan",
+  "Masalan, Ivanov Ivan"
+ ],
+ "Например, 250000000": [
+  "For example, 250000000",
+  "Masalan, 250000000"
+ ],
+ "В процентах": [
+  "As a percentage",
+  "Foizda"
+ ],
+ "В сумме": [
+  "As an amount",
+  "Summada"
+ ],
+ "Например, 20": [
+  "For example, 20",
+  "Masalan, 20"
+ ],
+ "Введите процент от стоимости автомобиля.": [
+  "Enter a percentage of the car price.",
+  "Avtomobil narxidan foizni kiriting."
+ ],
+ "Дата выдачи кредита": [
+  "Loan issue date",
+  "Kredit berilgan sana"
+ ],
+ "Дата первого платежа": [
+  "First payment date",
+  "Birinchi toʻlov sanasi"
+ ],
+ "Проценты рассчитываются по фактическим дням: Actual/365.": [
+  "Interest is calculated by actual days: Actual/365.",
+  "Foizlar haqiqiy kunlar boʻyicha hisoblanadi: Actual/365."
+ ],
+ "Тип графика платежей": [
+  "Payment schedule type",
+  "Toʻlov grafigi turi"
+ ],
+ "Аннуитетный": [
+  "Annuity",
+  "Annuitet"
+ ],
+ "Дифференцированный": [
+  "Differentiated",
+  "Differensial"
+ ],
+ "Выберите, какие столбцы показывать в таблице и при печати графика.": [
+  "Choose which columns to show in the table and in the printed schedule.",
+  "Jadvalda va grafikni chop etishda qaysi ustunlarni koʻrsatishni tanlang."
+ ],
+ "Первоначальный взнос без страхования и сертификата": [
+  "Down payment without insurance and certificate",
+  "Sugʻurta va sertifikatsiz boshlangʻich toʻlov"
+ ],
+ "Показывать столбец «Проценты»": [
+  "Show the “Interest” column",
+  "«Foizlar» ustunini koʻrsatish"
+ ],
+ "Показывать столбец «Основной долг»": [
+  "Show the “Principal” column",
+  "«Asosiy qarz» ustunini koʻrsatish"
+ ],
+ "Показывать столбец «Остаток»": [
+  "Show the “Balance” column",
+  "«Qoldiq» ustunini koʻrsatish"
+ ],
+ "Показывать сертификат соответствия при печати": [
+  "Show the certificate of conformity in print",
+  "Chop etishda muvofiqlik sertifikatini koʻrsatish"
+ ],
+ "Годовая процентная ставка": [
+  "Annual interest rate",
+  "Yillik foiz stavkasi"
+ ],
+ "Например, 24": [
+  "For example, 24",
+  "Masalan, 24"
+ ],
+ "Ставку можно изменить вручную.": [
+  "The rate can be changed by hand.",
+  "Stavkani qoʻlda oʻzgartirish mumkin."
+ ],
+ "Срок кредита (в месяцах)": [
+  "Loan term (months)",
+  "Kredit muddati (oylarda)"
+ ],
+ "Например, 36": [
+  "For example, 36",
+  "Masalan, 36"
+ ],
+ "Максимальный срок — 60 месяцев.": [
+  "The maximum term is 60 months.",
+  "Maksimal muddat — 60 oy."
+ ],
+ "Например, 1500000": [
+  "For example, 1500000",
+  "Masalan, 1500000"
+ ],
+ "Ежемесячный платеж": [
+  "Monthly payment",
+  "Oylik toʻlov"
+ ],
+ "Переплата по кредиту": [
+  "Loan overpayment",
+  "Kredit boʻyicha ortiqcha toʻlov"
+ ],
+ "График платежей": [
+  "Payment schedule",
+  "Toʻlovlar grafigi"
+ ],
+ "Дата платежа": [
+  "Payment date",
+  "Toʻlov sanasi"
+ ],
+ "Платеж": [
+  "Payment",
+  "Toʻlov"
+ ],
+ "Проценты": [
+  "Interest",
+  "Foizlar"
+ ],
+ "Основной долг": [
+  "Principal",
+  "Asosiy qarz"
+ ],
+ "Остаток": [
+  "Balance",
+  "Qoldiq"
+ ],
+ "Заполните параметры кредита для расчета графика.": [
+  "Fill in the loan parameters to calculate the schedule.",
+  "Grafikni hisoblash uchun kredit parametrlarini toʻldiring."
+ ],
+ "Данные доверенности": [
+  "Power of attorney data",
+  "Ishonchnoma maʼlumotlari"
+ ],
+ "ФИО директора": [
+  "Director full name",
+  "Direktor F.I.Sh."
+ ],
+ "Например, Fayzullayeva Yekaterina Nikolayevna": [
+  "For example, Fayzullayeva Yekaterina Nikolayevna",
+  "Masalan, Fayzullayeva Yekaterina Nikolayevna"
+ ],
+ "Логотип и печать": [
+  "Logo and stamp",
+  "Logotip va muhr"
+ ],
+ "Загрузить фото логотипа": [
+  "Upload a logo image",
+  "Logotip rasmini yuklash"
+ ],
+ "Файл будет показан только в предпросмотре.": [
+  "The file is shown only in the preview.",
+  "Fayl faqat oldindan koʻrishda koʻrsatiladi."
+ ],
+ "Показывать изображение логотипа": [
+  "Show the logo image",
+  "Logotip rasmini koʻrsatish"
+ ],
+ "Текст вместо логотипа": [
+  "Text instead of the logo",
+  "Logotip oʻrniga matn"
+ ],
+ "Например, OOO «MAJOR MOTORS SAM»": [
+  "For example, OOO «MAJOR MOTORS SAM»",
+  "Masalan, OOO «MAJOR MOTORS SAM»"
+ ],
+ "Оформление текста логотипа": [
+  "Logo text style",
+  "Logotip matni uslubi"
+ ],
+ "Жирный": [
+  "Bold",
+  "Qalin"
+ ],
+ "Курсив": [
+  "Italic",
+  "Kursiv"
+ ],
+ "Подчеркнутый": [
+  "Underlined",
+  "Tagi chizilgan"
+ ],
+ "Ширина логотипа": [
+  "Logo width",
+  "Logotip kengligi"
+ ],
+ "Размер шрифта логотипа": [
+  "Logo font size",
+  "Logotip shrifti oʻlchami"
+ ],
+ "Выравнивание логотипа": [
+  "Logo alignment",
+  "Logotip joylashuvi"
+ ],
+ "Слева": [
+  "Left",
+  "Chapda"
+ ],
+ "По центру": [
+  "Centre",
+  "Markazda"
+ ],
+ "Справа": [
+  "Right",
+  "Oʻngda"
+ ],
+ "Отступ сверху": [
+  "Top margin",
+  "Yuqoridan oraliq"
+ ],
+ "Отступ снизу": [
+  "Bottom margin",
+  "Pastdan oraliq"
+ ],
+ "Загрузить фото печати/подписи": [
+  "Upload a stamp/signature image",
+  "Muhr/imzo rasmini yuklash"
+ ],
+ "Показывать изображение печати/подписи": [
+  "Show the stamp/signature image",
+  "Muhr/imzo rasmini koʻrsatish"
+ ],
+ "Текст вместо печати/подписи": [
+  "Text instead of the stamp/signature",
+  "Muhr/imzo oʻrniga matn"
+ ],
+ "Например, Директор&#10;OOO «MAJOR MOTORS SAM»": null,
+ "Директор OOO «MAJOR MOTORS SAM»": null,
+ "Ширина печати/подписи": [
+  "Stamp/signature width",
+  "Muhr/imzo kengligi"
+ ],
+ "Размер шрифта текста печати": [
+  "Stamp text font size",
+  "Muhr matni shrifti oʻlchami"
+ ],
+ "Расположение блока подписи": [
+  "Signature block position",
+  "Imzo bloki joylashuvi"
+ ],
+ "По краям": [
+  "Along the edges",
+  "Chetlar boʻylab"
+ ],
+ "Выравнивание текста": [
+  "Text alignment",
+  "Matnni tekislash"
+ ],
+ "Для размеров используйте любые CSS-единицы (например, mm, px, %, em).": [
+  "Any CSS units can be used for sizes (for example, mm, px, %, em).",
+  "Oʻlchamlar uchun istalgan CSS birliklarini ishlating (masalan, mm, px, %, em)."
+ ],
+ "Адрес в доверенности": [
+  "Address in the power of attorney",
+  "Ishonchnomadagi manzil"
+ ],
+ "Текст адреса": [
+  "Address text",
+  "Manzil matni"
+ ],
+ "Введите текст адреса": [
+  "Enter the address text",
+  "Manzil matnini kiriting"
+ ],
+ "Оставьте пустым, чтобы использовать стандартный адрес.": [
+  "Leave empty to use the standard address.",
+  "Standart manzildan foydalanish uchun boʻsh qoldiring."
+ ],
+ "Город в шапке доверенности": [
+  "City in the power of attorney header",
+  "Ishonchnoma sarlavhasidagi shahar"
+ ],
+ "По умолчанию — г. Самарканд.": [
+  "Samarkand by default.",
+  "Odatda — Samarqand sh."
+ ],
+ "Размер шрифта адреса": [
+  "Address font size",
+  "Manzil shrifti oʻlchami"
+ ],
+ "Оформление текста адреса": [
+  "Address text style",
+  "Manzil matni uslubi"
+ ],
+ "Полный текст абзаца про автомобиль": [
+  "Full text of the paragraph about the car",
+  "Avtomobil haqidagi xatboshining toʻliq matni"
+ ],
+ "Если заполнить, этот текст полностью заменит абзац про автомобиль.": [
+  "If filled in, this text completely replaces the paragraph about the car.",
+  "Toʻldirilsa, bu matn avtomobil haqidagi xatboshini toʻliq almashtiradi."
+ ],
+ "Заполните, если хотите вставить собственный текст целиком. Имя машины и марка заполнятся автоматически.": [
+  "Fill in to insert your own full text. The car name and make are filled in automatically.",
+  "Oʻz matningizni toʻliq qoʻymoqchi boʻlsangiz, toʻldiring. Mashina nomi va markasi avtomatik toʻldiriladi."
+ ],
+ "Имя машины": [
+  "Car name",
+  "Mashina nomi"
+ ],
+ "Например, Chevrolet Onix": [
+  "For example, Chevrolet Onix",
+  "Masalan, Chevrolet Onix"
+ ],
+ "Марка автомобиля": [
+  "Car make",
+  "Avtomobil markasi"
+ ],
+ "ДВС": null,
+ "новый": null,
+ "Номер кузова": [
+  "Body number",
+  "Kuzov raqami"
+ ],
+ "Например, ABC1234567": [
+  "For example, ABC1234567",
+  "Masalan, ABC1234567"
+ ],
+ "Например, ENG987654": [
+  "For example, ENG987654",
+  "Masalan, ENG987654"
+ ],
+ "Бензин": [
+  "Petrol",
+  "Benzin"
+ ],
+ "Цвет машины": [
+  "Car colour",
+  "Mashina rangi"
+ ],
+ "Белый": [
+  "White",
+  "Oq"
+ ],
+ "Состоит из": [
+  "Consists of",
+  "Nimalardan iborat"
+ ],
+ "SKD части и компоненты автомобиля": null,
+ "Экокласс": [
+  "Eco class",
+  "Ekoklass"
+ ],
+ "Евро 6": [
+  "Euro 6",
+  "Yevro 6"
+ ],
+ "Доверенное лицо (ФИО)": [
+  "Authorised person (full name)",
+  "Ishonchli shaxs (F.I.Sh.)"
+ ],
+ "Например, Петров Петр Петрович": [
+  "For example, Petrov Petr Petrovich",
+  "Masalan, Petrov Petr Petrovich"
+ ],
+ "Паспорт серия и номер": [
+  "Passport series and number",
+  "Pasport seriyasi va raqami"
+ ],
+ "Дата выдачи": [
+  "Issue date",
+  "Berilgan sana"
+ ],
+ "ОВД г. Самарканд": null,
+ "Добавить доверенное лицо 2": [
+  "Add authorised person 2",
+  "2-ishonchli shaxsni qoʻshish"
+ ],
+ "Доверенное лицо (ФИО) 2": [
+  "Authorised person (full name) 2",
+  "Ishonchli shaxs (F.I.Sh.) 2"
+ ],
+ "Например, Иванов Иван Иванович": [
+  "For example, Ivanov Ivan Ivanovich",
+  "Masalan, Ivanov Ivan Ivanovich"
+ ],
+ "Паспорт серия и номер 2": [
+  "Passport series and number 2",
+  "Pasport seriyasi va raqami 2"
+ ],
+ "Дата выдачи 2": [
+  "Issue date 2",
+  "Berilgan sana 2"
+ ],
+ "Кем выдан 2": [
+  "Issued by 2",
+  "Kim tomonidan berilgan 2"
+ ],
+ "Добавить доверенное лицо 3": [
+  "Add authorised person 3",
+  "3-ishonchli shaxsni qoʻshish"
+ ],
+ "Доверенное лицо (ФИО) 3": [
+  "Authorised person (full name) 3",
+  "Ishonchli shaxs (F.I.Sh.) 3"
+ ],
+ "Например, Сидоров Сидор Сидорович": [
+  "For example, Sidorov Sidor Sidorovich",
+  "Masalan, Sidorov Sidor Sidorovich"
+ ],
+ "Паспорт серия и номер 3": [
+  "Passport series and number 3",
+  "Pasport seriyasi va raqami 3"
+ ],
+ "Дата выдачи 3": [
+  "Issue date 3",
+  "Berilgan sana 3"
+ ],
+ "Кем выдан 3": [
+  "Issued by 3",
+  "Kim tomonidan berilgan 3"
+ ],
+ "Срок доверенности (до)": [
+  "Power of attorney valid until",
+  "Ishonchnoma muddati (gacha)"
+ ],
+ "Адрес: г. Самарканд, ул. Махмуд Кошгари, 49, Р/с: 20208000607293249001 Банк: АКБ «Hamkorbank»": null,
+ "Богишамольский универсальный БХО. ИНН 312 297 479": null,
+ "НА ПРАВО ПОЛЬЗОВАНИЯ И РАСПОРЯЖЕНИЯ ТРАНСПОРТНЫМ СРЕДСТВОМ": null,
+ "г. Самарканд": null,
+ "«__» ______ 20__ г.": null,
+ "000 «MAJOR MOTORS SAM» в лице директора": null,
+ "являясь собственником автомобиля": null,
+ "марки «": null,
+ "Состоит из:": null,
+ "№ кузова:": null,
+ "№ двиг.:": null,
+ "об. дв.": null,
+ "см3,": null,
+ "цвет": null,
+ "г.в.»": null,
+ "настоящим доверяет в лице": null,
+ "— (паспорт серия: —, выдан —)": null,
+ "управлять вышеуказанным транспортным средством, следить за его техническим состоянием, представлять интересы, связанные с временной эксплуатацией автомобиля, производить текущие ремонты и ТО автомашины без права выезда за пределы Республики Узбекистан.": null,
+ "Доверенному запрещается:": null,
+ "быть представителем в органах СБДД ДОБ МВД Республики Узбекистан (снимать/ставить на учет), расписываться в официальных документах по переоформлению автомашины, самостоятельно производить замену номерных агрегатов, получать дубликаты регистрационных документов и знаков, подавать заявления и иные документы, вносить обязательные платежи, заключать иные договора по его очуждению.": null,
+ "Доверенность выдан сроком до": null,
+ "Подпись и печать": null,
+ "Сохраненные доверенности": [
+  "Saved powers of attorney",
+  "Saqlangan ishonchnomalar"
+ ],
+ "Таблица для поиска и повторной печати доверенностей.": [
+  "A table for finding and reprinting powers of attorney.",
+  "Ishonchnomalarni qidirish va qayta chop etish jadvali."
+ ],
+ "Поиск по доверенности": [
+  "Search powers of attorney",
+  "Ishonchnoma boʻyicha qidirish"
+ ],
+ "Введите ФИО доверенного лица, марку или модель": [
+  "Enter the authorised person, make or model",
+  "Ishonchli shaxs F.I.Sh., marka yoki modelni kiriting"
+ ],
+ "Создано с": [
+  "Created from",
+  "Yaratilgan (dan)"
+ ],
+ "Создано по": [
+  "Created to",
+  "Yaratilgan (gacha)"
+ ],
+ "Дата окончания": [
+  "End date",
+  "Tugash sanasi"
+ ],
+ "Марка": [
+  "Make",
+  "Marka"
+ ],
+ "Доверенное лицо 1": [
+  "Authorised person 1",
+  "1-ishonchli shaxs"
+ ],
+ "Доверенное лицо 2": [
+  "Authorised person 2",
+  "2-ishonchli shaxs"
+ ],
+ "Доверенное лицо 3": [
+  "Authorised person 3",
+  "3-ishonchli shaxs"
+ ],
+ "Посмотреть": [
+  "View",
+  "Koʻrish"
+ ],
+ "Сохраненных доверенностей пока нет.": [
+  "No saved powers of attorney yet.",
+  "Hali saqlangan ishonchnomalar yoʻq."
+ ],
+ "Проданные автомобили": [
+  "Sold cars",
+  "Sotilgan avtomobillar"
+ ],
+ "История продаж автосалона с быстрым поиском и фильтрами.": [
+  "Showroom sales history with quick search and filters.",
+  "Tezkor qidiruv va filtrlar bilan avtosalon savdolari tarixi."
+ ],
+ "Поиск по машине или клиенту": [
+  "Search by car or customer",
+  "Mashina yoki mijoz boʻyicha qidirish"
+ ],
+ "Например, Chevrolet или Иванов": [
+  "For example, Chevrolet or Ivanov",
+  "Masalan, Chevrolet yoki Ivanov"
+ ],
+ "Дата продажи (с)": [
+  "Sale date (from)",
+  "Sotuv sanasi (dan)"
+ ],
+ "Дата продажи (по)": [
+  "Sale date (to)",
+  "Sotuv sanasi (gacha)"
+ ],
+ "Тип оплаты": [
+  "Payment type",
+  "Toʻlov turi"
+ ],
+ "Дата продажи": [
+  "Sale date",
+  "Sotuv sanasi"
+ ],
+ "Квитанция": [
+  "Receipt",
+  "Kvitansiya"
+ ],
+ "Проданных автомобилей пока нет.": [
+  "No cars sold yet.",
+  "Hali sotilgan avtomobillar yoʻq."
+ ],
+ "Квитанция о покупке автомобиля №": [
+  "Car purchase receipt No.",
+  "Avtomobil xaridi kvitansiyasi №"
+ ],
+ "Полные данные по сделке": [
+  "Full deal data",
+  "Bitimning toʻliq maʼlumotlari"
+ ],
+ "Клиент, автомобиль и условия финансирования.": [
+  "Customer, car and financing terms.",
+  "Mijoz, avtomobil va moliyalashtirish shartlari."
+ ],
+ "Марка / модель": [
+  "Make / model",
+  "Marka / model"
+ ],
+ "Пробег": [
+  "Mileage",
+  "Yurgan masofasi"
+ ],
+ "Сумма продажи": [
+  "Sale amount",
+  "Sotuv summasi"
+ ],
+ "Сумма в кредит": [
+  "Amount on credit",
+  "Kreditdagi summa"
+ ],
+ "Оформление продажи": [
+  "Sale",
+  "Sotuvni rasmiylashtirish"
+ ],
+ "Выберите клиента и подтвердите данные.": [
+  "Choose a customer and confirm the data.",
+  "Mijozni tanlang va maʼlumotlarni tasdiqlang."
+ ],
+ "Быстрый чек": [
+  "Quick receipt",
+  "Tezkor chek"
+ ],
+ "Клиент из базы": [
+  "Customer from the database",
+  "Bazadagi mijoz"
+ ],
+ "Начните вводить ФИО или телефон": [
+  "Start typing a name or phone",
+  "F.I.Sh. yoki telefonni yoza boshlang"
+ ],
+ "Выберите клиента через поиск — данные подставятся автоматически.": [
+  "Choose a customer through the search — the data is filled in automatically.",
+  "Mijozni qidiruv orqali tanlang — maʼlumotlar avtomatik toʻldiriladi."
+ ],
+ "Сумма сертификата": [
+  "Certificate amount",
+  "Sertifikat summasi"
+ ],
+ "Введите сумму сертификата соответствия.": [
+  "Enter the certificate of conformity amount.",
+  "Muvofiqlik sertifikati summasini kiriting."
+ ],
+ "Наличные": [
+  "Cash",
+  "Naqd"
+ ],
+ "Лизинг": [
+  "Leasing",
+  "Lizing"
+ ],
+ "Трейд-ин": [
+  "Trade-in",
+  "Treyd-in"
+ ],
+ "Введите сумму первоначального взноса.": [
+  "Enter the down payment amount.",
+  "Boshlangʻich toʻlov summasini kiriting."
+ ],
+ "Сотрудник (кем продано)": [
+  "Employee (sold by)",
+  "Xodim (kim sotgan)"
+ ],
+ "Данные автомобиля": [
+  "Car data",
+  "Avtomobil maʼlumotlari"
+ ],
+ "Проверьте VIN и номера перед оформлением сделки.": [
+  "Check the VIN and numbers before completing the deal.",
+  "Bitimni rasmiylashtirishdan oldin VIN va raqamlarni tekshiring."
+ ],
+ "Выбор VIN из списка": [
+  "Choose a VIN from the list",
+  "Roʻyxatdan VIN tanlash"
+ ],
+ "Ввести вручную": [
+  "Enter manually",
+  "Qoʻlda kiritish"
+ ],
+ "Выберите конкретный VIN, если он уже добавлен.": [
+  "Choose a particular VIN if it has already been added.",
+  "Qoʻshilgan boʻlsa, aniq VINni tanlang."
+ ],
+ "VIN автомобиля": [
+  "Car VIN",
+  "Avtomobil VINi"
+ ],
+ "ФИО клиента": [
+  "Customer full name",
+  "Mijoz F.I.Sh."
+ ],
+ "Адрес регистрации": [
+  "Registration address",
+  "Roʻyxatdan oʻtgan manzil"
+ ],
+ "Подтвердить продажу": [
+  "Confirm sale",
+  "Sotuvni tasdiqlash"
+ ],
+ "Оформление брони": [
+  "Reservation",
+  "Bron qilish"
+ ],
+ "Закрепите автомобиль за клиентом.": [
+  "Reserve the car for the customer.",
+  "Avtomobilni mijozga biriktiring."
+ ],
+ "Можно выбрать существующего клиента через поиск.": [
+  "You can choose an existing customer through the search.",
+  "Mavjud mijozni qidiruv orqali tanlash mumkin."
+ ],
+ "Начало брони": [
+  "Reservation start",
+  "Bron boshlanishi"
+ ],
+ "Окончание брони": [
+  "Reservation end",
+  "Bron tugashi"
+ ],
+ "Сотрудник (кем забронировано)": [
+  "Employee (reserved by)",
+  "Xodim (kim bron qilgan)"
+ ],
+ "Сумма депозита": [
+  "Deposit amount",
+  "Depozit summasi"
+ ],
+ "Условия депозита": [
+  "Deposit terms",
+  "Depozit shartlari"
+ ],
+ "Забронировать": [
+  "Reserve",
+  "Bron qilish"
+ ],
+ "Информация о клиенте и условиях бронирования.": [
+  "Customer information and reservation terms.",
+  "Mijoz va bron shartlari haqida maʼlumot."
+ ],
+ "Паспорт": [
+  "Passport",
+  "Pasport"
+ ],
+ "Период брони": [
+  "Reservation period",
+  "Bron davri"
+ ],
+ "Депозит": [
+  "Deposit",
+  "Depozit"
+ ],
+ "Отменить бронирование": [
+  "Cancel reservation",
+  "Bronni bekor qilish"
+ ],
+ "Карточка автомобиля": [
+  "Car card",
+  "Avtomobil kartasi"
+ ],
+ "Фото автомобиля": [
+  "Car photo",
+  "Avtomobil fotosi"
+ ],
+ "Для рассрочки доступны взнос от 30% и срок 12, 24 или 36 месяцев.": [
+  "Instalments are available with a down payment from 30% and a term of 12, 24 or 36 months.",
+  "Muddatli toʻlov uchun kamida 30% boshlangʻich toʻlov va 12, 24 yoki 36 oy muddat mavjud."
+ ],
+ "января": null,
+ "февраля": null,
+ "марта": null,
+ "апреля": null,
+ "мая": null,
+ "июня": null,
+ "июля": null,
+ "августа": null,
+ "сентября": null,
+ "октября": null,
+ "ноября": null,
+ "декабря": null,
+ "«{0}» {1} {2} г.": null,
+ "Скрыть": [
+  "Hide",
+  "Yashirish"
+ ],
+ "{0} (паспорт серия: {1}, выдан {2})": null,
+ "В режиме «{0}» ставка рассчитывается автоматически по взносу и сроку 12, 24 или 36 месяцев.": [
+  "In “{0}” mode the rate is calculated automatically from the down payment and a term of 12, 24 or 36 months.",
+  "«{0}» rejimida stavka boshlangʻich toʻlov va 12, 24 yoki 36 oylik muddat boʻyicha avtomatik hisoblanadi."
+ ],
+ "{0} мес.": [
+  "{0} mo.",
+  "{0} oy"
+ ],
+ "от {0} до {1}": [
+  "from {0} to {1}",
+  "{0} dan {1} gacha"
+ ],
+ "Укажите процент от суммы автомобиля.": [
+  "Enter a percentage of the car price.",
+  "Avtomobil summasidan foizni kiriting."
+ ],
+ "{0} (текущий пользователь)": [
+  "{0} (current user)",
+  "{0} (joriy foydalanuvchi)"
+ ],
+ "Оформление продажи: {0} (клиент по брони)": [
+  "Sale: {0} (customer with a reservation)",
+  "Sotuvni rasmiylashtirish: {0} (bron boʻyicha mijoz)"
+ ],
+ "Оформление продажи: {0}": [
+  "Sale: {0}",
+  "Sotuvni rasmiylashtirish: {0}"
+ ],
+ "Выберите VIN": [
+  "Choose a VIN",
+  "VIN tanlang"
+ ],
+ "VIN отсутствует": [
+  "No VIN",
+  "VIN yoʻq"
+ ],
+ "Двигатель {0}": [
+  "Engine {0}",
+  "Dvigatel {0}"
+ ],
+ "двигатель —": [
+  "engine —",
+  "dvigatel —"
+ ],
+ "цвет {0}": [
+  "colour {0}",
+  "rang {0}"
+ ],
+ "Валюта сделки: {0}": [
+  "Deal currency: {0}",
+  "Bitim valyutasi: {0}"
+ ],
+ "Оформление брони: {0}": [
+  "Reservation: {0}",
+  "Bron qilish: {0}"
+ ],
+ "Шевроле": null,
+ "Равон": null,
+ "Дэу": null,
+ "Киа": null,
+ "Хендай": null,
+ "Хёндай": null,
+ "Хундай": null,
+ "Тойота": null,
+ "Лексус": null,
+ "Ниссан": null,
+ "Хонда": null,
+ "Мазда": null,
+ "Фольксваген": null,
+ "Шкода": null,
+ "Ауди": null,
+ "БМВ": null,
+ "Мерседес-Бенц": null,
+ "Мерседес": null,
+ "Лада": null,
+ "УАЗ": null,
+ "ГАЗ": null,
+ "Донгфенг": null,
+ "Чери": null,
+ "Хавал": null,
+ "Джили": null,
+ "Чанган": null,
+ "Тесла": null,
+ "Форд": null,
+ "Не удалось определить автомобиль — заполните «Имя машины» и «Марку» вручную.": [
+  "Could not recognise the car — fill in “Car name” and “Car make” by hand.",
+  "Avtomobilni aniqlab boʻlmadi — «Mashina nomi» va «Marka»ni qoʻlda toʻldiring."
+ ],
+ "Заполнено автоматически: {0} · {1}": [
+  "Filled in automatically: {0} · {1}",
+  "Avtomatik toʻldirildi: {0} · {1}"
+ ],
+ "Найдено: {0} · {1}. Поля изменены вручную — оставлены как есть.": [
+  "Found: {0} · {1}. The fields were changed by hand and are left as they are.",
+  "Topildi: {0} · {1}. Maydonlar qoʻlda oʻzgartirilgan — oʻz holicha qoldirildi."
+ ],
+ "Пробег {0} км": [
+  "Mileage {0} km",
+  "Yurgani {0} km"
+ ],
+ "Цвет {0}": [
+  "Colour {0}",
+  "Rang {0}"
+ ],
+ "КПП {0}": [
+  "Gearbox {0}",
+  "Uzatmalar qutisi {0}"
+ ],
+ "Мест {0}": [
+  "Seats {0}",
+  "Oʻrindiqlar {0}"
+ ],
+ "Салон · Major Motors": [
+  "Lounge · Major Motors",
+  "Oʻyin zali · Major Motors"
+ ],
+ "Игровой салон": [
+  "Games lounge",
+  "Oʻyin zali"
+ ],
+ "Крестики-нолики": [
+  "Tic-tac-toe",
+  "X va O"
+ ],
+ "Играйте вдвоём без обновления страницы.": [
+  "Play together without reloading the page.",
+  "Sahifani yangilamasdan ikki kishi boʻlib oʻynang."
+ ],
+ "← Все игры": [
+  "← All games",
+  "← Barcha oʻyinlar"
+ ],
+ "Создать игру": [
+  "Create game",
+  "Oʻyin yaratish"
+ ],
+ "Открытые игры": [
+  "Open games",
+  "Ochiq oʻyinlar"
+ ],
+ "Ищем игроков…": [
+  "Looking for players…",
+  "Oʻyinchilar qidirilmoqda…"
+ ],
+ "Вернуться в лобби": [
+  "Back to the lobby",
+  "Lobbiga qaytish"
+ ],
+ "Ошибка соединения": [
+  "Connection error",
+  "Ulanish xatosi"
+ ],
+ "ожидаем соперника…": [
+  "waiting for an opponent…",
+  "raqib kutilmoqda…"
+ ],
+ "Ожидаем второго игрока…": [
+  "Waiting for the second player…",
+  "Ikkinchi oʻyinchi kutilmoqda…"
+ ],
+ "Ничья!": [
+  "Draw!",
+  "Durang!"
+ ],
+ "Вы победили!": [
+  "You won!",
+  "Siz yutdingiz!"
+ ],
+ "Победил соперник.": [
+  "The opponent won.",
+  "Raqib yutdi."
+ ],
+ "Ваш ход ({0})": [
+  "Your move ({0})",
+  "Sizning navbatingiz ({0})"
+ ],
+ "Ход соперника ({0})": [
+  "Opponent’s move ({0})",
+  "Raqib navbati ({0})"
+ ],
+ "Пока нет открытых игр.": [
+  "No open games yet.",
+  "Hali ochiq oʻyinlar yoʻq."
+ ],
+ "Присоединиться": [
+  "Join",
+  "Qoʻshilish"
+ ],
+ "Игровой салон · Major Motors": [
+  "Games lounge · Major Motors",
+  "Oʻyin zali · Major Motors"
+ ],
+ "Выберите игру, создайте комнату и пригласите коллегу.": [
+  "Choose a game, create a room and invite a colleague.",
+  "Oʻyinni tanlang, xona yarating va hamkasbingizni taklif qiling."
+ ],
+ "● Онлайн": [
+  "● Online",
+  "● Onlayn"
+ ],
+ "{0} партий": [
+  "{0} games",
+  "{0} oʻyin"
+ ],
+ "Быстрая классическая игра на поле 3×3 для двух пользователей.": [
+  "A quick classic game on a 3×3 board for two users.",
+  "Ikki foydalanuvchi uchun 3×3 maydonda tezkor klassik oʻyin."
+ ],
+ "2 игрока": [
+  "2 players",
+  "2 oʻyinchi"
+ ],
+ "Быстрая": [
+  "Quick",
+  "Tezkor"
+ ],
+ "Открыть игру": [
+  "Open game",
+  "Oʻyinni ochish"
+ ],
+ "Русские шашки": [
+  "Russian draughts",
+  "Rus shashkasi"
+ ],
+ "Полная партия с обязательным взятием, дамками и сериями ходов.": [
+  "A full game with mandatory captures, kings and series of moves.",
+  "Majburiy olish, damkalar va ketma-ket yurishlar bilan toʻliq oʻyin."
+ ],
+ "Стратегия": [
+  "Strategy",
+  "Strategiya"
+ ],
+ "{0} игроков": [
+  "{0} players",
+  "{0} oʻyinchi"
+ ],
+ "Змейка Nokia": [
+  "Nokia Snake",
+  "Nokia ilonchasi"
+ ],
+ "Проход сквозь стены, разные очки за скорость и временный большой бонус.": [
+  "Passing through walls, different points for speed and a temporary big bonus.",
+  "Devorlardan oʻtish, tezlikka qarab turli ballar va vaqtinchalik katta bonus."
+ ],
+ "1 игрок": [
+  "1 player",
+  "1 oʻyinchi"
+ ],
+ "Классическая змейка": [
+  "Classic snake",
+  "Klassik iloncha"
+ ],
+ "Первоначальная версия: стены опасны, одна еда даёт одно очко, три скорости игры.": [
+  "The original version: walls are dangerous, one piece of food gives one point, three game speeds.",
+  "Dastlabki versiya: devorlar xavfli, bitta ovqat bir ball beradi, uchta tezlik."
+ ],
+ "Классика": [
+  "Classic",
+  "Klassika"
+ ],
+ "Морской бой": [
+  "Sea battle",
+  "Dengiz jangi"
+ ],
+ "Полноценный морской бой 10×10 с расстановкой флота и игрой вдвоём в реальном времени.": [
+  "A full 10×10 sea battle with fleet placement and real-time play for two.",
+  "Flotni joylashtirish va ikki kishilik real vaqtli oʻyin bilan toʻlaqonli 10×10 dengiz jangi."
+ ],
+ "Онлайн": [
+  "Online",
+  "Onlayn"
+ ],
+ "Объединяйте одинаковые плитки, набирайте очки и доберитесь до легендарной плитки 2048.": [
+  "Merge equal tiles, score points and reach the legendary 2048 tile.",
+  "Bir xil plitkalarni birlashtiring, ball toʻplang va afsonaviy 2048 plitkasiga yeting."
+ ],
+ "Головоломка": [
+  "Puzzle",
+  "Boshqotirma"
+ ],
+ "Аварийный сброс игрового салона": [
+  "Emergency reset of the games lounge",
+  "Oʻyin zalini favqulodda tozalash"
+ ],
+ "Удаляет все комнаты, партии и рекорды всех игр. Пользователям потребуется начать игры заново.": [
+  "Deletes all rooms, games and records of every game. Users will have to start their games again.",
+  "Barcha oʻyinlarning xonalari, partiyalari va rekordlarini oʻchiradi. Foydalanuvchilar oʻyinlarni qaytadan boshlashi kerak boʻladi."
+ ],
+ "Полный сброс игр": [
+  "Full games reset",
+  "Oʻyinlarni toʻliq tozalash"
+ ],
+ "Удалить ВСЕ партии и комнаты? Это действие нельзя отменить.": [
+  "Delete ALL games and rooms? This action cannot be undone.",
+  "BARCHA partiya va xonalar oʻchirilsinmi? Bu amalni qaytarib boʻlmaydi."
+ ],
+ "Ошибка сброса": [
+  "Reset error",
+  "Tozalash xatosi"
+ ],
+ "Игровой салон очищен. Удалено партий: {0}.": [
+  "The games lounge has been cleared. Games deleted: {0}.",
+  "Oʻyin zali tozalandi. Oʻchirilgan partiyalar: {0}."
+ ],
+ "Морской бой · Major Motors": [
+  "Sea battle · Major Motors",
+  "Dengiz jangi · Major Motors"
+ ],
+ "← Игровой салон": [
+  "← Games lounge",
+  "← Oʻyin zali"
+ ],
+ "⚓ Морской бой": [
+  "⚓ Sea battle",
+  "⚓ Dengiz jangi"
+ ],
+ "Расставьте флот и уничтожьте корабли соперника.": [
+  "Place your fleet and destroy the opponent’s ships.",
+  "Flotingizni joylashtiring va raqib kemalarini yoʻq qiling."
+ ],
+ "Подключение…": [
+  "Connecting…",
+  "Ulanmoqda…"
+ ],
+ "Новая игра": [
+  "New game",
+  "Yangi oʻyin"
+ ],
+ "Создайте комнату и дождитесь второго игрока.": [
+  "Create a room and wait for the second player.",
+  "Xona yarating va ikkinchi oʻyinchini kuting."
+ ],
+ "Создать комнату": [
+  "Create room",
+  "Xona yaratish"
+ ],
+ "Открытые комнаты": [
+  "Open rooms",
+  "Ochiq xonalar"
+ ],
+ "Расстановка флота": [
+  "Fleet placement",
+  "Flotni joylashtirish"
+ ],
+ "Корабли не могут соприкасаться, даже углами.": [
+  "Ships cannot touch, not even at the corners.",
+  "Kemalar bir-biriga hatto burchaklari bilan ham tegmasligi kerak."
+ ],
+ "Случайная": [
+  "Random",
+  "Tasodifiy"
+ ],
+ "Направление: горизонтально": [
+  "Direction: horizontal",
+  "Yoʻnalish: gorizontal"
+ ],
+ "Очистить": [
+  "Clear",
+  "Tozalash"
+ ],
+ "Флот готов": [
+  "Fleet is ready",
+  "Flot tayyor"
+ ],
+ "Играть ещё": [
+  "Play again",
+  "Yana oʻynash"
+ ],
+ "Сдаться": [
+  "Give up",
+  "Taslim boʻlish"
+ ],
+ "Ваш флот": [
+  "Your fleet",
+  "Sizning flotingiz"
+ ],
+ "Серый — корабль, синий — промах, красный — попадание": [
+  "Grey — ship, blue — miss, red — hit",
+  "Kulrang — kema, koʻk — xato, qizil — nishon"
+ ],
+ "Поле соперника": [
+  "Opponent’s field",
+  "Raqib maydoni"
+ ],
+ "Нажмите на клетку, чтобы выстрелить": [
+  "Click a cell to fire",
+  "Oʻq uzish uchun katakni bosing"
+ ],
+ "Ошибка сервера": [
+  "Server error",
+  "Server xatosi"
+ ],
+ "А": null,
+ "{0} пал. {1}/{2}": [
+  "{0} decks {1}/{2}",
+  "{0} palubali {1}/{2}"
+ ],
+ "Все корабли этого размера уже расставлены.": [
+  "All ships of this size are already placed.",
+  "Bu oʻlchamdagi barcha kemalar joylashtirilgan."
+ ],
+ "Корабль выходит за границу поля.": [
+  "The ship goes beyond the field.",
+  "Kema maydon chegarasidan chiqib ketmoqda."
+ ],
+ "Корабли не должны соприкасаться.": [
+  "Ships must not touch.",
+  "Kemalar bir-biriga tegmasligi kerak."
+ ],
+ "ожидание соперника": [
+  "waiting for an opponent",
+  "raqib kutilmoqda"
+ ],
+ "{0} против {1}": [
+  "{0} against {1}",
+  "{0} va {1}"
+ ],
+ "Ожидаем расстановку соперника…": [
+  "Waiting for the opponent’s placement…",
+  "Raqib kemalarini joylashtirishi kutilmoqda…"
+ ],
+ "Расставьте корабли": [
+  "Place your ships",
+  "Kemalarni joylashtiring"
+ ],
+ "Ваш ход": [
+  "Your move",
+  "Sizning navbatingiz"
+ ],
+ "Ход соперника": [
+  "Opponent’s move",
+  "Raqib navbati"
+ ],
+ "Вы победили! 🎉": [
+  "You won! 🎉",
+  "Siz yutdingiz! 🎉"
+ ],
+ "Победил соперник": [
+  "The opponent won",
+  "Raqib yutdi"
+ ],
+ "Нет открытых комнат.": [
+  "No open rooms.",
+  "Ochiq xonalar yoʻq."
+ ],
+ "вертикально": [
+  "vertical",
+  "vertikal"
+ ],
+ "горизонтально": [
+  "horizontal",
+  "gorizontal"
+ ],
+ "Направление: {0}": [
+  "Direction: {0}",
+  "Yoʻnalish: {0}"
+ ],
+ "Сдаться и завершить игру?": [
+  "Give up and end the game?",
+  "Taslim boʻlib, oʻyin tugatilsinmi?"
+ ],
+ "Русские шашки · Major Motors": [
+  "Russian draughts · Major Motors",
+  "Rus shashkasi · Major Motors"
+ ],
+ "Создайте партию или присоединитесь к открытому столу.": [
+  "Create a game or join an open table.",
+  "Partiya yarating yoki ochiq stolga qoʻshiling."
+ ],
+ "Создать партию": [
+  "Create game",
+  "Partiya yaratish"
+ ],
+ "Открытые партии": [
+  "Open games",
+  "Ochiq partiyalar"
+ ],
+ "Партия": [
+  "Game",
+  "Partiya"
+ ],
+ "Предложить ничью": [
+  "Offer a draw",
+  "Durang taklif qilish"
+ ],
+ "Сыграть ещё раз": [
+  "Play once more",
+  "Yana bir marta oʻynash"
+ ],
+ "Последние ходы": [
+  "Last moves",
+  "Oxirgi yurishlar"
+ ],
+ "Ничья": [
+  "Draw",
+  "Durang"
+ ],
+ "Продолжите взятие этой шашкой": [
+  "Continue capturing with this piece",
+  "Shu shashka bilan olishni davom ettiring"
+ ],
+ "Предложение ничьей отправлено.": [
+  "The draw offer has been sent.",
+  "Durang taklifi yuborildi."
+ ],
+ "Соперник предлагает ничью.": [
+  "The opponent offers a draw.",
+  "Raqib durang taklif qilmoqda."
+ ],
+ "Принять": [
+  "Accept",
+  "Qabul qilish"
+ ],
+ "Отклонить": [
+  "Decline",
+  "Rad etish"
+ ],
+ "Белые": [
+  "White",
+  "Oqlar"
+ ],
+ "Чёрные": [
+  "Black",
+  "Qoralar"
+ ],
+ "Открытых партий пока нет.": [
+  "No open games yet.",
+  "Hali ochiq partiyalar yoʻq."
+ ],
+ "Сдаться в этой партии?": [
+  "Give up this game?",
+  "Bu partiyada taslim boʻlasizmi?"
+ ],
+ "Классическая змейка · Major Motors": [
+  "Classic snake · Major Motors",
+  "Klassik iloncha · Major Motors"
+ ],
+ "Счёт": [
+  "Score",
+  "Hisob"
+ ],
+ "Рекорд": [
+  "Record",
+  "Rekord"
+ ],
+ "Готовы играть?": [
+  "Ready to play?",
+  "Oʻynashga tayyormisiz?"
+ ],
+ "Стрелки или WASD · пробел — пауза": [
+  "Arrows or WASD · space — pause",
+  "Strelkalar yoki WASD · probel — pauza"
+ ],
+ "Начать": [
+  "Start",
+  "Boshlash"
+ ],
+ "Скорость": [
+  "Speed",
+  "Tezlik"
+ ],
+ "Спокойная": [
+  "Calm",
+  "Sokin"
+ ],
+ "Классическая": [
+  "Classic",
+  "Klassik"
+ ],
+ "Пауза": [
+  "Pause",
+  "Pauza"
+ ],
+ "Начать заново": [
+  "Start over",
+  "Qaytadan boshlash"
+ ],
+ "Сыграно партий": [
+  "Games played",
+  "Oʻynalgan partiyalar"
+ ],
+ "Таблица рекордов": [
+  "Leaderboard",
+  "Rekordlar jadvali"
+ ],
+ "Продолжить": [
+  "Continue",
+  "Davom etish"
+ ],
+ "Нажмите пробел, чтобы продолжить": [
+  "Press space to continue",
+  "Davom etish uchun probelni bosing"
+ ],
+ "Счёт: {0}": [
+  "Score: {0}",
+  "Hisob: {0}"
+ ],
+ "Попробуйте побить свой рекорд": [
+  "Try to beat your record",
+  "Rekordingizni yangilashga urinib koʻring"
+ ],
+ "Играть снова": [
+  "Play again",
+  "Yana oʻynash"
+ ],
+ "Пока нет результатов": [
+  "No results yet",
+  "Hali natijalar yoʻq"
+ ],
+ "Головоломка 2048": [
+  "2048 puzzle",
+  "2048 boshqotirmasi"
+ ],
+ "Соединяйте одинаковые плитки!": [
+  "Join equal tiles!",
+  "Bir xil plitkalarni birlashtiring!"
+ ],
+ "↶ Отменить": [
+  "↶ Undo",
+  "↶ Qaytarish"
+ ],
+ "Игровое поле 2048": [
+  "2048 game board",
+  "2048 oʻyin maydoni"
+ ],
+ "Как играть": [
+  "How to play",
+  "Qanday oʻynaladi"
+ ],
+ "Используйте": [
+  "Use",
+  "Foydalaning:"
+ ],
+ "стрелки": [
+  "arrows",
+  "strelkalar"
+ ],
+ "или": [
+  "or",
+  "yoki"
+ ],
+ ". На телефоне проводите пальцем по полю. Одинаковые плитки при столкновении складываются.": [
+  ". On a phone, swipe across the board. Equal tiles add up when they collide.",
+  ". Telefonda maydon boʻylab barmoq bilan suring. Bir xil plitkalar toʻqnashganda qoʻshiladi."
+ ],
+ "Лучшая плитка": [
+  "Best tile",
+  "Eng yaxshi plitka"
+ ],
+ "Плитка 2048 собрана. Можно продолжить и установить новый рекорд.": [
+  "The 2048 tile is done. You can continue and set a new record.",
+  "2048 plitkasi yigʻildi. Davom etib, yangi rekord oʻrnatishingiz mumkin."
+ ],
+ "Ходов нет": [
+  "No moves left",
+  "Yurish qolmadi"
+ ],
+ "Поле заполнено. Начните новую партию и попробуйте побить рекорд.": [
+  "The board is full. Start a new game and try to beat the record.",
+  "Maydon toʻldi. Yangi partiya boshlang va rekordni yangilashga urinib koʻring."
+ ],
+ "Начать новую игру? Текущая партия завершится.": [
+  "Start a new game? The current one will end.",
+  "Yangi oʻyin boshlansinmi? Joriy partiya tugaydi."
+ ],
+ "Змейка · Major Motors": [
+  "Snake · Major Motors",
+  "Iloncha · Major Motors"
+ ],
+ "Змейка": [
+  "Snake",
+  "Iloncha"
+ ],
+ "До бонуса": [
+  "Until the bonus",
+  "Bonusgacha"
+ ],
+ "Игровое поле змейки": [
+  "Snake game board",
+  "Iloncha oʻyin maydoni"
+ ],
+ "Режим Nokia": [
+  "Nokia mode",
+  "Nokia rejimi"
+ ],
+ "Проходите сквозь стены · стрелки или WASD": [
+  "Pass through the walls · arrows or WASD",
+  "Devorlardan oʻting · strelkalar yoki WASD"
+ ],
+ "Скорость и очки": [
+  "Speed and points",
+  "Tezlik va ballar"
+ ],
+ "Медленная · 1 очко": [
+  "Slow · 1 point",
+  "Sekin · 1 ball"
+ ],
+ "Средняя · 2 очка": [
+  "Medium · 2 points",
+  "Oʻrtacha · 2 ball"
+ ],
+ "Быстрая · 3 очка": [
+  "Fast · 3 points",
+  "Tez · 3 ball"
+ ],
+ "Каждые 5 обычных шариков появляется большой. Возьмите его быстрее, чтобы получить до 10× очков скорости.": [
+  "A big ball appears after every 5 ordinary ones. Take it sooner to get up to 10× the speed points.",
+  "Har 5 ta oddiy sharchadan keyin kattasi paydo boʻladi. 10× gacha tezlik ballini olish uchun uni tezroq oling."
+ ],
+ "Большой шарик исчез": [
+  "The big ball has disappeared",
+  "Katta sharcha yoʻqoldi"
+ ],
+ "⭐ Большой шарик: максимум": [
+  "⭐ Big ball: up to",
+  "⭐ Katta sharcha: koʻpi bilan"
+ ],
+ "очков!": [
+  "points!",
+  "ball!"
+ ],
+ "Бонус +{0}!": [
+  "Bonus +{0}!",
+  "Bonus +{0}!"
+ ],
+ "Нажмите пробел или кнопку, чтобы продолжить": [
+  "Press space or the button to continue",
+  "Davom etish uchun probel yoki tugmani bosing"
+ ],
+ "Major Motors — управление": [
+  "Major Motors — administration",
+  "Major Motors — boshqaruv"
+ ],
+ "Панель управления": [
+  "Control panel",
+  "Boshqaruv paneli"
+ ],
+ "Название": [
+  "Name",
+  "Nomi"
+ ],
+ "Изменено": [
+  "Changed",
+  "Oʻzgartirilgan"
+ ],
+ "Создал": [
+  "Created by",
+  "Kim yaratdi"
+ ],
+ "Изменил": [
+  "Changed by",
+  "Kim oʻzgartirdi"
+ ],
+ "Активен": [
+  "Active",
+  "Faol"
+ ],
+ "Действие": [
+  "Action",
+  "Amal"
+ ],
+ "Раздел": [
+  "Section",
+  "Boʻlim"
+ ],
+ "ID объекта": [
+  "Object ID",
+  "Obyekt ID"
+ ],
+ "Описание действия": [
+  "Action description",
+  "Amal tavsifi"
+ ],
+ "Порядок": [
+  "Order",
+  "Tartib"
+ ],
+ "Успешный этап": [
+  "Won stage",
+  "Muvaffaqiyatli bosqich"
+ ],
+ "Проигранный этап": [
+  "Lost stage",
+  "Yutqazilgan bosqich"
+ ],
+ "Тип покупки": [
+  "Purchase type",
+  "Xarid turi"
+ ],
+ "Тип документа": [
+  "Document type",
+  "Hujjat turi"
+ ],
+ "Загрузил": [
+  "Uploaded by",
+  "Kim yukladi"
+ ],
+ "Доступ для роли": [
+  "Access for role",
+  "Rol uchun ruxsat"
+ ],
+ "Тип взаимодействия": [
+  "Interaction type",
+  "Muloqot turi"
+ ],
+ "Дата взаимодействия": [
+  "Interaction date",
+  "Muloqot sanasi"
+ ],
+ "Ответственный": [
+  "Responsible",
+  "Masʼul"
+ ],
+ "Срок": [
+  "Due date",
+  "Muddat"
+ ],
+ "Этап": [
+  "Stage",
+  "Bosqich"
+ ],
+ "SLA, минут": [
+  "SLA, minutes",
+  "SLA, daqiqa"
+ ],
+ "Назначен автоматически": [
+  "Assigned automatically",
+  "Avtomatik tayinlangan"
+ ],
+ "Следующее действие": [
+  "Next action",
+  "Keyingi amal"
+ ],
+ "Уведомление отправлено для даты": [
+  "Notification sent for date",
+  "Bildirishnoma yuborilgan sana"
+ ],
+ "Цена закупки": [
+  "Purchase price",
+  "Xarid narxi"
+ ],
+ "Количество": [
+  "Quantity",
+  "Soni"
+ ],
+ "Тип поступления": [
+  "Arrival type",
+  "Kelish turi"
+ ],
+ "Тип файла": [
+  "File type",
+  "Fayl turi"
+ ],
+ "Серьёзность": [
+  "Severity",
+  "Jiddiylik"
+ ],
+ "Дата обнаружения": [
+  "Date found",
+  "Aniqlangan sana"
+ ],
+ "Оценочная стоимость": [
+  "Estimated value",
+  "Baholangan qiymat"
+ ],
+ "Количество владельцев": [
+  "Number of owners",
+  "Egalar soni"
+ ],
+ "Оценил": [
+  "Rated by",
+  "Kim baholadi"
+ ],
+ "Забронировал": [
+  "Reserved by",
+  "Kim bron qildi"
+ ],
+ "Имя менеджера": [
+  "Manager name",
+  "Menejer ismi"
+ ],
+ "Начало": [
+  "Start",
+  "Boshlanishi"
+ ],
+ "Окончание": [
+  "End",
+  "Tugashi"
+ ],
+ "Запланировано": [
+  "Scheduled",
+  "Rejalashtirilgan"
+ ],
+ "Форма оплаты": [
+  "Payment form",
+  "Toʻlov shakli"
+ ],
+ "Банковский перевод, UZS": [
+  "Bank transfer, UZS",
+  "Bank oʻtkazmasi, UZS"
+ ],
+ "Основной телефон": [
+  "Main phone",
+  "Asosiy telefon"
+ ],
+ "Тип платежа": [
+  "Payment type",
+  "Toʻlov turi"
+ ],
+ "Срок оплаты": [
+  "Payment due",
+  "Toʻlov muddati"
+ ],
+ "Остаток UZS": [
+  "UZS balance",
+  "Qoldiq UZS"
+ ],
+ "Остаток USD": [
+  "USD balance",
+  "Qoldiq USD"
+ ],
+ "Открыл": [
+  "Opened by",
+  "Kim ochdi"
+ ],
+ "Открыта": [
+  "Open",
+  "Ochiq"
+ ],
+ "Закрыта": [
+  "Closed",
+  "Yopilgan"
+ ],
+ "Начальный остаток": [
+  "Opening balance",
+  "Boshlangʻich qoldiq"
+ ],
+ "Конечный остаток": [
+  "Closing balance",
+  "Yakuniy qoldiq"
+ ],
+ "Базовая валюта": [
+  "Base currency",
+  "Asosiy valyuta"
+ ],
+ "Валюта курса": [
+  "Quote currency",
+  "Kurs valyutasi"
+ ],
+ "Дата курса": [
+  "Rate date",
+  "Kurs sanasi"
+ ],
+ "Смена": [
+  "Shift",
+  "Smena"
+ ],
+ "Отдано": [
+  "Given",
+  "Berilgan"
+ ],
+ "Получено": [
+  "Received",
+  "Olingan"
+ ],
+ "Банк": [
+  "Bank",
+  "Bank"
+ ],
+ "Запрошено": [
+  "Requested",
+  "Soʻralgan"
+ ],
+ "Одобрено": [
+  "Approved",
+  "Tasdiqlangan"
+ ],
+ "Кредитная заявка": [
+  "Loan application",
+  "Kredit arizasi"
+ ],
+ "Тип полиса": [
+  "Policy type",
+  "Polis turi"
+ ],
+ "Страховая премия": [
+  "Insurance premium",
+  "Sugʻurta mukofoti"
+ ],
+ "Поставщик": [
+  "Supplier",
+  "Yetkazib beruvchi"
+ ],
+ "Заказ сервиса": [
+  "Service order",
+  "Servis buyurtmasi"
+ ],
+ "Общая стоимость": [
+  "Total cost",
+  "Umumiy narx"
+ ],
+ "Стоимость": [
+  "Cost",
+  "Narxi"
+ ],
+ "Часы работы": [
+  "Labour hours",
+  "Ish soatlari"
+ ],
+ "Роли": [
+  "Roles",
+  "Rollar"
+ ],
+ "Права роли": [
+  "Role permissions",
+  "Rol huquqlari"
+ ],
+ "Права ролей": [
+  "Permissions of roles",
+  "Rollar huquqlari"
+ ],
+ "Профиль сотрудника": [
+  "Employee profile",
+  "Xodim profili"
+ ],
+ "Профили сотрудников": [
+  "Employee profiles",
+  "Xodimlar profillari"
+ ],
+ "Запись аудита": [
+  "Audit record",
+  "Audit yozuvi"
+ ],
+ "Журнал действий": [
+  "Action log",
+  "Amallar jurnali"
+ ],
+ "Источники лидов": [
+  "Lead sources",
+  "Lid manbalari"
+ ],
+ "Этап лида": [
+  "Lead stage",
+  "Lid bosqichi"
+ ],
+ "Этапы лидов": [
+  "Lead stages",
+  "Lid bosqichlari"
+ ],
+ "Причина отказа": [
+  "Loss reason",
+  "Rad etish sababi"
+ ],
+ "Причины отказа": [
+  "Loss reasons",
+  "Rad etish sabablari"
+ ],
+ "Документ клиента": [
+  "Customer document",
+  "Mijoz hujjati"
+ ],
+ "Документы клиентов": [
+  "Customer documents",
+  "Mijozlar hujjatlari"
+ ],
+ "Взаимодействие": [
+  "Interaction",
+  "Muloqot"
+ ],
+ "Взаимодействия": [
+  "Interactions",
+  "Muloqotlar"
+ ],
+ "Задача": [
+  "Task",
+  "Vazifa"
+ ],
+ "Задачи и напоминания": [
+  "Tasks and reminders",
+  "Vazifa va eslatmalar"
+ ],
+ "Лид CRM": [
+  "CRM lead",
+  "CRM lidi"
+ ],
+ "Лиды CRM": [
+  "CRM leads",
+  "CRM lidlari"
+ ],
+ "Обращение лида": [
+  "Lead contact",
+  "Lid murojaati"
+ ],
+ "Обращения лидов": [
+  "Lead contacts",
+  "Lidlar murojaatlari"
+ ],
+ "Автомобили": [
+  "Cars",
+  "Avtomobillar"
+ ],
+ "Опция автомобиля": [
+  "Car option",
+  "Avtomobil opsiyasi"
+ ],
+ "Опции автомобилей": [
+  "Car options",
+  "Avtomobillar opsiyalari"
+ ],
+ "Фото или видео": [
+  "Photo or video",
+  "Foto yoki video"
+ ],
+ "Фото и видео автомобилей": [
+  "Car photos and videos",
+  "Avtomobillar foto va videolari"
+ ],
+ "Дефект автомобиля": [
+  "Car defect",
+  "Avtomobil nuqsoni"
+ ],
+ "Дефекты автомобилей": [
+  "Car defects",
+  "Avtomobillar nuqsonlari"
+ ],
+ "Оценка Trade-in": [
+  "Trade-in valuation",
+  "Trade-in bahosi"
+ ],
+ "Оценки Trade-in": [
+  "Trade-in valuations",
+  "Trade-in baholari"
+ ],
+ "Бронирование": [
+  "Reservation",
+  "Bron"
+ ],
+ "Бронирования": [
+  "Reservations",
+  "Bronlar"
+ ],
+ "Тест-драйв": [
+  "Test drive",
+  "Test-drayv"
+ ],
+ "Тест-драйвы": [
+  "Test drives",
+  "Test-drayvlar"
+ ],
+ "Дополнение к сделке": [
+  "Deal extra",
+  "Bitimga qoʻshimcha"
+ ],
+ "Дополнения к сделкам": [
+  "Deal extras",
+  "Bitimlarga qoʻshimchalar"
+ ],
+ "Документ сделки": [
+  "Deal document",
+  "Bitim hujjati"
+ ],
+ "Документы сделок": [
+  "Deal documents",
+  "Bitimlar hujjatlari"
+ ],
+ "Платёж": [
+  "Payment",
+  "Toʻlov"
+ ],
+ "Платежи": [
+  "Payments",
+  "Toʻlovlar"
+ ],
+ "Расход по автомобилю": [
+  "Car expense",
+  "Avtomobil xarajati"
+ ],
+ "Расходы по автомобилям": [
+  "Car expenses",
+  "Avtomobillar xarajatlari"
+ ],
+ "Банковский счёт": [
+  "Bank account",
+  "Bank hisobi"
+ ],
+ "Банковские счета": [
+  "Bank accounts",
+  "Bank hisoblari"
+ ],
+ "Кассовая смена": [
+  "Cash shift",
+  "Kassa smenasi"
+ ],
+ "Кассовые смены": [
+  "Cash shifts",
+  "Kassa smenalari"
+ ],
+ "Курс валюты": [
+  "Exchange rate",
+  "Valyuta kursi"
+ ],
+ "Курсы валют": [
+  "Exchange rates",
+  "Valyuta kurslari"
+ ],
+ "Обмен валюты": [
+  "Currency exchange",
+  "Valyuta almashinuvi"
+ ],
+ "Обмены валюты": [
+  "Currency exchanges",
+  "Valyuta almashinuvlari"
+ ],
+ "Кредитные заявки": [
+  "Loan applications",
+  "Kredit arizalari"
+ ],
+ "Платёж по кредиту": [
+  "Loan payment",
+  "Kredit toʻlovi"
+ ],
+ "Графики кредитных платежей": [
+  "Loan payment schedules",
+  "Kredit toʻlovlari grafiklari"
+ ],
+ "Страховой полис": [
+  "Insurance policy",
+  "Sugʻurta polisi"
+ ],
+ "Страховые полисы": [
+  "Insurance policies",
+  "Sugʻurta polislari"
+ ],
+ "Гарантия": [
+  "Warranty",
+  "Kafolat"
+ ],
+ "Гарантии": [
+  "Warranties",
+  "Kafolatlar"
+ ],
+ "Дополнительная продажа": [
+  "Additional sale",
+  "Qoʻshimcha sotuv"
+ ],
+ "Дополнительные продажи": [
+  "Additional sales",
+  "Qoʻshimcha sotuvlar"
+ ],
+ "Заказы сервиса": [
+  "Service orders",
+  "Servis buyurtmalari"
+ ],
+ "Работа сервиса": [
+  "Service job",
+  "Servis ishi"
+ ],
+ "Работы сервиса": [
+  "Service jobs",
+  "Servis ishlari"
+ ],
+ "Основная информация": [
+  "Main information",
+  "Asosiy maʼlumot"
+ ],
+ "Продажа": [
+  "Sale",
+  "Sotuv"
+ ],
+ "Контакты и заметки": [
+  "Contacts and notes",
+  "Aloqa va eslatmalar"
+ ],
+ "Файлы договора": [
+  "Contract files",
+  "Shartnoma fayllari"
+ ],
+ "Системная информация": [
+  "System information",
+  "Tizim maʼlumoti"
+ ],
+ "Цена и наличие": [
+  "Price and availability",
+  "Narx va mavjudlik"
+ ],
+ "Характеристики": [
+  "Specifications",
+  "Xususiyatlar"
+ ],
+ "Закупка": [
+  "Purchase",
+  "Xarid qilish"
+ ],
+ "Описание и комплектация": [
+  "Description and equipment",
+  "Tavsif va komplektatsiya"
+ ],
+ "Участники сделки": [
+  "Deal participants",
+  "Bitim ishtirokchilari"
+ ],
+ "Статус и оплата": [
+  "Status and payment",
+  "Holat va toʻlov"
+ ],
+ "Нет доступа к игре.": [
+  "No access to the game.",
+  "Oʻyinga ruxsat yoʻq."
+ ],
+ "Неверная расстановка флота.": [
+  "Invalid fleet placement.",
+  "Flot notoʻgʻri joylashtirilgan."
+ ],
+ "Некорректная клетка.": [
+  "Invalid cell.",
+  "Notoʻgʻri katak."
+ ],
+ "Нельзя играть против себя.": [
+  "You cannot play against yourself.",
+  "Oʻzingizga qarshi oʻynab boʻlmaydi."
+ ],
+ "Комната уже занята.": [
+  "The room is already taken.",
+  "Xona band."
+ ],
+ "Сначала завершите текущую игру.": [
+  "Finish the current game first.",
+  "Avval joriy oʻyinni tugating."
+ ],
+ "Расстановку уже нельзя изменить.": [
+  "The placement can no longer be changed.",
+  "Joylashuvni endi oʻzgartirib boʻlmaydi."
+ ],
+ "Сейчас ход соперника.": [
+  "It is the opponent’s move.",
+  "Hozir raqib navbati."
+ ],
+ "По этой клетке уже стреляли.": [
+  "This cell has already been fired at.",
+  "Bu katakka allaqachon oʻq uzilgan."
+ ],
+ "Игра уже завершена.": [
+  "The game is already over.",
+  "Oʻyin allaqachon tugagan."
+ ],
+ "Повторная игра сейчас недоступна.": [
+  "A rematch is not available now.",
+  "Qayta oʻyin hozir mavjud emas."
+ ],
+ "Нет доступа к партии.": [
+  "No access to this game.",
+  "Bu partiyaga ruxsat yoʻq."
+ ],
+ "Повторная партия пока недоступна.": [
+  "A rematch is not available yet.",
+  "Qayta partiya hali mavjud emas."
+ ],
+ "Игра уже занята.": [
+  "The game is already taken.",
+  "Oʻyin band."
+ ],
+ "Сначала завершите текущую партию.": [
+  "Finish the current game first.",
+  "Avval joriy partiyani tugating."
+ ],
+ "Некорректный ход.": [
+  "Invalid move.",
+  "Notoʻgʻri yurish."
+ ],
+ "Этот ход запрещён правилами.": [
+  "This move is against the rules.",
+  "Bu yurish qoidalarga zid."
+ ],
+ "Партия недоступна.": [
+  "The game is not available.",
+  "Partiya mavjud emas."
+ ],
+ "Некорректное действие.": [
+  "Invalid action.",
+  "Notoʻgʻri amal."
+ ],
+ "Результат выходит за границы игрового поля.": [
+  "The result is beyond the game board.",
+  "Natija oʻyin maydoni chegarasidan tashqarida."
+ ],
+ "Некорректный результат.": [
+  "Invalid result.",
+  "Notoʻgʻri natija."
+ ],
+ "Чёрный": [
+  "Black",
+  "Qora"
+ ],
+ "Чёрный матовый": [
+  "Matte black",
+  "Matoviy qora"
+ ],
+ "Серый": [
+  "Grey",
+  "Kulrang"
+ ],
+ "Мокрый асфальт": [
+  "Wet asphalt",
+  "Hoʻl asfalt"
+ ],
+ "Серебристый": [
+  "Silver",
+  "Kumushrang"
+ ],
+ "Синий": [
+  "Blue",
+  "Koʻk"
+ ],
+ "Красный": [
+  "Red",
+  "Qizil"
+ ],
+ "Зелёный": [
+  "Green",
+  "Yashil"
+ ],
+ "Коричневый": [
+  "Brown",
+  "Jigarrang"
+ ],
+ "Бежевый": [
+  "Beige",
+  "Bej"
+ ],
+ "Другой": [
+  "Other",
+  "Boshqa"
+ ],
+ "Оранжевый": [
+  "Orange",
+  "Toʻq sariq"
+ ],
+ "Введите номер телефона, например 90 123 45 67": [
+  "Enter a phone number, for example 90 123 45 67",
+  "Telefon raqamini kiriting, masalan 90 123 45 67"
+ ],
+ "Неверный номер телефона": [
+  "Wrong phone number",
+  "Telefon raqami notoʻgʻri"
+ ],
+ "Можно отправить только фото: JPG, PNG, GIF или WEBP": [
+  "Only photos can be sent: JPG, PNG, GIF or WEBP",
+  "Faqat foto yuborish mumkin: JPG, PNG, GIF yoki WEBP"
+ ],
+ "Фото больше 8 МБ": [
+  "The photo is larger than 8 MB",
+  "Foto 8 MB dan katta"
+ ],
+ "Результат выходит за допустимые границы игры.": [
+  "The result is beyond the limits of the game.",
+  "Natija oʻyinning ruxsat etilgan chegarasidan tashqarida."
+ ],
+ "Instagram не вернул ID аккаунта": [
+  "Instagram did not return the account ID",
+  "Instagram akkaunt IDsini qaytarmadi"
+ ],
+ "Instagram не подключён": [
+  "Instagram is not connected",
+  "Instagram ulanmagan"
+ ],
+ "Прошло больше 24 часов после последнего сообщения клиента — ответьте из приложения Instagram.": [
+  "More than 24 hours have passed since the customer’s last message — reply from the Instagram app.",
+  "Mijozning oxirgi xabaridan 24 soatdan koʻp oʻtdi — Instagram ilovasidan javob bering."
+ ],
+ "Instagram не подтвердил отправку": [
+  "Instagram did not confirm sending",
+  "Instagram yuborilganini tasdiqlamadi"
+ ],
+ "Пустое сообщение": [
+  "Empty message",
+  "Boʻsh xabar"
+ ],
+ "Слишком длинное сообщение: не больше {0} символов": [
+  "The message is too long: {0} characters at most",
+  "Xabar juda uzun: koʻpi bilan {0} belgi"
+ ],
+ "Нет связи с Instagram: {0}": [
+  "No connection to Instagram: {0}",
+  "Instagram bilan aloqa yoʻq: {0}"
+ ],
+ "К странице Facebook не привязан Instagram, или у токена страницы нет разрешения instagram_basic.": [
+  "No Instagram is linked to the Facebook page, or the page token has no instagram_basic permission.",
+  "Facebook sahifasiga Instagram bogʻlanmagan yoki sahifa tokenida instagram_basic ruxsati yoʻq."
+ ],
+ "Основной цвет: {0}": [
+  "Main colour: {0}",
+  "Asosiy rang: {0}"
+ ],
+ "Права: {0}": [
+  "Permissions: {0}",
+  "Huquqlar: {0}"
+ ],
+ "Доверенность #{0}": [
+  "Power of attorney #{0}",
+  "Ishonchnoma #{0}"
+ ],
+ "Лид #{0} - {1}": [
+  "Lead #{0} - {1}",
+  "Lid #{0} - {1}"
+ ],
+ "Оценки менеджеров": [
+  "Manager ratings",
+  "Menejerlar baholari"
+ ],
+ "Интерес лида к машине": [
+  "Lead interest in a car",
+  "Lidning mashinaga qiziqishi"
+ ],
+ "Интересы лидов к машинам": [
+  "Lead interests in cars",
+  "Lidlarning mashinalarga qiziqishlari"
+ ],
+ "Трейд-ин {0}": [
+  "Trade-in {0}",
+  "Treyd-in {0}"
+ ],
+ "Бронь {0} для {1}": [
+  "Reservation of {0} for {1}",
+  "Bron: {0}, {1} uchun"
+ ],
+ "Тест-драйв {0} для {1}": [
+  "Test drive of {0} for {1}",
+  "Test-drayv: {0}, {1} uchun"
+ ],
+ "Сделка #{0} - {1}": [
+  "Deal #{0} - {1}",
+  "Bitim #{0} - {1}"
+ ],
+ "Клиент бухгалтера": [
+  "Accountant customer",
+  "Buxgalter mijozi"
+ ],
+ "Клиенты бухгалтера": [
+  "Accountant customers",
+  "Buxgalter mijozlari"
+ ],
+ "Расход клиента бухгалтера": [
+  "Accountant customer expense",
+  "Buxgalter mijozi xarajati"
+ ],
+ "Расходы клиентов бухгалтера": [
+  "Accountant customer expenses",
+  "Buxgalter mijozlari xarajatlari"
+ ],
+ "Прочий расход бухгалтера": [
+  "Other accountant expense",
+  "Buxgalterning boshqa xarajati"
+ ],
+ "Прочие расходы бухгалтера": [
+  "Other accountant expenses",
+  "Buxgalterning boshqa xarajatlari"
+ ],
+ "Выплата зарплаты сотруднику": [
+  "Employee salary payout",
+  "Xodimga oylik toʻlovi"
+ ],
+ "Выплаты зарплаты сотрудникам": [
+  "Employee salary payouts",
+  "Xodimlarga oylik toʻlovlari"
+ ],
+ "{0} для сделки {1}": [
+  "{0} for deal {1}",
+  "{0}, {1}-bitim uchun"
+ ],
+ "Платеж {0} по сделке {1}": [
+  "Payment {0} for deal {1}",
+  "Toʻlov {0}, {1}-bitim boʻyicha"
+ ],
+ "Смена кассы #{0}": [
+  "Cash shift #{0}",
+  "Kassa smenasi #{0}"
+ ],
+ "Кредит {0} ({1})": [
+  "Loan {0} ({1})",
+  "Kredit {0} ({1})"
+ ],
+ "Платеж по кредиту {0}": [
+  "Payment for loan {0}",
+  "{0}-kredit boʻyicha toʻlov"
+ ],
+ "{0} для {1}": [
+  "{0} for {1}",
+  "{0}, {1} uchun"
+ ],
+ "Гарантия {0} для сделки {1}": [
+  "Warranty {0} for deal {1}",
+  "Kafolat {0}, {1}-bitim uchun"
+ ],
+ "Заказ-наряд {0}": [
+  "Work order {0}",
+  "Buyurtma-naryad {0}"
+ ],
+ "Крестики-нолики #{0}": [
+  "Tic-tac-toe #{0}",
+  "X va O #{0}"
+ ],
+ "Шашки #{0}": [
+  "Draughts #{0}",
+  "Shashka #{0}"
+ ],
+ "{0}: {1} (плитка {2})": [
+  "{0}: {1} (tile {2})",
+  "{0}: {1} (plitka {2})"
+ ],
+ "Морской бой #{0}": [
+  "Sea battle #{0}",
+  "Dengiz jangi #{0}"
+ ],
+ "Работа {0}": [
+  "Job {0}",
+  "Ish {0}"
+ ],
+ "Instagram-аккаунт": [
+  "Instagram account",
+  "Instagram akkaunti"
+ ],
+ "Instagram-аккаунты": [
+  "Instagram accounts",
+  "Instagram akkauntlari"
+ ],
+ "Переписка в Директ": [
+  "Direct conversation",
+  "Directdagi yozishma"
+ ],
+ "Переписки в Директ": [
+  "Direct conversations",
+  "Directdagi yozishmalar"
+ ],
+ "Сообщение в Директ": [
+  "Direct message",
+  "Directdagi xabar"
+ ],
+ "Сообщения в Директ": [
+  "Direct messages",
+  "Directdagi xabarlar"
+ ],
+ "Сверху": [
+  "Top",
+  "Yuqorida"
+ ],
+ "С тенью": [
+  "With shadow",
+  "Soyali"
+ ],
+ "С рамкой": [
+  "With border",
+  "Ramkali"
+ ],
+ "Стекло": [
+  "Glass",
+  "Shisha"
+ ],
+ "Плоские": [
+  "Flat",
+  "Yassi"
+ ],
+ "Горизонтальные": [
+  "Horizontal",
+  "Gorizontal"
+ ],
+ "Квадратная сетка": [
+  "Square grid",
+  "Kvadrat toʻr"
+ ],
+ "Компактные": [
+  "Compact",
+  "Ixcham"
+ ],
+ "Минималистичные": [
+  "Minimal",
+  "Minimalistik"
+ ],
+ "Админ": [
+  "Admin",
+  "Admin"
+ ],
+ "Руководитель отдела продаж": [
+  "Head of sales",
+  "Savdo boʻlimi rahbari"
+ ],
+ "Кредитный специалист": [
+  "Credit specialist",
+  "Kredit mutaxassisi"
+ ],
+ "Бухгалтер": [
+  "Accountant",
+  "Buxgalter"
+ ],
+ "Склад/логистика": [
+  "Stock/logistics",
+  "Ombor/logistika"
+ ],
+ "Сервис/СТО": [
+  "Service",
+  "Servis"
+ ],
+ "Call-центр": [
+  "Call centre",
+  "Call-markaz"
+ ],
+ "Создание": [
+  "Creation",
+  "Yaratish"
+ ],
+ "Обновление": [
+  "Update",
+  "Yangilash"
+ ],
+ "Удаление": [
+  "Deletion",
+  "Oʻchirish"
+ ],
+ "Вход": [
+  "Login",
+  "Kirish"
+ ],
+ "Обмен/трейд-ин": [
+  "Exchange/trade-in",
+  "Almashtirish/treyd-in"
+ ],
+ "Справка о доходах": [
+  "Income statement",
+  "Daromad maʼlumotnomasi"
+ ],
+ "Согласие": [
+  "Consent",
+  "Rozilik"
+ ],
+ "Звонок": [
+  "Call",
+  "Qoʻngʻiroq"
+ ],
+ "Сообщение": [
+  "Message",
+  "Xabar"
+ ],
+ "Встреча": [
+  "Meeting",
+  "Uchrashuv"
+ ],
+ "В работе": [
+  "In progress",
+  "Ishda"
+ ],
+ "Выполнена": [
+  "Done",
+  "Bajarildi"
+ ],
+ "Отменена": [
+  "Cancelled",
+  "Bekor qilindi"
+ ],
+ "Сайт": [
+  "Website",
+  "Sayt"
+ ],
+ "Реклама / форма": [
+  "Ad / form",
+  "Reklama / forma"
+ ],
+ "Дата действия, о которой уведомили": [
+  "Action date that was notified",
+  "Xabar berilgan amal sanasi"
+ ],
+ "Посещение": [
+  "Visit",
+  "Tashrif"
+ ],
+ "Онлайн-заявка": [
+  "Online request",
+  "Onlayn ariza"
+ ],
+ "Внешний id заявки": [
+  "External request id",
+  "Arizaning tashqi id raqami"
+ ],
+ "Дата обращения": [
+  "Contact date",
+  "Murojaat sanasi"
+ ],
+ "Оценка": [
+  "Rating",
+  "Baho"
+ ],
+ "Дата оценки": [
+  "Rating date",
+  "Baho sanasi"
+ ],
+ "Машина (как была выбрана)": [
+  "Car (as it was chosen)",
+  "Mashina (tanlangandagi koʻrinishi)"
+ ],
+ "Какая машина появилась": [
+  "Which car became available",
+  "Qaysi mashina paydo boʻldi"
+ ],
+ "Появилась в наличии": [
+  "Became available",
+  "Mavjud boʻlgan vaqti"
+ ],
+ "Бот напомнил": [
+  "The bot reminded",
+  "Bot eslatdi"
+ ],
+ "Клиенту позвонили": [
+  "The customer was called",
+  "Mijozga qoʻngʻiroq qilindi"
+ ],
+ "Закуп": [
+  "Purchase",
+  "Xarid"
+ ],
+ "Комиссия": [
+  "Commission",
+  "Komissiya"
+ ],
+ "Дизель": [
+  "Diesel",
+  "Dizel"
+ ],
+ "Цвета кузова в наличии": [
+  "Body colours in stock",
+  "Mavjud kuzov ranglari"
+ ],
+ "Цвета салона в наличии": [
+  "Interior colours in stock",
+  "Mavjud salon ranglari"
+ ],
+ "Видео": [
+  "Video",
+  "Video"
+ ],
+ "Низкая": [
+  "Low",
+  "Past"
+ ],
+ "Высокая": [
+  "High",
+  "Yuqori"
+ ],
+ "Активна": [
+  "Active",
+  "Faol"
+ ],
+ "Истекла": [
+  "Expired",
+  "Muddati oʻtgan"
+ ],
+ "Завершена": [
+  "Completed",
+  "Yakunlangan"
+ ],
+ "Запланирован": [
+  "Scheduled",
+  "Rejalashtirilgan"
+ ],
+ "Завершен": [
+  "Completed",
+  "Yakunlangan"
+ ],
+ "Отменен": [
+  "Cancelled",
+  "Bekor qilingan"
+ ],
+ "Черновик": [
+  "Draft",
+  "Qoralama"
+ ],
+ "Переговоры": [
+  "Negotiation",
+  "Muzokara"
+ ],
+ "Подписан": [
+  "Signed",
+  "Imzolangan"
+ ],
+ "Договор купли-продажи": [
+  "Sale contract",
+  "Oldi-sotdi shartnomasi"
+ ],
+ "Счет": [
+  "Invoice",
+  "Hisob"
+ ],
+ "Акт передачи": [
+  "Transfer act",
+  "Topshirish dalolatnomasi"
+ ],
+ "Расписка": [
+  "Written receipt",
+  "Tilxat"
+ ],
+ "Карта": [
+  "Card",
+  "Karta"
+ ],
+ "Перевод": [
+  "Transfer",
+  "Oʻtkazma"
+ ],
+ "Предоплата": [
+  "Prepayment",
+  "Oldindan toʻlov"
+ ],
+ "Доплата": [
+  "Extra payment",
+  "Qoʻshimcha toʻlov"
+ ],
+ "Финальный платеж": [
+  "Final payment",
+  "Yakuniy toʻlov"
+ ],
+ "Возврат": [
+  "Refund",
+  "Qaytarish"
+ ],
+ "Оплачен": [
+  "Paid",
+  "Toʻlangan"
+ ],
+ "Просрочен": [
+  "Overdue",
+  "Muddati oʻtgan"
+ ],
+ "Закуп авто": [
+  "Car purchase",
+  "Avto xaridi"
+ ],
+ "Ремонт": [
+  "Repair",
+  "Taʼmirlash"
+ ],
+ "Химчистка": [
+  "Dry cleaning",
+  "Kimyoviy tozalash"
+ ],
+ "Штрафы": [
+  "Fines",
+  "Jarimalar"
+ ],
+ "Отправлено": [
+  "Sent",
+  "Yuborilgan"
+ ],
+ "Отказ": [
+  "Refused",
+  "Rad etilgan"
+ ],
+ "На рассмотрении": [
+  "Under review",
+  "Koʻrib chiqilmoqda"
+ ],
+ "ОСАГО": [
+  "Compulsory car insurance",
+  "Majburiy avtosugʻurta"
+ ],
+ "КАСКО": [
+  "Full car insurance",
+  "KASKO"
+ ],
+ "Открыт": [
+  "Open",
+  "Ochiq"
+ ],
+ "Закрыт": [
+  "Closed",
+  "Yopilgan"
+ ],
+ "Ожидает соперника": [
+  "Waiting for an opponent",
+  "Raqib kutilmoqda"
+ ],
+ "Идёт игра": [
+  "Game in progress",
+  "Oʻyin ketmoqda"
+ ],
+ "Расстановка кораблей": [
+  "Placing ships",
+  "Kemalarni joylashtirish"
+ ],
+ "Токен": [
+  "Token",
+  "Token"
+ ],
+ "ID собеседника": [
+  "Contact ID",
+  "Suhbatdosh ID"
+ ],
+ "Входящее": [
+  "Incoming",
+  "Kiruvchi"
+ ],
+ "Исходящее": [
+  "Outgoing",
+  "Chiquvchi"
+ ],
+ "Сегодня и просроченные 1–3 дня": [
+  "Today and 1–3 days overdue",
+  "Bugun va 1–3 kun kechikkan"
+ ],
+ "Новые за 3 дня": [
+  "New in the last 3 days",
+  "Oxirgi 3 kundagi yangilar"
+ ],
+ "Ближайшие 7 дней": [
+  "Next 7 days",
+  "Yaqin 7 kun"
+ ],
+ "Давно просроченные": [
+  "Long overdue",
+  "Ancha kechikkan"
+ ],
+ "Машина в наличии — позвонить": [
+  "Car in stock — call",
+  "Mashina mavjud — qoʻngʻiroq qiling"
+ ],
+ "Ждут машину": [
+  "Waiting for a car",
+  "Mashina kutmoqda"
+ ],
+ "Новые заявки — позвонить": [
+  "New requests — call",
+  "Yangi arizalar — qoʻngʻiroq qiling"
+ ],
+ "Из рекламы": [
+  "From ads",
+  "Reklamadan"
+ ],
+ "По важности": [
+  "By importance",
+  "Muhimligi boʻyicha"
+ ],
+ "Сначала новые": [
+  "Newest first",
+  "Avval yangilari"
+ ],
+ "Сначала старые": [
+  "Oldest first",
+  "Avval eskilari"
+ ],
+ "По последнему обращению": [
+  "By last contact",
+  "Oxirgi murojaat boʻyicha"
+ ],
+ "сегодня": [
+  "today",
+  "bugun"
+ ],
+ "вчера": [
+  "yesterday",
+  "kecha"
+ ],
+ "завтра": [
+  "tomorrow",
+  "ertaga"
+ ],
+ "{0} назад": [
+  "{0} ago",
+  "{0} oldin"
+ ],
+ "просрочено {0} дн.": [
+  "{0} d overdue",
+  "{0} kun kechikkan"
+ ],
+ "через {0} дн.": [
+  "in {0} d",
+  "{0} kundan keyin"
+ ],
+ "день|дня|дней": [
+  "day|days",
+  "kun"
+ ],
+ "раз|раза|раз": [
+  "time|times",
+  "marta"
+ ],
+ "звонок|звонка|звонков": [
+  "call|calls",
+  "qoʻngʻiroq"
+ ],
+ "обращение|обращения|обращений": [
+  "contact|contacts",
+  "murojaat"
+ ],
+ "Метод не поддерживается.": [
+  "The method is not supported.",
+  "Bu usul qoʻllab-quvvatlanmaydi."
+ ],
+ "Выберите корректный цвет в формате #RRGGBB.": [
+  "Choose a valid colour in the #RRGGBB format.",
+  "#RRGGBB formatida toʻgʻri rang tanlang."
+ ],
+ "Продажа авто": [
+  "Car sale",
+  "Avto sotuvi"
+ ],
+ "Полный сброс доступен только администратору.": [
+  "Only an administrator can do a full reset.",
+  "Toʻliq tozalash faqat administratorga ochiq."
+ ],
+ "Нет доступа к этой игре.": [
+  "No access to this game.",
+  "Bu oʻyinga ruxsat yoʻq."
+ ],
+ "Доступ только для бухгалтера.": [
+  "Access for the accountant only.",
+  "Faqat buxgalter uchun."
+ ],
+ "Укажите название расхода.": [
+  "Enter the expense name.",
+  "Xarajat nomini kiriting."
+ ],
+ "Текст не должен быть длиннее 255 символов.": [
+  "The text must not be longer than 255 characters.",
+  "Matn 255 belgidan oshmasligi kerak."
+ ],
+ "Укажите корректную дату расхода.": [
+  "Enter a valid expense date.",
+  "Xarajat sanasini toʻgʻri kiriting."
+ ],
+ "Сумма расхода должна быть больше нуля и содержать не более двух знаков после запятой.": [
+  "The expense amount must be greater than zero and have at most two decimal places.",
+  "Xarajat summasi noldan katta boʻlishi va verguldan keyin koʻpi bilan ikki raqam boʻlishi kerak."
+ ],
+ "Неизвестное действие.": [
+  "Unknown action.",
+  "Nomaʼlum amal."
+ ],
+ "Выберите корректный дизайн и расположение меню.": [
+  "Choose a valid design and menu position.",
+  "Dizayn va menyu joylashuvini toʻgʻri tanlang."
+ ],
+ "Нельзя удалить сотрудника с историей выплат.": [
+  "An employee with a payout history cannot be deleted.",
+  "Toʻlovlar tarixi bor xodimni oʻchirib boʻlmaydi."
+ ],
+ "Нельзя играть против самого себя.": [
+  "You cannot play against yourself.",
+  "Oʻzingizga qarshi oʻynab boʻlmaydi."
+ ],
+ "Эту игру уже занял другой игрок.": [
+  "Another player has already taken this game.",
+  "Bu oʻyinni boshqa oʻyinchi band qilgan."
+ ],
+ "Сейчас нельзя сделать этот ход.": [
+  "This move cannot be made now.",
+  "Hozir bu yurishni qilib boʻlmaydi."
+ ],
+ "Эта клетка уже занята.": [
+  "This cell is already taken.",
+  "Bu katak band."
+ ],
+ "Укажите корректный период дат.": [
+  "Enter a valid date range.",
+  "Sanalar davrini toʻgʻri kiriting."
+ ],
+ "Дата начала периода позже даты окончания.": [
+  "The start date is later than the end date.",
+  "Davr boshlanishi tugash sanasidan keyin."
+ ],
+ "Приход сертификата": [
+  "Certificate income",
+  "Sertifikat kirimi"
+ ],
+ "Общий расход": [
+  "General expense",
+  "Umumiy xarajat"
+ ],
+ "Укажите корректную дату.": [
+  "Enter a valid date.",
+  "Sanani toʻgʻri kiriting."
+ ],
+ "Сумма должна содержать не более двух знаков после запятой.": [
+  "The amount must have at most two decimal places.",
+  "Summada verguldan keyin koʻpi bilan ikki raqam boʻlishi kerak."
+ ],
+ "Сумма должна быть больше нуля.": [
+  "The amount must be greater than zero.",
+  "Summa noldan katta boʻlishi kerak."
+ ],
+ "Укажите корректную сумму.": [
+  "Enter a valid amount.",
+  "Summani toʻgʻri kiriting."
+ ],
+ "Укажите имя и фамилию сотрудника.": [
+  "Enter the employee first and last name.",
+  "Xodimning ism va familiyasini kiriting."
+ ],
+ "Укажите корректный размер месячной зарплаты.": [
+  "Enter a valid monthly salary.",
+  "Oylik maosh miqdorini toʻgʻri kiriting."
+ ],
+ "День выплаты должен быть от 1 до 31.": [
+  "The payday must be from 1 to 31.",
+  "Toʻlov kuni 1 dan 31 gacha boʻlishi kerak."
+ ],
+ "Укажите корректную дату начала работы.": [
+  "Enter a valid start date.",
+  "Ish boshlagan sanani toʻgʻri kiriting."
+ ],
+ "Выберите корректный стиль карточек.": [
+  "Choose a valid card style.",
+  "Kartalar uslubini toʻgʻri tanlang."
+ ],
+ "У вас нет доступа к вкладке «Доверенность».": [
+  "You have no access to the “Power of attorney” tab.",
+  "Sizda «Ishonchnoma» boʻlimiga ruxsat yoʻq."
+ ],
+ "Проверьте введённые данные.": [
+  "Check the entered data.",
+  "Kiritilgan maʼlumotlarni tekshiring."
+ ],
+ "Заполните имя клиента и название машины.": [
+  "Fill in the customer name and the car name.",
+  "Mijoz ismi va mashina nomini toʻldiring."
+ ],
+ "Имя клиента и название машины должны быть не длиннее 255 символов.": [
+  "The customer name and the car name must not be longer than 255 characters.",
+  "Mijoz ismi va mashina nomi 255 belgidan oshmasligi kerak."
+ ],
+ "Выбранный менеджер не найден. Обновите страницу и выберите его снова.": [
+  "The chosen manager was not found. Refresh the page and choose again.",
+  "Tanlangan menejer topilmadi. Sahifani yangilab, qaytadan tanlang."
+ ],
+ "Укажите описание расхода.": [
+  "Enter the expense description.",
+  "Xarajat tavsifini kiriting."
+ ],
+ "Описание расхода должно быть не длиннее 255 символов.": [
+  "The expense description must not be longer than 255 characters.",
+  "Xarajat tavsifi 255 belgidan oshmasligi kerak."
+ ],
+ "Выберите зарплату или аванс.": [
+  "Choose a salary or an advance.",
+  "Oylik yoki avansni tanlang."
+ ],
+ "Укажите корректную дату выплаты.": [
+  "Enter a valid payout date.",
+  "Toʻlov sanasini toʻgʻri kiriting."
+ ],
+ "Сумма выплаты должна быть больше нуля и содержать не более двух знаков после запятой.": [
+  "The payout amount must be greater than zero and have at most two decimal places.",
+  "Toʻlov summasi noldan katta boʻlishi va verguldan keyin koʻpi bilan ikki raqam boʻlishi kerak."
+ ],
+ "В кассе недостаточно денег для этой выплаты.": [
+  "There is not enough money in the cash desk for this payout.",
+  "Kassada bu toʻlov uchun mablagʻ yetarli emas."
+ ],
+ "Выберите корректный дизайн автомобильных карточек.": [
+  "Choose a valid car card design.",
+  "Avtomobil kartalari dizaynini toʻgʻri tanlang."
+ ],
+ "Лид не найден. Обновите страницу.": [
+  "Lead not found. Refresh the page.",
+  "Lid topilmadi. Sahifani yangilang."
+ ],
+ "Укажите имя и номер телефона.": [
+  "Enter the name and phone number.",
+  "Ism va telefon raqamini kiriting."
+ ],
+ "🎬 Видео": [
+  "🎬 Video",
+  "🎬 Video"
+ ],
+ "🎤 Голосовое сообщение": [
+  "🎤 Voice message",
+  "🎤 Ovozli xabar"
+ ],
+ "📷 Фото": [
+  "📷 Photo",
+  "📷 Foto"
+ ],
+ "📣 Упомянул вас в истории": [
+  "📣 Mentioned you in a story",
+  "📣 Sizni hikoyada belgiladi"
+ ],
+ "↗️ Публикация": [
+  "↗️ Post",
+  "↗️ Post"
+ ],
+ "📎 Вложение": [
+  "📎 Attachment",
+  "📎 Ilova"
+ ],
+ "Кондиционер": [
+  "Air conditioning",
+  "Konditsioner"
+ ],
+ "Климат-контроль": [
+  "Climate control",
+  "Iqlim nazorati"
+ ],
+ "Кожаный салон": [
+  "Leather interior",
+  "Charm salon"
+ ],
+ "Подогрев сидений": [
+  "Heated seats",
+  "Oʻrindiqlar isitgichi"
+ ],
+ "Камера заднего вида": [
+  "Rear view camera",
+  "Orqa koʻrinish kamerasi"
+ ],
+ "Парктроник": [
+  "Parking sensors",
+  "Parktronik"
+ ],
+ "Язык": [
+  "Language",
+  "Til"
+ ],
+ "Сообщение этого типа Instagram не передаёт": [
+  "Instagram does not pass on this type of message",
+  "Instagram bu turdagi xabarni uzatmaydi"
+ ]
+}
