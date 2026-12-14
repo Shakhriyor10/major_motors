@@ -86,34 +86,30 @@
                 <td>{% if lead.history.calls_label %}<button type="button" class="lead-count lead-count-{{ lead.history.calls_level }} lead-history-button" data-lead-id="{{ lead.id }}" title="Показать все обращения">{{ lead.history.calls_label }}</button>{% else %}<span class="text-muted">—</span>{% endif %}</td>
                 <td class="lead-due-cell">{% if lead.next_action_date %}<strong>{{ lead.next_action_date|date:"d.m.Y" }}</strong>{% if lead.due.label %}<span class="lead-due-badge lead-due-{{ lead.due.tone }}">{{ lead.due.label }}</span>{% endif %}{% else %}—{% endif %}</td>
                 <td>
-                  {% if lead.comment %}
-                    <div class="d-flex align-items-start justify-content-between gap-2">
-                      <div class="flex-grow-1">
-                        {% if lead.comment|length > 15 %}
-                          <span class="text-truncate d-inline-block" style="max-width: 180px;">
-                            {{ lead.comment|slice:":15" }}…
-                          </span>
-                        {% else %}
-                          {{ lead.comment }}
-                        {% endif %}
-                      </div>
+                  <div class="d-flex align-items-center justify-content-between gap-2">
+                    <div class="flex-grow-1">
                       {% if lead.comment|length > 15 %}
-                        <button
-                          type="button"
-                          class="btn btn-link p-0 align-baseline lead-comment-button"
-                          data-comment="{{ lead.comment|escapejs }}"
-                          aria-label="Посмотреть комментарий"
-                        >
-                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16" aria-hidden="true">
+                        <span class="text-truncate d-inline-block" style="max-width: 180px;">{{ lead.comment|slice:":15" }}…</span>
+                      {% else %}{{ lead.comment|default:"—" }}{% endif %}
+                    </div>
+                    {% if lead.comment|length > 15 %}
+                      <button
+                        type="button"
+                        class="btn btn-link p-0 align-baseline lead-comment-button"
+                        data-comment="{{ lead.comment|escapejs }}"
+                        aria-label="Посмотреть комментарий"
+                        title="Посмотреть комментарий"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16" aria-hidden="true">
                             <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
                             <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
                           </svg>
-                        </button>
-                      {% endif %}
-                    </div>
-                  {% else %}
-                    —
-                  {% endif %}
+                      </button>
+                    {% endif %}
+                    <button type="button" class="lead-quick-button" aria-label="Добавить звонок или визит" title="Добавить звонок или визит">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a.75.75 0 0 1 .75.75v4.5h4.5a.75.75 0 0 1 0 1.5h-4.5v4.5a.75.75 0 0 1-1.5 0v-4.5h-4.5a.75.75 0 0 1 0-1.5h4.5v-4.5A.75.75 0 0 1 8 2"/></svg>
+                    </button>
+                  </div>
                 </td>
                 <td class="lead-status-cell">
                   <span class="badge rounded-pill lead-status-badge {% if lead.status == 'open' %}lead-status-open{% elif lead.status == 'waiting' %}lead-status-waiting{% else %}lead-status-closed{% endif %}">

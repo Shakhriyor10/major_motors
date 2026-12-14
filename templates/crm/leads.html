@@ -67,55 +67,7 @@
           <label class="form-label">Дата покупки или повторного звонка</label>
           <input type="date" name="next_action_date" class="form-control">
         </div>
-        <div class="col-md-8 lead-car-picker" id="leadCarPicker">
-          <label class="form-label" for="leadCarSearch">Какие машины интересуют <span class="text-muted fw-normal">(необязательно, можно несколько)</span></label>
-          <div class="lead-cars-added d-none" id="leadCarsAdded" aria-live="polite"></div>
-          <input type="hidden" name="cars_json" id="leadCarsJson">
-          <div class="position-relative">
-            <div class="input-group">
-              <span class="input-group-text" aria-hidden="true">🚗</span>
-              <input
-                type="text"
-                id="leadCarSearch"
-                class="form-control"
-                placeholder="Нажмите, чтобы выбрать, или начните вводить название"
-                autocomplete="off"
-                role="combobox"
-                aria-expanded="false"
-                aria-controls="leadCarList"
-              >
-              <button type="button" class="btn btn-outline-secondary d-none" id="leadCarClear" title="Убрать машину">✕</button>
-            </div>
-            <input type="hidden" name="vehicle_id" id="leadCarId">
-            <ul class="lead-car-list d-none" id="leadCarList" role="listbox"></ul>
-          </div>
-          <div class="form-text" id="leadCarStatus"></div>
-        </div>
-        <div class="col-12 d-none" id="leadCarUnavailable">
-          <div class="lead-car-wait" id="leadCarBox">
-            <div class="row g-3 mb-2">
-              <div class="col-12 col-lg-6">
-                <label class="form-label small fw-semibold mb-1">Цвет кузова <span class="text-muted fw-normal">(можно несколько — подойдёт любой)</span></label>
-                {% include 'crm/_color_chips.html' with field='car_body_colors' options=body_color_options selected='' prefix='lead' label='Желаемый цвет кузова' %}
-              </div>
-              <div class="col-12 col-lg-6">
-                <label class="form-label small fw-semibold mb-1">Цвет салона <span class="text-muted fw-normal">(можно несколько — подойдёт любой)</span></label>
-                {% include 'crm/_color_chips.html' with field='car_interior_colors' options=interior_color_options selected='' prefix='lead' label='Желаемый цвет салона' %}
-              </div>
-            </div>
-            <div class="small text-muted mb-2" id="leadCarStock"></div>
-            <div class="fw-semibold mb-1 d-none" id="leadCarWaitTitle"></div>
-            <div class="small mb-2 d-none" id="leadCarTwin"></div>
-            <div class="form-check form-switch mb-0 d-none" id="leadCarNotifyRow">
-              <input class="form-check-input" type="checkbox" role="switch" name="car_notify" value="1" id="leadCarNotify" checked>
-              <label class="form-check-label" for="leadCarNotify">
-                🔔 <strong>Сообщить при наличии</strong> — когда такая машина появится в продаже, бот напишет в группу, что этому клиенту надо позвонить
-              </label>
-            </div>
-            <button type="button" class="btn btn-outline-primary btn-sm mt-3" id="leadCarAddMore">＋ Добавить ещё машину</button>
-            <span class="small text-muted ms-2">эта машина сохранится в списке, а здесь можно выбрать следующую</span>
-          </div>
-        </div>
+        {% include 'crm/_lead_car_picker.html' with prefix='lead' width='col-md-8' %}
         <div class="col-12">
           <label class="form-label">Комментарий</label>
           <textarea name="comment" class="form-control" rows="2" placeholder="Дополнительная информация"></textarea>
@@ -185,6 +137,61 @@
     </div>
   </div>
 
+
+  <div class="modal fade" id="lead-quick-modal" tabindex="-1" aria-labelledby="leadQuickTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form method="post" id="leadQuickForm">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="add_contact">
+          <input type="hidden" name="lead_id" id="leadQuickId">
+          <div class="modal-header">
+            <div>
+              <h5 class="modal-title" id="leadQuickTitle">Новое обращение</h5>
+              <div class="small text-muted" id="leadQuickSubtitle"></div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="btn-group w-100" role="group" aria-label="Тип обращения">
+                  <input type="radio" class="btn-check" name="contact_type" value="call" id="leadQuickCall" autocomplete="off" checked>
+                  <label class="btn btn-outline-primary" for="leadQuickCall">📞 Звонок</label>
+                  <input type="radio" class="btn-check" name="contact_type" value="visit" id="leadQuickVisit" autocomplete="off">
+                  <label class="btn btn-outline-primary" for="leadQuickVisit">🚶 Пришёл в салон</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="leadQuickComment">Комментарий</label>
+                <textarea class="form-control" name="comment" id="leadQuickComment" rows="2" placeholder="О чём договорились"></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="leadQuickEmployee">Кто обслужил</label>
+                <select class="form-select" name="employee" id="leadQuickEmployee">
+                  <option value="">—</option>
+                  {% for employee in employees %}
+                    <option value="{{ employee.id }}">{{ employee }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="leadQuickNextDate">Дата покупки или повторного звонка</label>
+                <input type="date" class="form-control" name="next_action_date" id="leadQuickNextDate">
+                <div class="form-text d-none" id="leadQuickDateHint"></div>
+              </div>
+              {% include 'crm/_lead_car_picker.html' with prefix='quick' width='col-12' %}
+            </div>
+          </div>
+          <div class="modal-footer">
+            <div class="text-danger small me-auto d-none" id="leadQuickError" role="alert"></div>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
+            <button type="submit" class="btn btn-primary" id="leadQuickSave">Сохранить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <div class="modal fade" id="lead-edit-modal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
@@ -735,6 +742,8 @@
     .lead-car-added-main { flex: 1; min-width: 0; }
     .lead-car-added-colors { color: var(--bs-secondary-color, #6c757d); font-size: .82rem; }
     .lead-car-added-remove { border: 0; background: none; color: #dc3545; font-size: 1rem; line-height: 1; padding: .15rem .35rem; }
+    .lead-quick-button { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid #198754; border-radius: 50%; background: rgba(25, 135, 84, .1); color: #198754; }
+    .lead-quick-button:hover, .lead-quick-button:focus-visible { background: #198754; color: #fff; }
     .lead-managers-cell { min-width: 140px; }
     .lead-manager { white-space: nowrap; color: var(--bs-secondary-color, #6c757d); font-size: .85rem; }
     .lead-manager.is-current { color: inherit; font-weight: 600; font-size: .95rem; }
@@ -748,21 +757,21 @@
   {{ vehicle_options|json_script:"lead-vehicle-options" }}
   {{ color_labels|json_script:"lead-color-labels" }}
   <script>
-    (() => {
-      const picker = document.getElementById('leadCarPicker');
+    const initCarPicker = (prefix, formId) => {
+      const picker = document.getElementById(`${prefix}CarPicker`);
       const dataNode = document.getElementById('lead-vehicle-options');
-      if (!picker || !dataNode) return;
+      if (!picker || !dataNode) return null;
       const vehicles = JSON.parse(dataNode.textContent);
       const byId = new Map(vehicles.map((vehicle) => [String(vehicle.id), vehicle]));
-      const search = document.getElementById('leadCarSearch');
-      const hiddenId = document.getElementById('leadCarId');
-      const list = document.getElementById('leadCarList');
-      const clearButton = document.getElementById('leadCarClear');
-      const status = document.getElementById('leadCarStatus');
-      const waitBlock = document.getElementById('leadCarUnavailable');
-      const twinHint = document.getElementById('leadCarTwin');
-      const notifyInput = document.getElementById('leadCarNotify');
-      const commentInput = document.querySelector('#leadForm textarea[name="comment"]');
+      const search = document.getElementById(`${prefix}CarSearch`);
+      const hiddenId = document.getElementById(`${prefix}CarId`);
+      const list = document.getElementById(`${prefix}CarList`);
+      const clearButton = document.getElementById(`${prefix}CarClear`);
+      const status = document.getElementById(`${prefix}CarStatus`);
+      const waitBlock = document.getElementById(`${prefix}CarUnavailable`);
+      const twinHint = document.getElementById(`${prefix}CarTwin`);
+      const notifyInput = document.getElementById(`${prefix}CarNotify`);
+      const commentInput = document.querySelector(`#${formId} textarea[name="comment"]`);
       const commentPlaceholder = commentInput?.placeholder || '';
       let visible = [];
       let activeIndex = -1;
@@ -820,13 +829,13 @@
       };
 
       const colorLabels = JSON.parse(document.getElementById('lead-color-labels').textContent);
-      const waitTitle = document.getElementById('leadCarWaitTitle');
-      const notifyRow = document.getElementById('leadCarNotifyRow');
-      const stockLine = document.getElementById('leadCarStock');
-      const box = document.getElementById('leadCarBox');
+      const waitTitle = document.getElementById(`${prefix}CarWaitTitle`);
+      const notifyRow = document.getElementById(`${prefix}CarNotifyRow`);
+      const stockLine = document.getElementById(`${prefix}CarStock`);
+      const box = document.getElementById(`${prefix}CarBox`);
       let lastMode = null;
 
-      const checkedKeys = (field) => [...document.querySelectorAll(`#leadForm input[name="${field}"]:checked`)].map((input) => input.value);
+      const checkedKeys = (field) => [...document.querySelectorAll(`#${formId} input[name="${field}"]:checked`)].map((input) => input.value);
       const colorText = (keys, part) => keys.map((key) => (colorLabels[part][key] || key).toLowerCase()).join('/');
       const describeColors = (body, interior) => [
         body.length ? `кузов ${colorText(body, 'body')}` : '',
@@ -846,7 +855,7 @@
       const markChips = (field, part, candidates) => {
         const known = candidates.filter((vehicle) => vehicle[part].length);
         const inStock = new Set(known.flatMap((vehicle) => vehicle[part]));
-        document.querySelectorAll(`#leadForm input[name="${field}"]`).forEach((input) => {
+        document.querySelectorAll(`#${formId} input[name="${field}"]`).forEach((input) => {
           const chip = input.nextElementSibling;
           const missing = known.length > 0 && !inStock.has(input.value);
           chip.classList.toggle('is-missing', missing);
@@ -918,7 +927,7 @@
         lastMode = mode;
       };
 
-      document.querySelectorAll('#leadForm input[name="car_body_colors"], #leadForm input[name="car_interior_colors"]').forEach((input) => {
+      document.querySelectorAll(`#${formId} input[name="car_body_colors"], #${formId} input[name="car_interior_colors"]`).forEach((input) => {
         input.addEventListener('change', () => showState(byId.get(hiddenId.value) || null));
       });
 
@@ -954,7 +963,9 @@
         } else if (event.key === 'Enter' && !list.classList.contains('d-none')) {
           event.preventDefault();
           if (visible[activeIndex]) choose(visible[activeIndex]);
-        } else if (event.key === 'Escape') {
+        } else if (event.key === 'Escape' && !list.classList.contains('d-none')) {
+          // Close only the list, not the window the picker may be in.
+          event.stopPropagation();
           close();
         }
       });
@@ -973,13 +984,13 @@
       });
       clearButton.addEventListener('click', () => {
         choose(null);
-        document.querySelectorAll('#leadForm input[name="car_body_colors"], #leadForm input[name="car_interior_colors"]').forEach((input) => { input.checked = false; });
+        document.querySelectorAll(`#${formId} input[name="car_body_colors"], #${formId} input[name="car_interior_colors"]`).forEach((input) => { input.checked = false; });
         search.focus();
       });
       // Several cars per visit: "add one more" moves the chosen car into the list above the picker.
-      const addedBox = document.getElementById('leadCarsAdded');
-      const addedJson = document.getElementById('leadCarsJson');
-      const addMoreButton = document.getElementById('leadCarAddMore');
+      const addedBox = document.getElementById(`${prefix}CarsAdded`);
+      const addedJson = document.getElementById(`${prefix}CarsJson`);
+      const addMoreButton = document.getElementById(`${prefix}CarAddMore`);
       const added = [];
       const sameCar = (a, b) => a.vehicle_id === b.vehicle_id
         && [...a.body].sort().join() === [...b.body].sort().join()
@@ -1013,7 +1024,7 @@
       };
       const resetPicker = () => {
         choose(null);
-        document.querySelectorAll('#leadForm input[name="car_body_colors"], #leadForm input[name="car_interior_colors"]').forEach((input) => { input.checked = false; });
+        document.querySelectorAll(`#${formId} input[name="car_body_colors"], #${formId} input[name="car_interior_colors"]`).forEach((input) => { input.checked = false; });
       };
       addMoreButton?.addEventListener('click', () => {
         const car = currentCar();
@@ -1034,11 +1045,21 @@
         const button = event.target.closest('[data-twin-id]');
         if (button) choose(byId.get(button.dataset.twinId));
       });
-      document.getElementById('leadForm')?.addEventListener('submit', () => {
+      document.getElementById(formId)?.addEventListener('submit', () => {
         if (!hiddenId.value) search.value = '';
         addedJson.value = JSON.stringify(added);
       });
-    })();
+
+      return {
+        reset: () => {
+          added.length = 0;
+          renderAdded();
+          resetPicker();
+        },
+      };
+    };
+    initCarPicker('lead', 'leadForm');
+    const quickCarPicker = initCarPicker('quick', 'leadQuickForm');
   </script>
   <script>
     const leadSearchInput = document.getElementById('leadSearch');
@@ -1270,7 +1291,74 @@
       }
     };
 
+    // "+" in a row: save a call (default) or a visit of this lead without retyping the name and phone.
+    const quickModalElement = document.getElementById('lead-quick-modal');
+    const quickModal = quickModalElement ? new bootstrap.Modal(quickModalElement) : null;
+    const quickForm = document.getElementById('leadQuickForm');
+    const quickError = document.getElementById('leadQuickError');
+    const quickSave = document.getElementById('leadQuickSave');
+    const quickPageManagerId = "{{ selected_manager.id|default:'' }}";
+
+    const showQuickError = (message) => {
+      quickError.textContent = message;
+      quickError.classList.toggle('d-none', !message);
+    };
+
+    const openQuickContact = (button) => {
+      const row = button.closest('tr');
+      if (!row || !quickForm) return;
+      quickForm.reset();
+      quickCarPicker?.reset();
+      showQuickError('');
+      document.getElementById('leadQuickId').value = row.dataset.leadId;
+      document.getElementById('leadQuickTitle').textContent = row.dataset.leadName || 'Новое обращение';
+      document.getElementById('leadQuickSubtitle').textContent = normalizeLeadPhone(row.dataset.leadPhone || '') || row.dataset.leadPhone || '';
+      document.getElementById('leadQuickEmployee').value = quickPageManagerId || row.dataset.leadEmployeeId || '';
+      // A date still ahead stays; one that is due is done with this contact.
+      const planned = row.dataset.leadNextActionDate || '';
+      const keepDate = planned > "{% now 'Y-m-d' %}";
+      document.getElementById('leadQuickNextDate').value = keepDate ? planned : '';
+      const hint = document.getElementById('leadQuickDateHint');
+      hint.classList.toggle('d-none', !planned || keepDate);
+      hint.textContent = `Было ${planned.split('-').reverse().join('.')} — если оставить пустым, дата снимется`;
+      quickModal?.show();
+    };
+
+    quickModalElement?.addEventListener('shown.bs.modal', () => document.getElementById('leadQuickComment')?.focus());
+
+    quickForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (quickSave.disabled) return;
+      showQuickError('');
+      quickSave.disabled = true;
+      quickSave.textContent = 'Сохраняю…';
+      try {
+        const response = await fetch(window.location.pathname, {
+          method: 'POST',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+          body: new FormData(quickForm),
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.id) throw new Error(data.error || 'Не удалось сохранить. Попробуйте ещё раз.');
+        quickModal?.hide();
+        await loadLeads(window.location.href);
+        const row = leadsTableBody?.querySelector(`tr[data-lead-id="${data.id}"]`);
+        row?.classList.add('lead-row-saved');
+        window.setTimeout(() => row?.classList.remove('lead-row-saved'), 1600);
+      } catch (error) {
+        showQuickError(error.message);
+      } finally {
+        quickSave.disabled = false;
+        quickSave.textContent = 'Сохранить';
+      }
+    });
+
     leadsResults?.addEventListener('click', (event) => {
+      const quickButton = event.target.closest('.lead-quick-button');
+      if (quickButton) {
+        openQuickContact(quickButton);
+        return;
+      }
       const resolveButton = event.target.closest('.lead-car-resolve');
       if (resolveButton) {
         resolveCarInterest(resolveButton);

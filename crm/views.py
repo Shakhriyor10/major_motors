@@ -1493,18 +1493,29 @@ def leads(request, manager_id=None):
             if request.headers.get('x-requested-with') == 'XMLHttpRequest':
                 return JsonResponse({'deleted': bool(deleted)})
             return redirect(get_return_url())
+        # "+" in the list: one more call or visit of a lead that is already there.
+        is_quick = action == 'add_contact'
+        quick_lead = None
+        if is_quick:
+            lead_id = request.POST.get('lead_id', '')
+            quick_lead = LeadEntry.objects.filter(pk=lead_id).first() if lead_id.isdigit() else None
+            if not quick_lead:
+                return JsonResponse({'error': 'Лид не найден. Обновите страницу.'}, status=404)
         name = request.POST.get('name', '').strip()
         phone = request.POST.get('phone', '').strip()
         comment = request.POST.get('comment', '').strip()
-        contact_type = request.POST.get('contact_type', 'visit')
+        contact_type = request.POST.get('contact_type', 'call' if is_quick else 'visit')
         employee_id = request.POST.get('employee') or manager_id or None
         manager_rating = parse_manager_rating(request.POST.get('manager_rating'))
         next_action_date = parse_date(request.POST.get('next_action_date', ''))
-        if name and phone:
-            lead, created = LeadEntry.objects.get_or_create(
-                phone=phone,
-                defaults={'name': name},
-            )
+        if quick_lead or (name and phone):
+            if quick_lead:
+                lead, created = quick_lead, False
+            else:
+                lead, created = LeadEntry.objects.get_or_create(
+                    phone=phone,
+                    defaults={'name': name},
+                )
             if name and lead.name != name:
                 lead.name = name
             if comment:
@@ -1519,9 +1530,14 @@ def leads(request, manager_id=None):
                 lead.visit_count = (lead.visit_count or 0) + 1
                 lead.visit_date = date.today()
             # The latest manager leads the client; the earlier ones stay in the contact history.
+            manager_changed = bool(employee_id) and str(employee_id) != str(lead.employee_id or '')
             if employee_id:
                 lead.employee_id = employee_id
-            if can_rate_manager:
+            # The quick window has no rating: keep it, unless it belongs to another manager.
+            if is_quick:
+                if manager_changed:
+                    lead.manager_rating = None
+            elif can_rate_manager:
                 lead.manager_rating = manager_rating
             lead.save()
             if can_rate_manager and manager_rating and employee_id:
@@ -1554,6 +1570,8 @@ def leads(request, manager_id=None):
                 if interest and interest not in car_interests:
                     car_interests.append(interest)
             notify_lead_saved(lead, contact_type, created=created, car_interest=car_interests)
+            if is_quick and request.headers.get('x-requested-with') == 'XMLHttpRequest':
+                return JsonResponse({'id': lead.id})
         return redirect(get_return_url())
     # Keep "car is in stock" labels right even if the bot is down.
     sync_car_interests()

@@ -1,0 +1,50 @@
+{# Car picker with colours; initCarPicker(prefix, formId) in leads.html drives it. #}
+<div class="{{ width }} lead-car-picker" id="{{ prefix }}CarPicker">
+  <label class="form-label" for="{{ prefix }}CarSearch">Какие машины интересуют <span class="text-muted fw-normal">(необязательно, можно несколько)</span></label>
+  <div class="lead-cars-added d-none" id="{{ prefix }}CarsAdded" aria-live="polite"></div>
+  <input type="hidden" name="cars_json" id="{{ prefix }}CarsJson">
+  <div class="position-relative">
+    <div class="input-group">
+      <span class="input-group-text" aria-hidden="true">🚗</span>
+      <input
+        type="text"
+        id="{{ prefix }}CarSearch"
+        class="form-control"
+        placeholder="Нажмите, чтобы выбрать, или начните вводить название"
+        autocomplete="off"
+        role="combobox"
+        aria-expanded="false"
+        aria-controls="{{ prefix }}CarList"
+      >
+      <button type="button" class="btn btn-outline-secondary d-none" id="{{ prefix }}CarClear" title="Убрать машину">✕</button>
+    </div>
+    <input type="hidden" name="vehicle_id" id="{{ prefix }}CarId">
+    <ul class="lead-car-list d-none" id="{{ prefix }}CarList" role="listbox"></ul>
+  </div>
+  <div class="form-text" id="{{ prefix }}CarStatus"></div>
+</div>
+<div class="col-12 d-none" id="{{ prefix }}CarUnavailable">
+  <div class="lead-car-wait" id="{{ prefix }}CarBox">
+    <div class="row g-3 mb-2">
+      <div class="col-12 col-lg-6">
+        <label class="form-label small fw-semibold mb-1">Цвет кузова <span class="text-muted fw-normal">(можно несколько — подойдёт любой)</span></label>
+        {% include 'crm/_color_chips.html' with field='car_body_colors' options=body_color_options selected='' prefix=prefix label='Желаемый цвет кузова' %}
+      </div>
+      <div class="col-12 col-lg-6">
+        <label class="form-label small fw-semibold mb-1">Цвет салона <span class="text-muted fw-normal">(можно несколько — подойдёт любой)</span></label>
+        {% include 'crm/_color_chips.html' with field='car_interior_colors' options=interior_color_options selected='' prefix=prefix label='Желаемый цвет салона' %}
+      </div>
+    </div>
+    <div class="small text-muted mb-2" id="{{ prefix }}CarStock"></div>
+    <div class="fw-semibold mb-1 d-none" id="{{ prefix }}CarWaitTitle"></div>
+    <div class="small mb-2 d-none" id="{{ prefix }}CarTwin"></div>
+    <div class="form-check form-switch mb-0 d-none" id="{{ prefix }}CarNotifyRow">
+      <input class="form-check-input" type="checkbox" role="switch" name="car_notify" value="1" id="{{ prefix }}CarNotify" checked>
+      <label class="form-check-label" for="{{ prefix }}CarNotify">
+        🔔 <strong>Сообщить при наличии</strong> — когда такая машина появится в продаже, бот напишет в группу, что этому клиенту надо позвонить
+      </label>
+    </div>
+    <button type="button" class="btn btn-outline-primary btn-sm mt-3" id="{{ prefix }}CarAddMore">＋ Добавить ещё машину</button>
+    <span class="small text-muted ms-2">эта машина сохранится в списке, а здесь можно выбрать следующую</span>
+  </div>
+</div>
