@@ -1737,6 +1737,8 @@ def _create_vehicle_from_form(request, options_qs):
         engine_number=engine_number,
         gross_weight=to_int(request.POST.get('gross_weight')),
         description=request.POST.get('description', '').strip(),
+        description_uz=request.POST.get('description_uz', '').strip(),
+        description_en=request.POST.get('description_en', '').strip(),
         body_colors=clean_keys(request.POST.getlist('body_colors'), BODY_LABELS),
         interior_colors=clean_keys(request.POST.getlist('interior_colors'), INTERIOR_LABELS),
         status=Vehicle.status_for_colors(
@@ -1917,6 +1919,10 @@ def _update_vehicle_from_form(request, vehicle, options_qs):
     if has_field('description'):
         vehicle.description = request.POST.get('description', '').strip()
         update_fields.append('description')
+    for field in ('description_uz', 'description_en'):
+        if has_field(field):
+            setattr(vehicle, field, request.POST.get(field, '').strip())
+            update_fields.append(field)
     if has_field('status'):
         vehicle.status = request.POST.get('status') or Vehicle.VehicleStatus.FOR_SALE
         update_fields.append('status')

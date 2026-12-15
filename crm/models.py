@@ -3,7 +3,7 @@ from django.contrib.auth import get_user_model
 from django.db import models
 from django.utils import timezone
 
-from .i18n import tr, tr_lazy
+from .i18n import current_language, tr, tr_lazy
 
 User = get_user_model()
 
@@ -650,6 +650,8 @@ class Vehicle(TimeStampedModel):
     trim_level = models.CharField(max_length=32, choices=TrimLevel.choices, default=TrimLevel.STANDARD)
     gross_weight = models.PositiveIntegerField(null=True, blank=True)
     description = models.TextField(blank=True)
+    description_uz = models.TextField(blank=True)
+    description_en = models.TextField(blank=True)
     options = models.ManyToManyField(VehicleOption, related_name='vehicles', blank=True)
     status = models.CharField(max_length=32, choices=VehicleStatus.choices, default=VehicleStatus.FOR_SALE)
     acquisition_type = models.CharField(
@@ -669,6 +671,18 @@ class Vehicle(TimeStampedModel):
     def __str__(self):
         vin_display = self.vin or '—'
         return f'{self.name} ({vin_display})'
+
+    @property
+    def description_local(self):
+        """Описание на языке сайта; если перевода нет, показываем русское."""
+        language = current_language()
+        if language in ('uz', 'en'):
+            return getattr(self, f'description_{language}') or self.description
+        return self.description or self.description_uz or self.description_en
+
+    @property
+    def description_search(self):
+        return ' '.join(filter(None, (self.description, self.description_uz, self.description_en)))
 
     @property
     def body_color_list(self):

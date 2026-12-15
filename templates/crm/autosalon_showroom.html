@@ -1703,7 +1703,7 @@
                 data-available="{% if vehicle.available_units_count %}{{ vehicle.available_units_count }}{% else %}{{ vehicle.stock_count|default:0 }}{% endif %}"
                 data-has-vin="{% if vehicle.available_vins or vehicle.vin or vehicle.default_unit_vin %}1{% else %}0{% endif %}"
                 data-vin-count="{% if vehicle.available_vins %}{{ vehicle.available_vins|length }}{% elif vehicle.vin or vehicle.default_unit_vin %}1{% else %}0{% endif %}"
-                data-search="{{ vehicle.name|default:'' }} {{ vehicle.make|default:'' }} {{ vehicle.model|default:'' }} {{ vehicle.vin|default:'' }} {{ vehicle.available_vins|join:' ' }} {{ vehicle.description|default:'' }}"
+                data-search="{{ vehicle.name|default:'' }} {{ vehicle.make|default:'' }} {{ vehicle.model|default:'' }} {{ vehicle.vin|default:'' }} {{ vehicle.available_vins|join:' ' }} {{ vehicle.description_search|default:'' }}"
               >
                 <div class="row g-0 align-items-stretch">
                   <div class="col-12 col-lg-5">
@@ -1871,8 +1871,8 @@
                           </div>
                         </div>
                       </div>
-                      {% if vehicle.description %}
-                        <div class="showroom-description">{{ vehicle.description }}</div>
+                      {% if vehicle.description_local %}
+                        <div class="showroom-description">{{ vehicle.description_local }}</div>
                       {% endif %}
                       <div class="d-flex justify-content-end">
                         <div class="d-flex flex-wrap gap-2 showroom-actions">
@@ -1915,7 +1915,7 @@
                             data-vehicle-mileage="{{ vehicle.mileage|default:'—' }}"
                             data-vehicle-consumption="{% if vehicle.fuel_consumption %}{{ vehicle.fuel_consumption }} л/100км{% else %}—{% endif %}"
                             data-vehicle-range="{% if vehicle.range_km %}{{ vehicle.range_km }} км{% else %}—{% endif %}"
-                            data-vehicle-description="{{ vehicle.description|default:''|escapejs }}"
+                            data-vehicle-description="{{ vehicle.description_local|default:''|escapejs }}"
                             data-vehicle-image="{% if vehicle.primary_photo %}{{ vehicle.primary_photo.file.url }}{% endif %}"
                           >
                             Подробнее

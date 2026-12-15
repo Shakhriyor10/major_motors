@@ -56,10 +56,19 @@
               <label for="model" class="form-label">Модель</label>
               <input id="model" name="model" type="text" class="form-control" required>
             </div>
-            <div class="col-12">
-              <label for="description" class="form-label">Описание</label>
+            <div class="col-12 col-lg-4">
+              <label for="description" class="form-label">Описание (русский)</label>
               <textarea id="description" name="description" rows="3" class="form-control" placeholder="Например: полный сервис, один владелец, расширенная гарантия."></textarea>
             </div>
+            <div class="col-12 col-lg-4">
+              <label for="description_uz" class="form-label">Описание (oʻzbekcha)</label>
+              <textarea id="description_uz" name="description_uz" rows="3" class="form-control" lang="uz"></textarea>
+            </div>
+            <div class="col-12 col-lg-4">
+              <label for="description_en" class="form-label">Описание (English)</label>
+              <textarea id="description_en" name="description_en" rows="3" class="form-control" lang="en"></textarea>
+            </div>
+            <div class="col-12 form-text mt-1">Узбекское и английское описание необязательны: если их нет, покупатель увидит русское.</div>
           </div>
 
           <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
@@ -291,7 +300,7 @@
             data-order="{{ forloop.counter }}"
             data-status="{{ vehicle.status }}"
             data-model="{{ vehicle.model|default:''|lower }}"
-            data-search="{{ vehicle.name|default:'' }} {{ vehicle.make|default:'' }} {{ vehicle.model|default:'' }} {{ vehicle.vin|default:'' }} {{ vehicle.available_units_preview|default:'' }} {{ vehicle.description|default:'' }}"
+            data-search="{{ vehicle.name|default:'' }} {{ vehicle.make|default:'' }} {{ vehicle.model|default:'' }} {{ vehicle.vin|default:'' }} {{ vehicle.available_units_preview|default:'' }} {{ vehicle.description_search|default:'' }}"
           >
             <div class="card-body">
               <div class="d-flex justify-content-between flex-wrap gap-2">
@@ -436,8 +445,8 @@
                   </div>
                 </div>
               {% endif %}
-              {% if vehicle.description %}
-                <div class="text-muted mt-2">{{ vehicle.description }}</div>
+              {% if vehicle.description_local %}
+                <div class="text-muted mt-2">{{ vehicle.description_local }}</div>
               {% endif %}
               {% if vehicle.latest_deal %}
                 <div class="mt-2">
@@ -619,9 +628,17 @@
                         <option value="inactive" {% if vehicle.status == 'inactive' %}selected{% endif %}>Неактивный</option>
                       </select>
                     </div>
-                    <div class="col-12">
-                      <label class="form-label" for="edit-description-{{ vehicle.id }}">Описание</label>
+                    <div class="col-12 col-lg-4">
+                      <label class="form-label" for="edit-description-{{ vehicle.id }}">Описание (русский)</label>
                       <textarea id="edit-description-{{ vehicle.id }}" name="description" rows="3" class="form-control">{{ vehicle.description }}</textarea>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                      <label class="form-label" for="edit-description-uz-{{ vehicle.id }}">Описание (oʻzbekcha)</label>
+                      <textarea id="edit-description-uz-{{ vehicle.id }}" name="description_uz" rows="3" class="form-control" lang="uz">{{ vehicle.description_uz }}</textarea>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                      <label class="form-label" for="edit-description-en-{{ vehicle.id }}">Описание (English)</label>
+                      <textarea id="edit-description-en-{{ vehicle.id }}" name="description_en" rows="3" class="form-control" lang="en">{{ vehicle.description_en }}</textarea>
                     </div>
                     <div class="col-12">
                       <label class="form-label" for="edit-notes-{{ vehicle.id }}">Заметки</label>

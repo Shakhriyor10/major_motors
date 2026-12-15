@@ -6710,5 +6710,21 @@
  "Закрыто: {0}": [
   "Closed: {0}",
   "Yopiq: {0}"
+ ],
+ "Описание (русский)": [
+  "Description (Russian)",
+  "Tavsif (ruscha)"
+ ],
+ "Описание (oʻzbekcha)": [
+  "Description (Uzbek)",
+  "Tavsif (oʻzbekcha)"
+ ],
+ "Описание (English)": [
+  "Description (English)",
+  "Tavsif (inglizcha)"
+ ],
+ "Узбекское и английское описание необязательны: если их нет, покупатель увидит русское.": [
+  "Uzbek and English descriptions are optional: if they are empty, the Russian one is shown.",
+  "Oʻzbekcha va inglizcha tavsif majburiy emas: ular boʻlmasa, ruscha tavsif koʻrsatiladi."
  ]
 }

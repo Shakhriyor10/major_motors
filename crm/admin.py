@@ -266,7 +266,7 @@ class VehicleAdmin(admin.ModelAdmin):
         (tr_lazy('Цена и наличие'), {'fields': (('purchase_price', 'purchase_currency'), ('sale_price', 'sale_currency'), 'stock_count', 'status')}),
         (tr_lazy('Характеристики'), {'fields': (('condition', 'mileage'), ('color', 'body_type'), ('engine_type', 'engine_volume', 'horsepower'), ('transmission', 'fuel_consumption', 'range_km'), ('seat_count', 'country', 'trim_level', 'gross_weight'))}),
         (tr_lazy('Закупка'), {'fields': ('acquisition_type', 'counterparty_name', 'arrived_at', 'location')}),
-        (tr_lazy('Описание и комплектация'), {'fields': ('description', 'options', 'notes')}),
+        (tr_lazy('Описание и комплектация'), {'fields': ('description', 'description_uz', 'description_en', 'options', 'notes')}),
     )
 
 
