@@ -727,60 +727,225 @@
     }
 
     .vehicle-detail-modal .modal-content {
-      border-radius: 24px;
+      --vd-surface: var(--theme-surface, #fff);
+      --vd-text: var(--theme-text, #1f2933);
+      --vd-muted: var(--theme-muted, #6b7280);
+      --vd-line: color-mix(in srgb, var(--vd-text) 10%, transparent);
+      --vd-soft: color-mix(in srgb, var(--vd-text) 4%, var(--vd-surface));
+      background: var(--vd-surface);
+      color: var(--vd-text);
+      border: 0;
+      border-radius: 22px;
       overflow: hidden;
+      box-shadow: 0 30px 80px rgba(15, 23, 42, 0.28);
     }
 
-    .vehicle-detail-hero {
-      background: linear-gradient(120deg, #0f172a, #1e40af 55%, #38bdf8);
-      color: #f8fafc;
-      padding: 24px 32px;
+    .vd-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 26px 16px;
+      border-bottom: 1px solid var(--vd-line);
     }
 
-    .vehicle-detail-hero small {
-      color: rgba(248, 250, 252, 0.75);
+    .vd-head-text { min-width: 0; }
+
+    .vd-kicker {
+      color: var(--vd-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
-    .vehicle-detail-media {
-      background: #eef2ff;
-      border-radius: 20px;
-      padding: 16px;
+    .vd-title {
+      margin: 4px 0 0;
+      font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
     }
 
-    .vehicle-detail-price {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+    .vd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .vd-chips:not(:has(.vd-chip:not([hidden]))) { display: none; }
+
+    .vd-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--vd-soft);
+      border: 1px solid var(--vd-line);
+      font-size: 0.75rem;
+      font-weight: 650;
+      color: var(--vd-muted);
     }
 
-    .vehicle-detail-specs {
-      background: #f8fafc;
-      border-radius: 20px;
-      padding: 20px;
+    .vd-chip--status {
+      background: var(--major-red-soft, #fdecee);
+      border-color: color-mix(in srgb, var(--major-red, #b4232f) 25%, transparent);
+      color: var(--major-red, #b4232f);
     }
 
-    .vehicle-detail-specs .spec-item {
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    .vd-chip[hidden] { display: none; }
+
+    .vd-close { flex: none; margin-top: 2px; }
+
+    .vd-body { padding: 22px 26px 26px; }
+
+    .vd-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
     }
 
-    .vehicle-detail-specs .spec-item:last-child {
-      border-bottom: 0;
-    }
-
-    .vehicle-detail-description {
-      background: #ffffff;
+    .vd-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
       border-radius: 18px;
-      padding: 16px 18px;
-      box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+      background: var(--vd-soft);
+      border: 1px solid var(--vd-line);
+    }
+
+    .vd-media img { width: 100%; height: 100%; object-fit: contain; }
+
+    .vd-media-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--vd-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .vd-media-empty svg { width: 46px; height: 46px; opacity: 0.55; }
+
+    .vd-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+    .vd-price {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--major-red, #b4232f), var(--major-red-dark, #7e1821));
+      color: #fff;
+    }
+
+    .vd-price .vd-label { color: rgba(255, 255, 255, 0.78); }
+
+    .vd-price-value {
+      font-size: clamp(1.3rem, 3vw, 1.65rem);
+      font-weight: 760;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .vd-label {
+      color: var(--vd-muted);
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .vd-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .vd-spec {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      column-gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--vd-soft);
+      border: 1px solid var(--vd-line);
+    }
+
+    .vd-spec[hidden] { display: none; }
+
+    .vd-spec-icon {
+      grid-row: 1 / 3;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--vd-surface);
+      color: var(--major-red, #b4232f);
+      border: 1px solid var(--vd-line);
+    }
+
+    .vd-spec-icon svg { width: 18px; height: 18px; }
+
+    .vd-spec .vd-label { font-size: 0.66rem; line-height: 1.2; }
+
+    .vd-value {
+      font-size: 0.9rem;
+      font-weight: 680;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .vd-about {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--vd-line);
+    }
+
+    .vd-section-title {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      font-weight: 720;
+    }
+
+    .vd-description {
       white-space: pre-line;
       overflow-wrap: anywhere;
-      line-height: 1.6;
-      color: #334155;
-      max-height: min(42vh, 360px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
+      line-height: 1.65;
+      font-size: 0.93rem;
+      color: color-mix(in srgb, var(--vd-text) 85%, var(--vd-muted));
+    }
+
+    .vd-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 26px;
+      border-top: 1px solid var(--vd-line);
+      background: var(--vd-soft);
+    }
+
+    .vd-foot .btn { border-radius: 12px; padding: 0.55rem 1.1rem; font-weight: 650; }
+
+    @media (max-width: 767.98px) {
+      .vd-top { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    @media (max-width: 575.98px) {
+      .vehicle-detail-modal .modal-content { border-radius: 0; }
+      .vd-head { padding: 16px 16px 12px; }
+      .vd-body { padding: 16px; }
+      .vd-media { aspect-ratio: 16 / 10; border-radius: 14px; }
+      .vd-specs { gap: 6px; }
+      .vd-spec { padding: 9px 10px; column-gap: 8px; }
+      .vd-spec-icon { width: 30px; height: 30px; }
+      .vd-foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+      .vd-foot .btn { flex: 1; padding: 0.6rem 0.5rem; }
+      .vd-foot .btn-light { flex: 0 0 auto; }
     }
 
     .credit-action-btn {
@@ -1877,12 +2042,6 @@
                           </div>
                         </div>
                       </div>
-                      {% if vehicle.description_local %}
-                        <div class="showroom-description">
-                          <div class="mm-clamp">{{ vehicle.description_local }}</div>
-                          <button type="button" class="mm-clamp-more" data-clamp-more data-clamp-scope=".showroom-card" data-clamp-open="[data-vehicle-detail-open]" hidden><span data-more>Читать полностью</span><span data-less hidden>Свернуть</span></button>
-                        </div>
-                      {% endif %}
                       <div class="d-flex justify-content-end">
                         <div class="d-flex flex-wrap gap-2 showroom-actions">
                           <button
@@ -3623,74 +3782,77 @@ OOO «MAJOR MOTORS SAM»</div>
     </div>
   </div>
 
-  <div class="modal fade vehicle-detail-modal" id="vehicleDetailModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
-      <div class="modal-content border-0 shadow-lg">
-        <div class="vehicle-detail-hero d-flex justify-content-between align-items-start">
-          <div>
-            <h5 class="modal-title mb-1" id="vehicleDetailModalLabel">Карточка автомобиля</h5>
-            <small id="vehicleDetailSubtitle">—</small>
+  <div class="modal fade vehicle-detail-modal" id="vehicleDetailModal" tabindex="-1" aria-labelledby="vehicleDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+      <div class="modal-content">
+        <div class="vd-head">
+          <div class="vd-head-text">
+            <div class="vd-kicker" id="vehicleDetailSubtitle">—</div>
+            <h5 class="vd-title" id="vehicleDetailModalLabel">Карточка автомобиля</h5>
+            <div class="vd-chips">
+              <span class="vd-chip vd-chip--status" id="vehicleDetailStatus" hidden></span>
+              <span class="vd-chip" id="vehicleDetailCondition" hidden></span>
+            </div>
           </div>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+          <button type="button" class="btn-close vd-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
         </div>
-        <div class="modal-body p-4">
-          <div class="row g-4">
-            <div class="col-12 col-lg-5">
-              <div class="vehicle-detail-media">
-                <div class="ratio ratio-4x3 rounded-4 overflow-hidden bg-white">
-                  <img
-                    class="w-100 h-100 object-fit-contain d-none"
-                    id="vehicleDetailImage"
-                    src=""
-                    alt=""
-                  >
-                  <div
-                    class="d-flex align-items-center justify-content-center text-muted fw-semibold"
-                    id="vehicleDetailImagePlaceholder"
-                  >
-                    Фото отсутствует
-                  </div>
-                </div>
+        <div class="modal-body vd-body">
+          <div class="vd-top">
+            <div class="vd-media">
+              <img class="d-none" id="vehicleDetailImage" src="" alt="">
+              <div class="vd-media-empty" id="vehicleDetailImagePlaceholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M3 13l2-6h14l2 6v4h-2M3 13v4h2M3 13h18"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg>
+                <span>Фото отсутствует</span>
               </div>
-              <div class="vehicle-detail-price mt-3">
-                <div class="text-muted small">Цена</div>
-                <div class="fs-4 fw-semibold text-primary" id="vehicleDetailPrice">—</div>
-              </div>
-
             </div>
-            <div class="col-12 col-lg-7">
-              <div class="vehicle-detail-specs">
-                <div class="spec-item d-flex justify-content-between align-items-center">
-                  <div class="text-muted small">КПП</div>
-                  <div class="fw-semibold" id="vehicleDetailTransmission">—</div>
-                </div>
-                <div class="spec-item d-flex justify-content-between align-items-center">
-                  <div class="text-muted small">Двигатель</div>
-                  <div class="fw-semibold" id="vehicleDetailEngine">—</div>
-                </div>
-                <div class="spec-item d-flex justify-content-between align-items-center">
-                  <div class="text-muted small">Посадочные места</div>
-                  <div class="fw-semibold" id="vehicleDetailSeats">—</div>
-                </div>
-                <div class="spec-item d-flex justify-content-between align-items-center">
-                  <div class="text-muted small">Пробег</div>
-                  <div class="fw-semibold" id="vehicleDetailMileage">—</div>
-                </div>
-                <div class="spec-item d-flex justify-content-between align-items-center">
-                  <div class="text-muted small">Расход</div>
-                  <div class="fw-semibold" id="vehicleDetailConsumption">—</div>
-                </div>
-                <div class="spec-item d-flex justify-content-between align-items-center">
-                  <div class="text-muted small">Запас хода</div>
-                  <div class="fw-semibold" id="vehicleDetailRange">—</div>
-                </div>
+            <div class="vd-side">
+              <div class="vd-price">
+                <span class="vd-label">Цена</span>
+                <span class="vd-price-value" id="vehicleDetailPrice">—</span>
               </div>
-              <div class="mt-4">
-                <div class="text-muted small mb-2">Описание</div>
-                <div class="vehicle-detail-description" id="vehicleDetailDescription">—</div>
+              <div class="vd-specs" id="vehicleDetailSpecs">
+                <div class="vd-spec" data-vd-spec>
+                  <span class="vd-spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v10M12 8v10M18 8v4H6"/></svg></span>
+                  <span class="vd-label">КПП</span>
+                  <span class="vd-value" id="vehicleDetailTransmission">—</span>
+                </div>
+                <div class="vd-spec" data-vd-spec>
+                  <span class="vd-spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h3l2-3h5l2 3h2v3h2v4h-2v2H9l-2-2H4z"/><path d="M10 4h4M12 4v3"/></svg></span>
+                  <span class="vd-label">Двигатель</span>
+                  <span class="vd-value" id="vehicleDetailEngine">—</span>
+                </div>
+                <div class="vd-spec" data-vd-spec>
+                  <span class="vd-spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h5a3 3 0 0 1 3 3v7H7z"/><path d="M5 14h14v3H5zM7 17v3M17 17v3"/></svg></span>
+                  <span class="vd-label">Посадочные места</span>
+                  <span class="vd-value" id="vehicleDetailSeats">—</span>
+                </div>
+                <div class="vd-spec" data-vd-spec>
+                  <span class="vd-spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><path d="M4 19h16"/></svg></span>
+                  <span class="vd-label">Пробег</span>
+                  <span class="vd-value" id="vehicleDetailMileage">—</span>
+                </div>
+                <div class="vd-spec" data-vd-spec>
+                  <span class="vd-spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M4 20h11M7 8h5"/><path d="M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></span>
+                  <span class="vd-label">Расход</span>
+                  <span class="vd-value" id="vehicleDetailConsumption">—</span>
+                </div>
+                <div class="vd-spec" data-vd-spec>
+                  <span class="vd-spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2M10 9l-2 3h4l-2 3"/></svg></span>
+                  <span class="vd-label">Запас хода</span>
+                  <span class="vd-value" id="vehicleDetailRange">—</span>
+                </div>
               </div>
             </div>
           </div>
+          <section class="vd-about" id="vehicleDetailAbout" hidden>
+            <h6 class="vd-section-title">Описание</h6>
+            <div class="vd-description" id="vehicleDetailDescription"></div>
+          </section>
+        </div>
+        <div class="vd-foot">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Закрыть</button>
+          <button type="button" class="btn btn-outline-success" data-vd-action="[data-open-credit]">Кредит</button>
+          <button type="button" class="btn btn-primary" data-vd-action="[data-open-sale]">Продать</button>
         </div>
       </div>
     </div>
@@ -3731,7 +3893,6 @@ OOO «MAJOR MOTORS SAM»</div>
 {% endblock %}
 
 {% block extra_scripts %}
-{% include "crm/_description_clamp.html" %}
   {{ showroom_units|json_script:"showroom-units" }}
   {{ attorney_data|json_script:"attorney-data" }}
   <div id="selected-attorney-id" data-selected-attorney-id="{{ selected_attorney_id|default:'' }}"></div>
@@ -6696,6 +6857,18 @@ OOO «MAJOR MOTORS SAM»</div>
       const modalSeats = document.getElementById('vehicleDetailSeats');
       const modalMileage = document.getElementById('vehicleDetailMileage');
       const modalDescription = document.getElementById('vehicleDetailDescription');
+      const modalAbout = document.getElementById('vehicleDetailAbout');
+      const modalSpecs = document.getElementById('vehicleDetailSpecs');
+      let detailSourceCard = null;
+
+      vehicleDetailModal.querySelectorAll('[data-vd-action]').forEach((action) => {
+        action.addEventListener('click', () => {
+          const target = detailSourceCard && detailSourceCard.querySelector(action.dataset.vdAction);
+          if (!target) return;
+          vehicleDetailModal.addEventListener('hidden.bs.modal', () => target.click(), { once: true });
+          bootstrap.Modal.getOrCreateInstance(vehicleDetailModal).hide();
+        });
+      });
 
       vehicleDetailModal.addEventListener('show.bs.modal', (event) => {
         const button = event.relatedTarget;
@@ -6731,12 +6904,11 @@ OOO «MAJOR MOTORS SAM»</div>
         if (modalPrice) {
           modalPrice.textContent = `${formatNumber(price)} ${currency}`.trim() || '—';
         }
-        if (modalStatus) {
-          modalStatus.textContent = status;
-        }
-        if (modalCondition) {
-          modalCondition.textContent = condition;
-        }
+        [[modalStatus, status], [modalCondition, condition]].forEach(([chip, value]) => {
+          if (!chip) return;
+          chip.textContent = value && value !== '—' ? value : '';
+          chip.hidden = !chip.textContent;
+        });
         if (modalTransmission) {
           modalTransmission.textContent = transmission;
         }
@@ -6756,8 +6928,20 @@ OOO «MAJOR MOTORS SAM»</div>
           modalRange.textContent = range || '—';
         }
         if (modalDescription) {
-          modalDescription.textContent = description || '—';
+          modalDescription.textContent = description;
+          if (modalAbout) modalAbout.hidden = !description.trim();
         }
+        vehicleDetailModal.querySelectorAll('[data-vd-spec]').forEach((spec) => {
+          const value = (spec.querySelector('.vd-value')?.textContent || '').trim();
+          spec.hidden = !value || value === '—';
+        });
+        if (modalSpecs) {
+          modalSpecs.hidden = !modalSpecs.querySelector('[data-vd-spec]:not([hidden])');
+        }
+        detailSourceCard = button.closest('.showroom-card');
+        vehicleDetailModal.querySelectorAll('[data-vd-action]').forEach((action) => {
+          action.hidden = !(detailSourceCard && detailSourceCard.querySelector(action.dataset.vdAction));
+        });
         if (modalImage && modalImagePlaceholder) {
           if (imageSrc) {
             modalImage.src = imageSrc;
