@@ -772,9 +772,15 @@
     .vehicle-detail-description {
       background: #ffffff;
       border-radius: 18px;
-      padding: 18px;
+      padding: 16px 18px;
       box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.25);
       white-space: pre-line;
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+      color: #334155;
+      max-height: min(42vh, 360px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .credit-action-btn {
@@ -1872,7 +1878,10 @@
                         </div>
                       </div>
                       {% if vehicle.description_local %}
-                        <div class="showroom-description">{{ vehicle.description_local }}</div>
+                        <div class="showroom-description">
+                          <div class="mm-clamp">{{ vehicle.description_local }}</div>
+                          <button type="button" class="mm-clamp-more" data-clamp-more data-clamp-scope=".showroom-card" data-clamp-open="[data-vehicle-detail-open]" hidden><span data-more>Читать полностью</span><span data-less hidden>Свернуть</span></button>
+                        </div>
                       {% endif %}
                       <div class="d-flex justify-content-end">
                         <div class="d-flex flex-wrap gap-2 showroom-actions">
@@ -1902,6 +1911,7 @@
                             type="button"
                             data-bs-toggle="modal"
                             data-bs-target="#vehicleDetailModal"
+                            data-vehicle-detail-open
                             data-vehicle-name="{{ vehicle.name }}"
                             data-vehicle-make="{{ vehicle.make }}"
                             data-vehicle-model="{{ vehicle.model }}"
@@ -3721,6 +3731,7 @@ OOO «MAJOR MOTORS SAM»</div>
 {% endblock %}
 
 {% block extra_scripts %}
+{% include "crm/_description_clamp.html" %}
   {{ showroom_units|json_script:"showroom-units" }}
   {{ attorney_data|json_script:"attorney-data" }}
   <div id="selected-attorney-id" data-selected-attorney-id="{{ selected_attorney_id|default:'' }}"></div>

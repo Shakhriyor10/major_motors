@@ -6726,5 +6726,13 @@
  "Узбекское и английское описание необязательны: если их нет, покупатель увидит русское.": [
   "Uzbek and English descriptions are optional: if they are empty, the Russian one is shown.",
   "Oʻzbekcha va inglizcha tavsif majburiy emas: ular boʻlmasa, ruscha tavsif koʻrsatiladi."
+ ],
+ "Читать полностью": [
+  "Read more",
+  "Toʻliq oʻqish"
+ ],
+ "Показать полностью": [
+  "Show more",
+  "Toʻliq koʻrsatish"
  ]
 }

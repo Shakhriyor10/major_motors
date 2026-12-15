@@ -446,7 +446,10 @@
                 </div>
               {% endif %}
               {% if vehicle.description_local %}
-                <div class="text-muted mt-2">{{ vehicle.description_local }}</div>
+                <div class="mt-2">
+                  <div class="text-muted mm-clamp" style="--clamp-lines: 2">{{ vehicle.description_local }}</div>
+                  <button type="button" class="mm-clamp-more" data-clamp-more hidden><span data-more>Показать полностью</span><span data-less hidden>Свернуть</span></button>
+                </div>
               {% endif %}
               {% if vehicle.latest_deal %}
                 <div class="mt-2">
@@ -699,6 +702,7 @@
 {% endblock %}
 
 {% block extra_scripts %}
+{% include "crm/_description_clamp.html" %}
   <script>
     // Colours decide the status: body + interior chosen -> on sale, otherwise inactive.
     (() => {

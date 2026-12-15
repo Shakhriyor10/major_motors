@@ -1,0 +1,60 @@
+<style>
+  .mm-clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--clamp-lines, 3);
+    line-clamp: var(--clamp-lines, 3);
+    overflow: hidden;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  .mm-clamp.is-open {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: none;
+  }
+  .mm-clamp-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 0;
+    background: none;
+    padding: 0;
+    margin-top: 4px;
+    color: #0d6efd;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mm-clamp-more[hidden] { display: none; }
+  .mm-clamp-more:hover { text-decoration: underline; }
+  @media print { .mm-clamp-more { display: none !important; } }
+</style>
+<script>
+  (() => {
+    const setup = (box) => {
+      const button = box.nextElementSibling;
+      if (!button || !button.matches('[data-clamp-more]')) return;
+      const update = () => {
+        if (box.classList.contains('is-open')) return;
+        button.hidden = !box.clientHeight || box.scrollHeight <= box.clientHeight + 1;
+      };
+      update();
+      if (window.ResizeObserver) new ResizeObserver(update).observe(box);
+      button.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (button.dataset.clampOpen) {
+          const scope = button.closest(button.dataset.clampScope || 'body');
+          const opener = scope && scope.querySelector(button.dataset.clampOpen);
+          if (opener) { opener.click(); return; }
+        }
+        const open = box.classList.toggle('is-open');
+        button.querySelector('[data-more]').hidden = open;
+        button.querySelector('[data-less]').hidden = !open;
+      });
+    };
+    const init = () => document.querySelectorAll('.mm-clamp').forEach(setup);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+</script>
