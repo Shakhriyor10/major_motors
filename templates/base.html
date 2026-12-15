@@ -144,13 +144,18 @@
       body.nav-sidebar main, body.nav-sidebar footer { margin-left:260px; }
       body.nav-sidebar main.container { max-width:calc(100% - 290px); }
     }
+      /* A long menu (several languages, many sections) wraps instead of running off the screen. */
+    @media (min-width: 992px) {
+      body:not(.nav-sidebar) .navbar-collapse, body:not(.nav-sidebar) .navbar-nav { min-width:0; }
+      body:not(.nav-sidebar) .navbar-nav { flex-wrap:wrap; }
+    }
   </style>
 </head>
-<body class="bg-light theme-body theme-{{ site_theme.preset|default:'classic' }} nav-{{ site_theme.navigation|default:'top' }} cards-{{ site_theme.card_style|default:'elevated' }} vehicle-cards-{{ site_theme.vehicle_card_style|default:'horizontal' }}{% if site_theme.compact %} compact-ui{% endif %}" data-cash-uzs="{{ cash_account.uzs_balance|default:0|unlocalize }}"
-      data-cash-usd="{{ cash_account.usd_balance|default:0|unlocalize }}"
-      data-bank-uzs="{{ bank_account.uzs_balance|default:0|unlocalize }}"
-      data-bank-usd="{{ bank_account.usd_balance|default:0|unlocalize }}"
-      data-cash-rate="{{ cash_rate|default:0|unlocalize }}"
+<body class="bg-light theme-body theme-{{ site_theme.preset|default:'classic' }} nav-{{ site_theme.navigation|default:'top' }} cards-{{ site_theme.card_style|default:'elevated' }} vehicle-cards-{{ site_theme.vehicle_card_style|default:'horizontal' }}{% if site_theme.compact %} compact-ui{% endif %}" data-cash-uzs="{% if access.cash %}{{ cash_account.uzs_balance|default:0|unlocalize }}{% else %}0{% endif %}"
+      data-cash-usd="{% if access.cash %}{{ cash_account.usd_balance|default:0|unlocalize }}{% else %}0{% endif %}"
+      data-bank-uzs="{% if access.cash %}{{ bank_account.uzs_balance|default:0|unlocalize }}{% else %}0{% endif %}"
+      data-bank-usd="{% if access.cash %}{{ bank_account.usd_balance|default:0|unlocalize }}{% else %}0{% endif %}"
+      data-cash-rate="{% if access.cash %}{{ cash_rate|default:0|unlocalize }}{% else %}0{% endif %}"
       data-cash-updated="{{ cash_account.updated_at|date:'c' }}">
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark d-print-none">
     <div class="container-fluid">
@@ -161,13 +166,13 @@
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item"><a class="nav-link" href="/">Главная</a></li>
-          <li class="nav-item"><a class="nav-link" href="/dashboard/">Дашборд</a></li>
-          <li class="nav-item"><a class="nav-link" href="/customers/">Клиенты</a></li>
-          <li class="nav-item"><a class="nav-link" href="/leads/">Лиды</a></li>
-          {% if request.user.is_authenticated %}
+          {% if access.dashboard %}<li class="nav-item"><a class="nav-link" href="/dashboard/">Дашборд</a></li>{% endif %}
+          {% if access.customers %}<li class="nav-item"><a class="nav-link" href="/customers/">Клиенты</a></li>{% endif %}
+          {% if access.leads %}<li class="nav-item"><a class="nav-link" href="/leads/">Лиды</a></li>{% endif %}
+          {% if request.user.is_authenticated and access.direct %}
             <li class="nav-item"><a class="nav-link d-flex align-items-center gap-1" href="{% url 'direct' %}">Директ <span id="nav-direct-badge" class="badge rounded-pill bg-danger{% if not direct_unread_chats %} d-none{% endif %}">{{ direct_unread_chats|default:'' }}</span></a></li>
           {% endif %}
-          {% if request.user.is_superuser or not perms.crm.blocked_from_autosalon %}
+          {% if access.autosalon and access.inventory %}
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Автосалон</a>
               <ul class="dropdown-menu">
@@ -175,20 +180,34 @@
                 <li><a class="dropdown-item" href="/inventory/">Общий список</a></li>
               </ul>
             </li>
+          {% elif access.autosalon %}
+            <li class="nav-item"><a class="nav-link" href="/autosalon/">Автосалон</a></li>
+          {% elif access.inventory %}
+            <li class="nav-item"><a class="nav-link" href="/inventory/">Общий список</a></li>
           {% endif %}
-          <li class="nav-item"><a class="nav-link" href="/deals/">Сделки</a></li>
-          <li class="nav-item"><a class="nav-link" href="/cash/">Касса</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'theme-settings' %}">Настройки</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'lounge' %}">Салон</a></li>
+          {% if access.deals %}<li class="nav-item"><a class="nav-link" href="/deals/">Сделки</a></li>{% endif %}
+          {% if access.cash %}<li class="nav-item"><a class="nav-link" href="/cash/">Касса</a></li>{% endif %}
+          {% if access.settings %}<li class="nav-item"><a class="nav-link" href="{% url 'theme-settings' %}">Настройки</a></li>{% endif %}
+          {% if access.lounge %}<li class="nav-item"><a class="nav-link" href="{% url 'lounge' %}">Салон</a></li>{% endif %}
         </ul>
         <div class="d-flex align-items-center gap-3 text-white">
           {% include 'crm/_language_switch.html' %}
           {% if request.user.is_authenticated %}
-            <div class="text-end">
-              <div class="small text-white-50">Пользователь</div>
-              <div class="fw-semibold">{{ request.user.get_username }}</div>
+            <div class="dropdown user-menu">
+              <button class="btn btn-link text-white text-decoration-none text-end p-0 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="d-block small text-white-50">Пользователь</span>
+                <span class="fw-semibold">{{ request.user.get_username }}</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                {% if request.user.is_superuser %}
+                  <li><a class="dropdown-item" href="{% url 'users' %}">Пользователи и доступ</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                {% endif %}
+                <li>
+                  <form method="post" action="{% url 'logout' %}" class="m-0">{% csrf_token %}<button class="dropdown-item" type="submit">Выйти</button></form>
+                </li>
+              </ul>
             </div>
-            <a class="btn btn-outline-light btn-sm" href="{% url 'logout' %}">Выйти</a>
           {% endif %}
         </div>
       </div>
@@ -276,7 +295,7 @@
           </div>
         </div>
         <div class="modal-footer">
-          <a class="btn btn-primary" href="/cash/">Открыть кассу</a>
+          {% if access.cash %}<a class="btn btn-primary" href="/cash/">Открыть кассу</a>{% endif %}
         </div>
       </div>
     </div>

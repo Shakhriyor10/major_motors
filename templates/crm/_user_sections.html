@@ -1,0 +1,20 @@
+<fieldset class="user-sections" data-sections>
+  <legend class="form-label fw-semibold mb-1">Доступные разделы</legend>
+  <p class="text-muted small mb-2">Снимите галочку, чтобы закрыть раздел: он пропадёт из меню, а по ссылке откроется «Нет доступа».</p>
+  <div class="row g-2">
+    {% for section in sections %}
+      <div class="col-12 col-sm-6 col-lg-4">
+        <label class="section-option">
+          <input class="form-check-input" type="checkbox" name="sections" value="{{ section.key }}"{% if section.open %} checked{% endif %}>
+          <span><span class="d-block fw-semibold">{{ section.label }}</span>{% if section.hint %}<span class="d-block small text-muted">{{ section.hint }}</span>{% endif %}</span>
+        </label>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="d-flex gap-2 mt-2">
+    <button type="button" class="btn btn-link btn-sm p-0" data-all="1">Открыть все</button>
+    <span class="text-muted">·</span>
+    <button type="button" class="btn btn-link btn-sm p-0" data-all="0">Закрыть все</button>
+  </div>
+</fieldset>
+<p class="admin-note text-muted small mb-0" hidden>Администратор видит все разделы и управляет пользователями.</p>

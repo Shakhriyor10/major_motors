@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Пользователи · Major Motors{% endblock %}
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+      <h1 class="h3 mb-1">Пользователи</h1>
+      <p class="text-muted mb-0">У каждого сотрудника свой логин и пароль. Здесь же открываются и закрываются разделы.</p>
+    </div>
+    <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#new-user" aria-expanded="{% if errors %}true{% else %}false{% endif %}" aria-controls="new-user">+ Новый пользователь</button>
+  </div>
+
+  {% for message in messages %}<div class="alert alert-success">{{ message }}</div>{% endfor %}
+
+  <div class="collapse{% if errors %} show{% endif %}" id="new-user">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Новый пользователь</h2>
+        {% if errors %}<div class="alert alert-danger"><ul class="mb-0">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+        <form method="post" data-user-form autocomplete="off">
+          {% csrf_token %}
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="form-label" for="new-username">Логин</label>
+              <input class="form-control" id="new-username" name="username" value="{{ form.username }}" maxlength="150" required autocomplete="off" autocapitalize="none" spellcheck="false">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="new-first-name">Имя</label>
+              <input class="form-control" id="new-first-name" name="first_name" value="{{ form.first_name }}" maxlength="150">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="new-last-name">Фамилия</label>
+              <input class="form-control" id="new-last-name" name="last_name" value="{{ form.last_name }}" maxlength="150">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="new-password">Пароль</label>
+              <input class="form-control" id="new-password" name="password" type="password" required autocomplete="new-password">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="new-password2">Пароль ещё раз</label>
+              <input class="form-control" id="new-password2" name="password2" type="password" required autocomplete="new-password">
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+              <label class="form-check mb-2"><input class="form-check-input" type="checkbox" data-show-password> <span class="form-check-label">Показать пароль</span></label>
+            </div>
+            <div class="col-12">
+              <div class="form-text mt-0">Пароль: не короче 8 символов, не только цифры и не похож на логин.</div>
+            </div>
+          </div>
+          <label class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" name="is_admin" value="1"{% if form.is_admin %} checked{% endif %}>
+            <span class="form-check-label"><b>Администратор</b> — все разделы и управление пользователями</span>
+          </label>
+          {% include "crm/_user_sections.html" %}
+          <div class="d-flex justify-content-end mt-3">
+            <button class="btn btn-primary" type="submit">Создать пользователя</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Логин</th>
+            <th>Имя</th>
+            <th>Тип</th>
+            <th class="d-none d-md-table-cell">Закрытые разделы</th>
+            <th class="d-none d-lg-table-cell">Последний вход</th>
+            <th class="text-end"><span class="visually-hidden">Действия</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr class="{% if not row.user.is_active %}text-muted{% endif %}">
+              <td class="fw-semibold">{{ row.user.username }}{% if row.user.pk == request.user.pk %} <span class="badge text-bg-light border">вы</span>{% endif %}</td>
+              <td>{{ row.user.get_full_name|default:"—" }}{% if row.closed and row.kind != 'admin' %}<div class="small text-muted d-md-none">Закрыто: {{ row.closed|length }}</div>{% endif %}</td>
+              <td>
+                {% if row.kind == 'admin' %}<span class="badge text-bg-danger">Администратор</span>
+                {% elif row.kind == 'accountant' %}<span class="badge text-bg-info">Бухгалтер</span>
+                {% else %}<span class="badge text-bg-secondary">Сотрудник</span>{% endif %}
+                {% if not row.user.is_active %}<span class="badge text-bg-dark">Вход отключён</span>{% endif %}
+              </td>
+              <td class="small d-none d-md-table-cell">
+                {% if row.kind == 'admin' %}<span class="text-muted">Все открыты</span>
+                {% elif row.closed %}{{ row.closed|join:", " }}
+                {% else %}<span class="text-muted">Нет</span>{% endif %}
+              </td>
+              <td class="small text-nowrap d-none d-lg-table-cell">{{ row.user.last_login|date:"d.m.Y H:i"|default:"—" }}</td>
+              <td class="text-end"><a class="btn btn-outline-primary btn-sm" href="{% url 'user-edit' row.user.pk %}">Изменить</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% include "crm/_user_form_script.html" %}
+{% endblock %}

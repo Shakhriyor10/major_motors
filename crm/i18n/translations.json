@@ -6498,5 +6498,217 @@
  "Сообщение этого типа Instagram не передаёт": [
   "Instagram does not pass on this type of message",
   "Instagram bu turdagi xabarni uzatmaydi"
+ ],
+ "Пользователи": [
+  "Users",
+  "Foydalanuvchilar"
+ ],
+ "Доступные разделы": [
+  "Available sections",
+  "Ochiq boʻlimlar"
+ ],
+ "Снимите галочку, чтобы закрыть раздел: он пропадёт из меню, а по ссылке откроется «Нет доступа».": [
+  "Untick a section to close it: it disappears from the menu, and its link shows “No access”.",
+  "Boʻlimni yopish uchun belgini olib tashlang: u menyudan yoʻqoladi, havola orqali esa «Ruxsat yoʻq» ochiladi."
+ ],
+ "Открыть все": [
+  "Open all",
+  "Hammasini ochish"
+ ],
+ "Закрыть все": [
+  "Close all",
+  "Hammasini yopish"
+ ],
+ "Администратор видит все разделы и управляет пользователями.": [
+  "An administrator sees all sections and manages users.",
+  "Administrator barcha boʻlimlarni koʻradi va foydalanuvchilarni boshqaradi."
+ ],
+ "Нет доступа · Major Motors": [
+  "No access · Major Motors",
+  "Ruxsat yoʻq · Major Motors"
+ ],
+ "Нет доступа к этому разделу": [
+  "No access to this section",
+  "Bu boʻlimga ruxsat yoʻq"
+ ],
+ "Администратор закрыл для вас этот раздел. Если он нужен для работы, обратитесь к администратору.": [
+  "The administrator has closed this section for you. If you need it for work, contact the administrator.",
+  "Administrator bu boʻlimni siz uchun yopgan. Ish uchun kerak boʻlsa, administratorga murojaat qiling."
+ ],
+ "Перейти к доступным разделам": [
+  "Go to available sections",
+  "Ochiq boʻlimlarga oʻtish"
+ ],
+ "Для вашей учётной записи не открыт ни один раздел. Обратитесь к администратору.": [
+  "No section is open for your account. Contact the administrator.",
+  "Hisobingiz uchun birorta boʻlim ochilmagan. Administratorga murojaat qiling."
+ ],
+ "{0} · Пользователи · Major Motors": [
+  "{0} · Users · Major Motors",
+  "{0} · Foydalanuvchilar · Major Motors"
+ ],
+ "← Все пользователи": [
+  "← All users",
+  "← Barcha foydalanuvchilar"
+ ],
+ "Бухгалтер: входит в кабинет бухгалтера на /accountant/login/.": [
+  "Accountant: signs in to the accountant area at /accountant/login/.",
+  "Buxgalter: buxgalter kabinetiga /accountant/login/ orqali kiradi."
+ ],
+ "Вход разрешён": [
+  "Sign-in allowed",
+  "Kirishga ruxsat"
+ ],
+ "— снимите, чтобы сотрудник больше не мог войти": [
+  "— untick so the employee can no longer sign in",
+  "— xodim boshqa kira olmasligi uchun belgini olib tashlang"
+ ],
+ "— все разделы и управление пользователями": [
+  "— all sections and user management",
+  "— barcha boʻlimlar va foydalanuvchilarni boshqarish"
+ ],
+ "Это ваша учётная запись: себе нельзя отключить вход или права администратора.": [
+  "This is your account: you cannot turn off your own sign-in or administrator rights.",
+  "Bu sizning hisobingiz: oʻzingizga kirishni yoki administrator huquqlarini oʻchirib boʻlmaydi."
+ ],
+ "Новый пароль": [
+  "New password",
+  "Yangi parol"
+ ],
+ "Оставьте пустым, чтобы пароль не менялся.": [
+  "Leave empty to keep the password.",
+  "Parol oʻzgarmasligi uchun boʻsh qoldiring."
+ ],
+ "Пароль ещё раз": [
+  "Password again",
+  "Parolni takrorlang"
+ ],
+ "Показать пароль": [
+  "Show password",
+  "Parolni koʻrsatish"
+ ],
+ "Пользователи · Major Motors": [
+  "Users · Major Motors",
+  "Foydalanuvchilar · Major Motors"
+ ],
+ "У каждого сотрудника свой логин и пароль. Здесь же открываются и закрываются разделы.": [
+  "Every employee has their own login and password. Sections are opened and closed here too.",
+  "Har bir xodimning oʻz logini va paroli bor. Boʻlimlar ham shu yerda ochiladi va yopiladi."
+ ],
+ "+ Новый пользователь": [
+  "+ New user",
+  "+ Yangi foydalanuvchi"
+ ],
+ "Новый пользователь": [
+  "New user",
+  "Yangi foydalanuvchi"
+ ],
+ "Пароль: не короче 8 символов, не только цифры и не похож на логин.": [
+  "Password: at least 8 characters, not only digits and not like the login.",
+  "Parol: kamida 8 belgi, faqat raqamlardan iborat emas va loginga oʻxshamasin."
+ ],
+ "Создать пользователя": [
+  "Create user",
+  "Foydalanuvchi yaratish"
+ ],
+ "Тип": [
+  "Type",
+  "Turi"
+ ],
+ "Закрытые разделы": [
+  "Closed sections",
+  "Yopiq boʻlimlar"
+ ],
+ "Последний вход": [
+  "Last sign-in",
+  "Oxirgi kirish"
+ ],
+ "вы": [
+  "you",
+  "siz"
+ ],
+ "Вход отключён": [
+  "Sign-in off",
+  "Kirish oʻchirilgan"
+ ],
+ "Все открыты": [
+  "All open",
+  "Hammasi ochiq"
+ ],
+ "Нет": [
+  "None",
+  "Yoʻq"
+ ],
+ "Вкладка в Автосалоне": [
+  "Tab in the Showroom",
+  "Avtosalondagi boʻlim"
+ ],
+ "Игры для сотрудников": [
+  "Games for staff",
+  "Xodimlar uchun oʻyinlar"
+ ],
+ "Дизайн системы": [
+  "System design",
+  "Tizim dizayni"
+ ],
+ "Нет доступа к этому разделу.": [
+  "No access to this section.",
+  "Bu boʻlimga ruxsat yoʻq."
+ ],
+ "Доступ пользователя": [
+  "User access",
+  "Foydalanuvchi ruxsati"
+ ],
+ "Доступ пользователей": [
+  "User access",
+  "Foydalanuvchilar ruxsati"
+ ],
+ "Укажите логин.": [
+  "Enter a login.",
+  "Loginni kiriting."
+ ],
+ "Укажите пароль.": [
+  "Enter a password.",
+  "Parolni kiriting."
+ ],
+ "Пользователь {0} создан.": [
+  "User {0} has been created.",
+  "{0} foydalanuvchisi yaratildi."
+ ],
+ "Себе нельзя снять права администратора или отключить вход.": [
+  "You cannot remove your own administrator rights or sign-in.",
+  "Oʻzingizdan administrator huquqlarini olib yoki kirishni oʻchirib boʻlmaydi."
+ ],
+ "Должен остаться хотя бы один действующий администратор.": [
+  "At least one active administrator must remain.",
+  "Kamida bitta faol administrator qolishi kerak."
+ ],
+ "Изменения для {0} сохранены.": [
+  "Changes for {0} have been saved.",
+  "{0} uchun oʻzgarishlar saqlandi."
+ ],
+ "Логин должен быть не длиннее 150 символов.": [
+  "The login must not be longer than 150 characters.",
+  "Login 150 belgidan oshmasligi kerak."
+ ],
+ "Пользователь с таким логином уже есть.": [
+  "A user with this login already exists.",
+  "Bunday loginli foydalanuvchi allaqachon bor."
+ ],
+ "Пароли не совпадают.": [
+  "The passwords do not match.",
+  "Parollar mos kelmadi."
+ ],
+ "В логине можно использовать только буквы, цифры и символы @ . + - _": [
+  "The login may contain only letters, digits and @ . + - _",
+  "Loginda faqat harflar, raqamlar va @ . + - _ belgilari boʻlishi mumkin"
+ ],
+ "Пользователи и доступ": [
+  "Users and access",
+  "Foydalanuvchilar va ruxsatlar"
+ ],
+ "Закрыто: {0}": [
+  "Closed: {0}",
+  "Yopiq: {0}"
  ]
 }

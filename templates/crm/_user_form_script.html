@@ -1,0 +1,25 @@
+<style>
+  .section-option{display:flex;gap:.6rem;align-items:flex-start;height:100%;padding:.6rem .75rem;border:1px solid var(--bs-border-color);border-radius:10px;cursor:pointer}
+  .section-option:has(input:checked){border-color:var(--bs-primary);background:rgba(var(--bs-primary-rgb),.06)}
+  .section-option input{margin-top:.2rem;flex:none}
+</style>
+<script>
+  document.querySelectorAll('form[data-user-form]').forEach((form) => {
+    const admin = form.querySelector('[name=is_admin]');
+    const sections = form.querySelector('[data-sections]');
+    const note = form.querySelector('.admin-note');
+    const sync = () => {
+      const on = admin && admin.checked;
+      sections.hidden = on;
+      note.hidden = !on;
+    };
+    admin && admin.addEventListener('change', sync);
+    form.querySelectorAll('[data-all]').forEach((button) => button.addEventListener('click', () => {
+      sections.querySelectorAll('[name=sections]').forEach((box) => { box.checked = button.dataset.all === '1'; });
+    }));
+    form.querySelectorAll('[data-show-password]').forEach((box) => box.addEventListener('change', () => {
+      form.querySelectorAll('input[name=password], input[name=password2]').forEach((input) => { input.type = box.checked ? 'text' : 'password'; });
+    }));
+    sync();
+  });
+</script>

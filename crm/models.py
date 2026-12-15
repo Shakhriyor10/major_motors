@@ -100,6 +100,20 @@ class EmployeeProfile(TimeStampedModel):
         return f'{self.user} ({self.role.get_name_display()})'
 
 
+class UserAccess(TimeStampedModel):
+    """Sections of the CRM closed for one user (see crm/access.py). Administrators see everything."""
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='crm_access')
+    blocked_sections = models.JSONField(default=list, blank=True)
+
+    class Meta:
+        verbose_name = tr_lazy('Доступ пользователя')
+        verbose_name_plural = tr_lazy('Доступ пользователей')
+
+    def __str__(self):
+        return str(self.user)
+
+
 class AuditEntry(models.Model):
     class ActionType(models.TextChoices):
         CREATE = 'create', tr_lazy('Создание')

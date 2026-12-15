@@ -3,6 +3,8 @@ from django.urls import path
 from django.views.generic import TemplateView
 
 from . import views
+from . import access
+from . import users_views
 from . import lead_intake
 from . import direct_views
 from . import checkers as checkers_views
@@ -34,7 +36,9 @@ urlpatterns = [
     path('accountant/salaries/api/', views.accountant_salary_api, name='accountant-salary-api'),
     path('login/', auth_views.LoginView.as_view(), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
-    path('', views.home, name='home'),
+    path('', access.home, name='home'),
+    path('users/', users_views.users, name='users'),
+    path('users/<int:user_id>/', users_views.user_edit, name='user-edit'),
     path('dashboard/', views.dashboard, name='dashboard'),
     path('settings/', views.theme_settings, name='theme-settings'),
     path('roles/', views.roles, name='roles'),

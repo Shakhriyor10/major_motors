@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ edited.username }} · Пользователи · Major Motors{% endblock %}
+{% block content %}
+  <div class="mb-3">
+    <a class="text-decoration-none" href="{% url 'users' %}">← Все пользователи</a>
+    <h1 class="h3 mt-2 mb-0">{{ edited.username }}</h1>
+    {% if kind == 'accountant' %}<p class="text-muted small mb-0">Бухгалтер: входит в кабинет бухгалтера на /accountant/login/.</p>{% endif %}
+  </div>
+  <div class="card shadow-sm" style="max-width:980px">
+    <div class="card-body">
+      {% if errors %}<div class="alert alert-danger"><ul class="mb-0">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+      <form method="post" data-user-form autocomplete="off">
+        {% csrf_token %}
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label" for="edit-first-name">Имя</label>
+            <input class="form-control" id="edit-first-name" name="first_name" value="{% if posted %}{{ posted.first_name }}{% else %}{{ edited.first_name }}{% endif %}" maxlength="150">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="edit-last-name">Фамилия</label>
+            <input class="form-control" id="edit-last-name" name="last_name" value="{% if posted %}{{ posted.last_name }}{% else %}{{ edited.last_name }}{% endif %}" maxlength="150">
+          </div>
+        </div>
+        <div class="d-flex flex-column gap-2 mb-3">
+          <label class="form-check mb-0">
+            <input class="form-check-input" type="checkbox" name="is_active" value="1"{% if posted %}{% if posted.is_active %} checked{% endif %}{% elif edited.is_active %} checked{% endif %}{% if is_self %} disabled{% endif %}>
+            <span class="form-check-label"><b>Вход разрешён</b> — снимите, чтобы сотрудник больше не мог войти</span>
+          </label>
+          <label class="form-check mb-0">
+            <input class="form-check-input" type="checkbox" name="is_admin" value="1"{% if posted %}{% if posted.is_admin %} checked{% endif %}{% elif edited.is_superuser %} checked{% endif %}{% if is_self %} disabled{% endif %}>
+            <span class="form-check-label"><b>Администратор</b> — все разделы и управление пользователями</span>
+          </label>
+          {% if is_self %}
+            <input type="hidden" name="is_active" value="1"><input type="hidden" name="is_admin" value="1">
+            <span class="small text-muted">Это ваша учётная запись: себе нельзя отключить вход или права администратора.</span>
+          {% endif %}
+        </div>
+        <div class="mb-3">
+          {% include "crm/_user_sections.html" %}
+        </div>
+        <fieldset class="border-top pt-3">
+          <legend class="form-label fw-semibold mb-1">Новый пароль</legend>
+          <p class="text-muted small mb-2">Оставьте пустым, чтобы пароль не менялся.</p>
+          <div class="row g-3">
+            <div class="col-md-4"><input class="form-control" name="password" type="password" autocomplete="new-password" aria-label="Новый пароль" placeholder="Новый пароль"></div>
+            <div class="col-md-4"><input class="form-control" name="password2" type="password" autocomplete="new-password" aria-label="Пароль ещё раз" placeholder="Пароль ещё раз"></div>
+            <div class="col-md-4 d-flex align-items-center"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" data-show-password> <span class="form-check-label">Показать пароль</span></label></div>
+          </div>
+        </fieldset>
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <a class="btn btn-outline-secondary" href="{% url 'users' %}">Отмена</a>
+          <button class="btn btn-primary" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% include "crm/_user_form_script.html" %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Нет доступа · Major Motors{% endblock %}
+{% block content %}
+  <div class="card shadow-sm mx-auto" style="max-width:520px">
+    <div class="card-body text-center p-4">
+      <div class="display-6 mb-2" aria-hidden="true">🔒</div>
+      <h1 class="h4">Нет доступа к этому разделу</h1>
+      {% if next_page %}
+        <p class="text-muted">Администратор закрыл для вас этот раздел. Если он нужен для работы, обратитесь к администратору.</p>
+        <a class="btn btn-primary" href="{{ next_page }}">Перейти к доступным разделам</a>
+      {% else %}
+        <p class="text-muted mb-0">Для вашей учётной записи не открыт ни один раздел. Обратитесь к администратору.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

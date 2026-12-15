@@ -58,6 +58,7 @@ from .models import (
 )
 from .colors import BODY_COLORS, BODY_LABELS, INTERIOR_COLORS, INTERIOR_LABELS, clean_keys
 from .i18n import current_language, plural, tr, tr_lazy
+from .access import can_open
 from .lead_intake import source_label
 from .search import phone_q
 from .lead_cars import (
@@ -226,11 +227,6 @@ def _get_passport_parts(request, fallback_series='', fallback_number=''):
     if passport_combined:
         passport_series, passport_number = _split_passport_combined(passport_combined)
     return passport_series, passport_number
-
-
-@login_required
-def home(request):
-    return redirect('autosalon')
 
 
 def _normalize_range_km(value):
@@ -1990,7 +1986,7 @@ def autosalon(request):
         VehicleOption.objects.get_or_create(name=option_name)
     options_qs = VehicleOption.objects.order_by('name')
 
-    can_access_attorney = request.user.is_superuser or request.user.has_perm('crm.view_powerofattorney')
+    can_access_attorney = can_open(request.user, 'attorney')
 
     if request.method == 'POST':
         action = request.POST.get('action')
