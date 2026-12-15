@@ -1,0 +1,102 @@
+{# Loading animation while the next page opens. Included at the end of <body> on every page. #}
+<div id="mm-loader" aria-hidden="true">
+  <div class="mm-loader-bar"></div>
+  <div class="mm-loader-veil">
+    <div class="mm-loader-card">
+      <span class="mm-loader-ring"></span>
+      <span class="mm-loader-brand">Major Motors</span>
+      <span class="mm-loader-dots"><i></i><i></i><i></i></span>
+    </div>
+  </div>
+</div>
+<style>
+  #mm-loader { --mm-accent: var(--major-red, #b4232f); position: fixed; inset: 0; z-index: 2000; pointer-events: none; }
+  #mm-loader .mm-loader-bar {
+    position: absolute; top: 0; left: 0; height: 3px; width: 0; opacity: 0; border-radius: 0 3px 3px 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--mm-accent) 55%, #fff), var(--mm-accent));
+    box-shadow: 0 0 10px color-mix(in srgb, var(--mm-accent) 70%, transparent);
+  }
+  #mm-loader.is-active .mm-loader-bar { opacity: 1; animation: mm-bar 9s cubic-bezier(.08, .7, .2, 1) forwards; }
+  #mm-loader .mm-loader-veil {
+    position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden;
+    background: rgba(245, 246, 248, .55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    transition: opacity .25s ease, visibility 0s linear .25s;
+  }
+  #mm-loader.is-slow .mm-loader-veil { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .25s ease; }
+  #mm-loader .mm-loader-card {
+    display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 30px; border-radius: 18px;
+    background: #fff; box-shadow: 0 18px 50px rgba(20, 24, 31, .16); transform: translateY(6px) scale(.97);
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+  }
+  #mm-loader.is-slow .mm-loader-card { transform: none; }
+  #mm-loader .mm-loader-ring {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0 15%, var(--mm-accent));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+    animation: mm-spin .8s linear infinite;
+  }
+  #mm-loader .mm-loader-brand { font: 700 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #20242a; }
+  #mm-loader .mm-loader-dots { display: flex; gap: 5px; }
+  #mm-loader .mm-loader-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--mm-accent); animation: mm-dot 1s ease-in-out infinite; }
+  #mm-loader .mm-loader-dots i:nth-child(2) { animation-delay: .15s; }
+  #mm-loader .mm-loader-dots i:nth-child(3) { animation-delay: .3s; }
+  body.theme-midnight #mm-loader .mm-loader-veil, body.theme-graphite #mm-loader .mm-loader-veil { background: rgba(8, 12, 20, .5); }
+  body.theme-midnight #mm-loader .mm-loader-card, body.theme-graphite #mm-loader .mm-loader-card { background: var(--theme-surface); }
+  body.theme-midnight #mm-loader .mm-loader-brand, body.theme-graphite #mm-loader .mm-loader-brand { color: var(--theme-text); }
+  /* The new page shows up softly. */
+  body > main, body > .login-wrapper, body > .wrap, body > main.wrap, body > main.login { animation: mm-page-in .35s ease-out; }
+  @keyframes mm-bar { 0% { width: 0 } 10% { width: 35% } 40% { width: 70% } 100% { width: 92% } }
+  @keyframes mm-spin { to { transform: rotate(1turn) } }
+  @keyframes mm-dot { 0%, 100% { opacity: .25; transform: translateY(0) } 50% { opacity: 1; transform: translateY(-4px) } }
+  @keyframes mm-page-in { from { opacity: 0 } }
+  @media (prefers-reduced-motion: reduce) {
+    #mm-loader .mm-loader-ring, #mm-loader .mm-loader-dots i, body > main, body > .login-wrapper, body > .wrap, body > main.login { animation: none; }
+    #mm-loader.is-active .mm-loader-bar { animation: none; width: 70%; }
+  }
+  @media print { #mm-loader { display: none !important; } }
+</style>
+<script>
+  (function () {
+    const loader = document.getElementById('mm-loader');
+    if (!loader || window.mmLoader) return;
+    let slowTimer = null;
+    let safetyTimer = null;
+    const show = () => {
+      if (loader.classList.contains('is-active')) return;
+      loader.classList.add('is-active');
+      slowTimer = setTimeout(() => loader.classList.add('is-slow'), 350);
+      // A file download or a stopped request leaves the page as it is: do not keep the veil forever.
+      safetyTimer = setTimeout(hide, 15000);
+    };
+    const hide = () => {
+      clearTimeout(slowTimer);
+      clearTimeout(safetyTimer);
+      loader.classList.remove('is-active', 'is-slow');
+    };
+    window.mmLoader = { show, hide };
+
+    // Listening on window: the page's own handlers run first and may cancel the navigation.
+    window.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest && event.target.closest('a[href]');
+      if (!link || link.hasAttribute('download') || link.hasAttribute('data-bs-toggle') || link.hasAttribute('data-no-loader')) return;
+      if (link.target && link.target !== '_self') return;
+      const href = link.getAttribute('href') || '';
+      if (!href || href.startsWith('#')) return;
+      const url = new URL(link.href, window.location.href);
+      if (!/^https?:$/.test(url.protocol) || url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) return;
+      if (url.pathname.startsWith('/media/') || /\.(pdf|xlsx?|csv|docx?|zip|jpe?g|png|webp|gif|mp4)$/i.test(url.pathname)) return;
+      show();
+    });
+    window.addEventListener('submit', (event) => {
+      const form = event.target;
+      if (event.defaultPrevented || form.hasAttribute('data-no-loader')) return;
+      if (form.target && form.target !== '_self') return;
+      show();
+    });
+    // Back/forward from the browser cache shows the old page again.
+    window.addEventListener('pageshow', hide);
+  })();
+</script>

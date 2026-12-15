@@ -177,6 +177,7 @@
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
       overflow: hidden;
+      isolation: isolate; /* keeps the photo inside the rounded corners while the card moves */
     }
 
     .showroom-card:hover {

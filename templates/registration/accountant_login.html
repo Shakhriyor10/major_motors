@@ -10,4 +10,5 @@
 <body><main class="login"><div style="float:right;margin-right:-8px">{% include 'crm/_language_switch.html' %}</div><div class="mark">₮</div><div class="brand">Major Motors · Финансы</div><h1>Кабинет бухгалтера</h1><p>Войдите с учётной записью главного бухгалтера.</p>
   {% if error %}<div class="error">Неверный логин или пароль, либо у пользователя нет доступа к кабинету.</div>{% endif %}
   <form method="post">{% csrf_token %}<div class="field"><label for="username">Логин</label><input id="username" name="username" autocomplete="username" required autofocus></div><div class="field"><label for="password">Пароль</label><input id="password" name="password" type="password" autocomplete="current-password" required></div><button type="submit">Войти в кабинет</button></form>
-</main></body></html>
+</main>{% include 'crm/_page_loader.html' %}
+</body></html>

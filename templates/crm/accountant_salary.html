@@ -52,5 +52,6 @@
     document.querySelectorAll('.money-input').forEach(input=>input.addEventListener('input',()=>formatAmount(input)));
     el('close-dialog').onclick=closeDialog;el('overlay').addEventListener('click',event=>{if(event.target===el('overlay'))closeDialog()});el('overlay').querySelectorAll('[data-cancel]').forEach(button=>button.onclick=closeDialog);document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDialog()});el('prev').onclick=()=>load(state.page-1);el('next').onclick=()=>load(state.page+1);el('month').value=today.slice(0,7);el('month').addEventListener('change',()=>load(1));el('search').addEventListener('input',()=>{clearTimeout(state.timer);state.timer=setTimeout(()=>load(1),250)});load();
   </script>
+{% include 'crm/_page_loader.html' %}
 </body>
 </html>

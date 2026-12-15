@@ -144,6 +144,12 @@
       body.nav-sidebar main, body.nav-sidebar footer { margin-left:260px; }
       body.nav-sidebar main.container { max-width:calc(100% - 290px); }
     }
+    /* Rounded boxes keep their corners: what touches an edge (menu items, card headers, tables) follows the radius. */
+    body.theme-body .card { --bs-card-border-radius: var(--card-radius); --bs-card-inner-border-radius: calc(var(--card-radius) - 1px); }
+    body.theme-body .modal-content { --bs-modal-border-radius: var(--card-radius); --bs-modal-inner-border-radius: calc(var(--card-radius) - 1px); }
+    body.theme-body .dropdown-menu { --bs-dropdown-border-radius: var(--card-radius); padding: .35rem; }
+    body.theme-body .dropdown-item { border-radius: max(6px, calc(var(--card-radius) - 7px)); }
+    body.theme-body .card > .table-responsive, body.theme-body .card > .list-group { border-radius: inherit; }
       /* A long menu (several languages, many sections) wraps instead of running off the screen. */
     @media (min-width: 992px) {
       body:not(.nav-sidebar) .navbar-collapse, body:not(.nav-sidebar) .navbar-nav { min-width:0; }
@@ -512,5 +518,6 @@
   </script>
   {% endif %}
   {% block extra_scripts %}{% endblock %}
+{% include 'crm/_page_loader.html' %}
 </body>
 </html>
