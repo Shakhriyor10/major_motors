@@ -1,14 +1,46 @@
-<div class="lead-history">
-  <div class="lead-history-summary">
-    <div><span class="text-muted">Телефон:</span> {{ lead.phone }}</div>
-    <div class="d-flex flex-wrap gap-2 mt-1">
-      <span class="lead-count lead-count-{{ history.visits_level }}">{% if history.visits_label %}Посещений: {{ history.visits_label }}{% else %}Не был в салоне{% endif %}</span>
-      <span class="lead-count lead-count-{{ history.calls_level }}">{% if history.calls_label %}{{ history.calls_label }}{% else %}Звонков не было{% endif %}</span>
+<div class="lh">
+  <div class="lh-person">
+    <div class="lh-avatar" aria-hidden="true">{{ lead.name|slice:":1"|upper }}</div>
+    <div class="lh-person-main">
+      <div class="lh-name">{{ lead.name }}</div>
+      <a class="lh-phone" href="tel:{{ lead.phone|cut:' '|cut:'-' }}">{{ lead.phone }}</a>
     </div>
+    <span class="badge rounded-pill lead-status-badge {% if lead.status == 'open' %}lead-status-open{% elif lead.status == 'waiting' %}lead-status-waiting{% else %}lead-status-closed{% endif %}">{{ lead.get_status_display }}</span>
   </div>
 
+  <div class="lh-stats">
+    <div class="lh-stat lh-stat-total">
+      <span class="lh-stat-value">{{ total_count }}</span>
+      <span class="lh-stat-label">Всего обращений</span>
+    </div>
+    <div class="lh-stat">
+      <span class="lh-stat-value">{{ visit_total }}</span>
+      <span class="lh-stat-label">🏢 Визитов в салон</span>
+    </div>
+    <div class="lh-stat">
+      <span class="lh-stat-value">{{ call_total }}</span>
+      <span class="lh-stat-label">📞 Звонков</span>
+      {% if outgoing_calls or incoming_calls %}
+        <span class="lh-stat-sub">↗ мы: {{ outgoing_calls }} · ↙ сам: {{ incoming_calls }}</span>
+      {% endif %}
+    </div>
+    {% if request_total %}
+      <div class="lh-stat">
+        <span class="lh-stat-value">{{ request_total }}</span>
+        <span class="lh-stat-label">📥 Онлайн-заявок</span>
+      </div>
+    {% endif %}
+  </div>
+  {% if first_date %}
+    <div class="lh-period">
+      Первое обращение: <strong>{{ first_date|date:"d.m.Y" }}</strong>
+      <span class="lh-sep" aria-hidden="true">·</span>
+      Последнее: <strong>{{ last_date|date:"d.m.Y" }}</strong>{% if last_ago %} ({{ last_ago }}){% endif %}
+    </div>
+  {% endif %}
+
   {% if legacy_visits or legacy_calls %}
-    <div class="lead-history-legacy">
+    <div class="lh-legacy">
       <div class="fw-semibold">Ранее, до ведения истории</div>
       <div class="small text-muted">
         {% if legacy_visits %}
@@ -24,31 +56,50 @@
   {% endif %}
 
   {% if contacts %}
-    <ol class="lead-history-list">
+    <h6 class="lh-title">Путь клиента по шагам</h6>
+    <ol class="lh-steps">
       {% for contact in contacts %}
-        <li class="lead-history-item lead-history-{{ contact.contact_type }}">
-          <span class="lead-history-number" aria-hidden="true">{{ contact.number }}</span>
-          <div class="lead-history-body">
-            <div class="lead-history-head">
-              <span class="fw-semibold">{{ contact.number }}-е обращение</span>
-              <span class="lead-history-type">{% if contact.contact_type == 'call' %}📞 Звонок{% if contact.call_direction %} · {{ contact.get_call_direction_display|lower }}{% endif %}{% elif contact.contact_type == 'request' %}{{ contact.source_label|default:"📥" }} — онлайн-заявка{% else %}🏢 Посещение салона{% endif %}</span>
+        {% if contact.gap_label %}
+          <li class="lh-gap" aria-hidden="true"><span>{{ contact.gap_label }}</span></li>
+        {% endif %}
+        <li class="lh-step lh-step-{{ contact.kind }}{% if contact.is_last %} is-last{% endif %}">
+          <div class="lh-marker" aria-hidden="true">
+            {% if contact.kind == 'visit' %}🏢{% elif contact.kind == 'request' %}📥{% else %}📞{% endif %}
+          </div>
+          <div class="lh-card">
+            <div class="lh-card-head">
+              <div class="lh-card-title">
+                <span class="lh-step-number">Шаг {{ contact.number }}</span>
+                {% if contact.kind == 'visit' %}Пришёл в салон
+                {% elif contact.kind == 'call-out' %}Звонок · мы позвонили
+                {% elif contact.kind == 'call-in' %}Звонок · позвонил сам
+                {% elif contact.kind == 'call' %}Звонок
+                {% else %}Онлайн-заявка{% if contact.source_label %} · {{ contact.source_label }}{% endif %}{% endif %}
+              </div>
+              {% if contact.is_last %}<span class="lh-last">Последнее</span>{% endif %}
             </div>
-            <div class="small">
-              <strong>{{ contact.contacted_on|date:"d.m.Y" }}</strong>
-              {% if contact.ago %}<span class="text-muted">· {{ contact.ago }}</span>{% endif %}
+            <div class="lh-date">
+              {{ contact.contacted_on|date:"d.m.Y" }}{% if contact.ago %} · {{ contact.ago }}{% endif %}
             </div>
-            <div class="small text-muted">
-              {% if contact.contact_type == 'request' %}Заявка пришла автоматически из рекламы{% else %}Кто обслужил: {{ contact.employee|default:"не указан" }}{% endif %}{% if contact.manager_rating %} · оценка {{ contact.manager_rating }}/10{% endif %}
-              {% if contact.next_action_date %}<br>Следующая дата: {{ contact.next_action_date|date:"d.m.Y" }}{% endif %}
+            <div class="lh-meta">
+              {% if contact.contact_type == 'request' %}
+                <span class="lh-chip">Заявка пришла автоматически из рекламы</span>
+              {% else %}
+                <span class="lh-chip">👤 {{ contact.employee|default:"Менеджер не указан" }}</span>
+              {% endif %}
+              {% if contact.manager_rating %}<span class="lh-chip">⭐ {{ contact.manager_rating }}/10</span>{% endif %}
+              {% if contact.next_action_date %}<span class="lh-chip">📅 Следующая дата: {{ contact.next_action_date|date:"d.m.Y" }}</span>{% endif %}
             </div>
-            {% if contact.comment %}<div class="lead-history-comment">{{ contact.comment }}</div>{% endif %}
+            {% if contact.comment %}<div class="lh-comment">{{ contact.comment }}</div>{% endif %}
             {% for interest in contact.car_interests.all %}
-              <div class="lead-history-comment">
-                🚗 Интересовала: <strong>{{ interest.vehicle_label }}</strong>{% if interest.colors_label %}<br>🎨 Цвет: {{ interest.colors_label }}{% endif %}
+              <div class="lh-car">
+                <div class="lh-car-name">🚗 {{ interest.vehicle_label }}{% if interest.colors_label %} <span class="text-muted">· {{ interest.colors_label }}</span>{% endif %}</div>
                 {% if interest.notify_when_available %}
-                  <br>{% if interest.resolved_at %}✅ Позвонили {{ interest.resolved_at|date:"d.m.Y" }}{% elif interest.available_since %}📞 В наличии с {{ interest.available_since|date:"d.m.Y" }} — надо позвонить{% else %}⏳ Ждёт, сообщить при наличии{% endif %}
+                  {% if interest.resolved_at %}<span class="lh-car-state is-done">✅ Позвонили {{ interest.resolved_at|date:"d.m.Y" }}</span>
+                  {% elif interest.available_since %}<span class="lh-car-state is-call">📞 В наличии с {{ interest.available_since|date:"d.m.Y" }} — надо позвонить</span>
+                  {% else %}<span class="lh-car-state is-wait">⏳ Ждёт, сообщить при наличии</span>{% endif %}
                 {% endif %}
-                {% if interest.comment %}<br><span class="text-muted">{{ interest.comment }}</span>{% endif %}
+                {% if interest.comment and interest.comment != contact.comment %}<div class="small text-muted">{{ interest.comment }}</div>{% endif %}
               </div>
             {% endfor %}
           </div>

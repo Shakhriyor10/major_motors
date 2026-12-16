@@ -113,7 +113,7 @@
   </div>
 
   <div class="modal fade" id="lead-history-modal" tabindex="-1" aria-labelledby="lead-history-title" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="lead-history-title">История обращений</h5>
@@ -122,6 +122,52 @@
         <div class="modal-body" id="lead-history-body"></div>
       </div>
     </div>
+  </div>
+
+  <div class="modal fade" id="lead-called-modal" tabindex="-1" aria-labelledby="leadCalledTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="leadCalledForm">
+          <div class="modal-header">
+            <h5 class="modal-title" id="leadCalledTitle">Клиенту позвонили?</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+          </div>
+          <div class="modal-body">
+            <div class="lc-who">
+              <div class="lc-name" id="leadCalledName"></div>
+              <a class="lc-phone" id="leadCalledPhone" href="#"></a>
+            </div>
+            <div class="lc-car">
+              <span class="lc-car-icon" aria-hidden="true">🚗</span>
+              <div>
+                <div class="lc-car-name" id="leadCalledCar"></div>
+                <div class="lc-car-price" id="leadCalledPrice"></div>
+              </div>
+            </div>
+            <div class="form-check form-switch mt-3">
+              <input class="form-check-input" type="checkbox" role="switch" id="leadCalledLog" checked>
+              <label class="form-check-label" for="leadCalledLog">Записать звонок в историю (мы позвонили)</label>
+            </div>
+            <div class="mt-2" id="leadCalledCommentWrap">
+              <label class="form-label" for="leadCalledComment">Что ответил клиент <span class="text-muted fw-normal">(необязательно)</span></label>
+              <textarea class="form-control" id="leadCalledComment" rows="2" placeholder="Например: приедет в субботу"></textarea>
+            </div>
+            <div class="lc-note">Напоминание «Позвонить!» уберётся. Лид останется в списке с пометкой «✅ Позвонили», а неделю его можно будет найти по фильтру «✅ Недавно позвонили».</div>
+          </div>
+          <div class="modal-footer">
+            <div class="text-danger small me-auto d-none" id="leadCalledError" role="alert"></div>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Ещё не звонили</button>
+            <button type="submit" class="btn btn-success" id="leadCalledSave">✓ Да, позвонили</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="lead-toast" id="leadToast" role="status" aria-live="polite" hidden>
+    <span class="lead-toast-text" id="leadToastText"></span>
+    <button type="button" class="lead-toast-action" id="leadToastAction" hidden>Показать</button>
+    <button type="button" class="lead-toast-close" id="leadToastClose" aria-label="Закрыть">×</button>
   </div>
 
   <div class="modal fade" id="lead-comment-modal" tabindex="-1" aria-hidden="true">
@@ -393,72 +439,58 @@
       filter: brightness(0.94);
       text-decoration: underline;
     }
-    .lead-history-summary {
-      margin-bottom: 0.9rem;
-    }
-    .lead-history-legacy {
-      background: #f8f9fa;
-      border: 1px dashed #ced4da;
-      border-radius: 10px;
-      padding: 0.6rem 0.8rem;
-      margin-bottom: 0.9rem;
-    }
-    .lead-history-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      position: relative;
-    }
-    .lead-history-item {
-      display: flex;
-      gap: 0.75rem;
-      padding-bottom: 0.9rem;
-      position: relative;
-    }
-    .lead-history-item:not(:last-child)::before {
-      content: '';
-      position: absolute;
-      left: 15px;
-      top: 32px;
-      bottom: 0;
-      width: 2px;
-      background: #e3e7ea;
-    }
-    .lead-history-number {
-      flex: none;
-      display: grid;
-      place-items: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-weight: 800;
-      font-size: 0.85rem;
-    }
-    .lead-history-visit .lead-history-number {
-      background: rgba(25, 135, 84, 0.14);
-      color: #146c43;
-    }
-    .lead-history-call .lead-history-number {
-      background: rgba(13, 110, 253, 0.12);
-      color: #0a58ca;
-    }
-    .lead-history-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.5rem;
-    }
-    .lead-history-type {
-      font-size: 0.8rem;
-      color: #495057;
-    }
-    .lead-history-comment {
-      margin-top: 0.3rem;
-      padding: 0.4rem 0.6rem;
-      border-radius: 8px;
-      background: #f8f9fa;
-      font-size: 0.85rem;
-      white-space: pre-wrap;
+    /* History window: who the client is, totals, then the path step by step. */
+    .lh-person { display: flex; align-items: center; gap: .8rem; }
+    .lh-avatar { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--major-red-soft, #fdecee); color: var(--major-red, #b4232f); font-weight: 800; font-size: 1.2rem; }
+    .lh-person-main { min-width: 0; flex: 1; }
+    .lh-name { font-weight: 750; font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
+    .lh-phone { color: var(--bs-secondary-color, #6c757d); text-decoration: none; font-size: .9rem; }
+    .lh-phone:hover { color: var(--major-red, #b4232f); text-decoration: underline; }
+    .lh-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .5rem; margin-top: 1rem; }
+    .lh-stat { display: flex; flex-direction: column; gap: .1rem; padding: .65rem .8rem; border-radius: 14px; border: 1px solid var(--theme-border, #e5e7eb); background: var(--theme-bg, #f8f9fa); }
+    .lh-stat-total { background: var(--major-red-soft, #fdecee); border-color: color-mix(in srgb, var(--major-red, #b4232f) 25%, transparent); }
+    .lh-stat-total .lh-stat-value { color: var(--major-red, #b4232f); }
+    .lh-stat-value { font-size: 1.45rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .lh-stat-label { font-size: .78rem; font-weight: 600; color: var(--bs-secondary-color, #6c757d); }
+    .lh-stat-sub { font-size: .74rem; color: var(--bs-secondary-color, #6c757d); }
+    .lh-period { margin-top: .6rem; font-size: .85rem; color: var(--bs-secondary-color, #6c757d); }
+    .lh-period strong { color: var(--theme-text, #212529); }
+    .lh-sep { margin: 0 .35rem; }
+    .lh-legacy { margin-top: 1rem; padding: .65rem .85rem; border: 1px dashed #ced4da; border-radius: 12px; background: var(--theme-bg, #f8f9fa); }
+    .lh-title { margin: 1.25rem 0 .75rem; font-size: .8rem; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; color: var(--bs-secondary-color, #6c757d); }
+    .lh-steps { list-style: none; margin: 0; padding: 0; position: relative; }
+    .lh-steps::before { content: ''; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 2px; background: var(--theme-border, #e3e7ea); }
+    .lh-step { position: relative; display: flex; gap: .75rem; }
+    .lh-step + .lh-step { margin-top: .75rem; }
+    .lh-marker { position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--theme-surface, #fff); font-size: 1.05rem; box-shadow: 0 0 0 1px var(--theme-border, #e3e7ea); }
+    .lh-card { flex: 1; min-width: 0; padding: .7rem .85rem; border-radius: 14px; border: 1px solid var(--theme-border, #e5e7eb); background: var(--theme-surface, #fff); border-left-width: 4px; }
+    .lh-step-visit .lh-marker { background: #e7f5ee; } .lh-step-visit .lh-card { border-left-color: #198754; }
+    .lh-step-call-out .lh-marker { background: #e7f0ff; } .lh-step-call-out .lh-card { border-left-color: #0d6efd; }
+    .lh-step-call-in .lh-marker { background: #e3f6f5; } .lh-step-call-in .lh-card { border-left-color: #0aa2a0; }
+    .lh-step-call .lh-marker { background: #eef1f4; } .lh-step-call .lh-card { border-left-color: #6c757d; }
+    .lh-step-request .lh-marker { background: #f1ebfb; } .lh-step-request .lh-card { border-left-color: #6f42c1; }
+    .lh-step.is-last .lh-card { box-shadow: 0 6px 18px rgba(15, 23, 42, .08); }
+    .lh-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+    .lh-card-title { font-weight: 700; line-height: 1.3; }
+    .lh-step-number { display: inline-block; margin-right: .35rem; padding: .05rem .45rem; border-radius: 6px; background: var(--theme-bg, #f1f3f5); color: var(--bs-secondary-color, #6c757d); font-size: .72rem; font-weight: 700; vertical-align: 1px; }
+    .lh-last { flex: none; padding: .1rem .5rem; border-radius: 999px; background: var(--major-red-soft, #fdecee); color: var(--major-red, #b4232f); font-size: .7rem; font-weight: 700; }
+    .lh-date { margin-top: .15rem; font-size: .85rem; color: var(--bs-secondary-color, #6c757d); }
+    .lh-meta { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .45rem; }
+    .lh-chip { padding: .15rem .5rem; border-radius: 8px; background: var(--theme-bg, #f1f3f5); font-size: .78rem; }
+    .lh-comment { margin-top: .5rem; padding: .45rem .65rem; border-left: 3px solid var(--theme-border, #dee2e6); border-radius: 0 8px 8px 0; background: var(--theme-bg, #f8f9fa); font-size: .88rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .lh-car { margin-top: .5rem; padding: .45rem .65rem; border-radius: 10px; border: 1px solid var(--theme-border, #e9ecef); font-size: .86rem; }
+    .lh-car-name { font-weight: 600; }
+    .lh-car-state { display: inline-block; margin-top: .25rem; padding: .1rem .5rem; border-radius: 6px; font-size: .78rem; font-weight: 600; }
+    .lh-car-state.is-done { background: rgba(25, 135, 84, .12); color: #146c43; }
+    .lh-car-state.is-call { background: rgba(253, 126, 20, .15); color: #a04800; }
+    .lh-car-state.is-wait { background: rgba(108, 117, 125, .12); color: #495057; }
+    .lh-gap { position: relative; margin: .35rem 0 .35rem 0; padding-left: 52px; font-size: .75rem; color: var(--bs-secondary-color, #6c757d); }
+    .lh-gap span { display: inline-block; padding: .05rem .5rem; border-radius: 999px; background: var(--theme-bg, #f1f3f5); }
+    .lh-gap + .lh-step { margin-top: 0; }
+    @media (max-width: 575.98px) {
+      .lh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lh-stat-total { grid-column: 1 / -1; }
+      .lh-card { padding: .6rem .7rem; }
     }
     .lead-tag-repeat {
       background: rgba(111, 66, 193, 0.12);
@@ -823,6 +855,24 @@
       .lq-options:not(.lq-options-3) { grid-template-columns: 1fr; }
       .lq-status { min-height: 44px; }
     }
+    .lead-car-called { display: inline-flex; align-items: center; gap: .3rem; margin: .2rem 0 .3rem; padding: .2rem .55rem; border-radius: 8px; background: rgba(25, 135, 84, .12); color: #146c43; font-size: .8rem; font-weight: 600; }
+    .lead-row-called > td { animation: lead-row-called 3s ease-out; }
+    @keyframes lead-row-called { 0%, 40% { background-color: rgba(25, 135, 84, .16); } 100% { background-color: transparent; } }
+    .lc-who { display: flex; flex-direction: column; }
+    .lc-name { font-weight: 750; font-size: 1.05rem; }
+    .lc-phone { color: var(--bs-secondary-color, #6c757d); text-decoration: none; }
+    .lc-phone:hover { text-decoration: underline; }
+    .lc-car { display: flex; align-items: center; gap: .7rem; margin-top: .8rem; padding: .65rem .8rem; border-radius: 12px; background: rgba(253, 126, 20, .1); border: 1px solid rgba(253, 126, 20, .35); }
+    .lc-car-icon { font-size: 1.4rem; }
+    .lc-car-name { font-weight: 650; }
+    .lc-car-price { font-size: .85rem; color: var(--bs-secondary-color, #6c757d); }
+    .lc-note { margin-top: .8rem; font-size: .8rem; color: var(--bs-secondary-color, #6c757d); }
+    .lead-toast { position: fixed; left: 50%; bottom: 20px; z-index: 1090; display: flex; align-items: center; gap: .6rem; max-width: min(560px, calc(100vw - 24px)); padding: .7rem .8rem .7rem 1rem; border-radius: 14px; background: #1f2933; color: #fff; box-shadow: 0 14px 40px rgba(0, 0, 0, .25); transform: translateX(-50%); font-size: .9rem; }
+    .lead-toast[hidden] { display: none; }
+    .lead-toast-text { flex: 1; }
+    .lead-toast-action { flex: none; border: 0; border-radius: 9px; padding: .35rem .75rem; background: #fff; color: #1f2933; font-weight: 700; font-size: .85rem; }
+    .lead-toast-close { flex: none; border: 0; background: none; color: rgba(255, 255, 255, .7); font-size: 1.3rem; line-height: 1; padding: 0 .2rem; }
+    @media (prefers-reduced-motion: reduce) { .lead-row-called > td { animation: none; } }
 </style>
 {% endblock %}
 
@@ -1321,11 +1371,79 @@
     const leadHistoryTitle = document.getElementById('lead-history-title');
     let leadHistoryRequest = null;
 
-    const resolveCarInterest = async (button) => {
-      button.disabled = true;
+    // "Called" about a car in stock: confirm first, then keep the lead easy to find.
+    const leadToast = document.getElementById('leadToast');
+    const leadToastText = document.getElementById('leadToastText');
+    const leadToastAction = document.getElementById('leadToastAction');
+    let leadToastTimer = null;
+    const showLeadToast = (text, actionLabel = '', onAction = null) => {
+      if (!leadToast) return;
+      leadToastText.textContent = text;
+      leadToastAction.hidden = !onAction;
+      leadToastAction.textContent = actionLabel;
+      leadToastAction.onclick = onAction ? () => { hideLeadToast(); onAction(); } : null;
+      leadToast.hidden = false;
+      window.clearTimeout(leadToastTimer);
+      leadToastTimer = window.setTimeout(hideLeadToast, 9000);
+    };
+    const hideLeadToast = () => { if (leadToast) leadToast.hidden = true; };
+    document.getElementById('leadToastClose')?.addEventListener('click', hideLeadToast);
+
+    const calledModalElement = document.getElementById('lead-called-modal');
+    const calledModal = calledModalElement ? new bootstrap.Modal(calledModalElement) : null;
+    const calledForm = document.getElementById('leadCalledForm');
+    const calledSave = document.getElementById('leadCalledSave');
+    const calledError = document.getElementById('leadCalledError');
+    const calledLog = document.getElementById('leadCalledLog');
+    const calledComment = document.getElementById('leadCalledComment');
+    let calledButton = null;
+
+    const highlightLeadRow = (leadId) => {
+      const row = leadsTableBody?.querySelector(`tr[data-lead-id="${leadId}"]`);
+      if (!row) return false;
+      row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      row.classList.remove('lead-row-called');
+      void row.offsetWidth;
+      row.classList.add('lead-row-called');
+      return true;
+    };
+
+    const resolveCarInterest = (button) => {
+      const row = button.closest('tr');
+      calledButton = button;
+      document.getElementById('leadCalledName').textContent = row?.dataset.leadName || '';
+      const phone = row?.dataset.leadPhone || '';
+      const phoneLink = document.getElementById('leadCalledPhone');
+      phoneLink.textContent = normalizeLeadPhone(phone) || phone;
+      phoneLink.href = `tel:${phone.replace(/[^+\d]/g, '')}`;
+      document.getElementById('leadCalledCar').textContent = `${button.dataset.car || ''} — в наличии`;
+      const price = document.getElementById('leadCalledPrice');
+      price.textContent = button.dataset.price || '';
+      price.hidden = !button.dataset.price;
+      calledLog.checked = true;
+      calledComment.value = '';
+      document.getElementById('leadCalledCommentWrap').hidden = false;
+      calledError.classList.add('d-none');
+      calledModal?.show();
+    };
+
+    calledLog?.addEventListener('change', () => {
+      document.getElementById('leadCalledCommentWrap').hidden = !calledLog.checked;
+    });
+
+    calledForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!calledButton || calledSave.disabled) return;
+      calledSave.disabled = true;
+      calledError.classList.add('d-none');
+      const leadName = calledButton.closest('tr')?.dataset.leadName || '';
       const body = new FormData();
       body.append('action', 'resolve_car');
-      body.append('interest_id', button.dataset.interestId);
+      body.append('interest_id', calledButton.dataset.interestId);
+      if (calledLog.checked) {
+        body.append('log_call', '1');
+        body.append('comment', calledComment.value.trim());
+      }
       body.append('csrfmiddlewaretoken', document.querySelector('#leadForm [name=csrfmiddlewaretoken]').value);
       try {
         const response = await fetch(window.location.pathname, {
@@ -1333,19 +1451,34 @@
           body,
           headers: { 'X-Requested-With': 'XMLHttpRequest' },
         });
-        if (!response.ok) throw new Error('Resolve failed');
-        loadLeads(window.location.href);
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok) throw new Error(data.error || 'Не удалось сохранить. Попробуйте ещё раз.');
+        calledModal?.hide();
+        await loadLeads(window.location.href);
+        const visible = highlightLeadRow(data.id);
+        const showCalled = () => {
+          leadPeriod = 'car_called';
+          loadLeads().then(() => highlightLeadRow(data.id));
+        };
+        showLeadToast(
+          visible
+            ? `Готово: ${leadName} — отмечено «Позвонили».`
+            : `Готово: ${leadName} — отмечено «Позвонили». Лид в фильтре «Недавно позвонили».`,
+          leadPeriod === 'car_called' ? '' : 'Показать',
+          leadPeriod === 'car_called' ? null : showCalled,
+        );
       } catch (error) {
-        button.disabled = false;
-        alert('Не удалось сохранить. Попробуйте ещё раз.');
+        calledError.textContent = error.message;
+        calledError.classList.remove('d-none');
+      } finally {
+        calledSave.disabled = false;
       }
-    };
+    });
 
     const openLeadHistory = async (button) => {
       const leadId = button.dataset.leadId;
       if (!leadId || !leadHistoryBody) return;
-      const leadName = button.closest('tr')?.dataset.leadName || '';
-      if (leadHistoryTitle) leadHistoryTitle.textContent = leadName ? `История обращений · ${leadName}` : 'История обращений';
+      if (leadHistoryTitle) leadHistoryTitle.textContent = 'История обращений';
       leadHistoryBody.innerHTML = '<p class="text-muted mb-0">Загрузка…</p>';
       leadHistoryModal?.show();
       leadHistoryRequest?.abort();

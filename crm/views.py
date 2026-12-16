@@ -64,6 +64,7 @@ from .lead_intake import source_label
 from .search import phone_q
 from .lead_cars import (
     car_call_due_exists,
+    car_called_recent_exists,
     car_waiting_exists,
     describe_lead_cars,
     parse_car_choices,
@@ -1187,6 +1188,7 @@ LEAD_PERIOD_FILTERS = {
     'soon': tr_lazy('Ближайшие 7 дней'),
     'overdue_old': tr_lazy('Давно просроченные'),
     'car_ready': tr_lazy('Машина в наличии — позвонить'),
+    'car_called': tr_lazy('Недавно позвонили'),
     'car_waiting': tr_lazy('Ждут машину'),
     'online_new': tr_lazy('Новые заявки — позвонить'),
     'online': tr_lazy('Из рекламы'),
@@ -1206,6 +1208,7 @@ def lead_period_conditions(today):
         'soon': Q(next_action_date__gt=today, next_action_date__lte=today + timedelta(days=LEAD_SOON_DAYS)) & ~fresh,
         'overdue_old': Q(next_action_date__lt=today - timedelta(days=LEAD_RECENT_OVERDUE_DAYS)) & ~fresh,
         'car_ready': Q(car_call_due=True),
+        'car_called': Q(car_called=True),
         'car_waiting': Q(car_waiting=True),
         'online_new': Q(online_new=True),
         'online': ~Q(source=''),
@@ -1228,6 +1231,7 @@ def annotate_lead_priority(queryset, today):
             Coalesce('last_call_at', date(1900, 1, 1)),
         ),
         car_call_due=car_call_due_exists(),
+        car_called=car_called_recent_exists(),
         car_waiting=car_waiting_exists(),
         # Came from an ad form and nobody has called or met the client yet.
         online_new=Case(
@@ -1356,16 +1360,43 @@ def lead_history(request, lead_id):
     # Leads added before the history existed only have counters and last dates.
     legacy_visits = max((lead.visit_count or 0) - recorded_visits, 0)
     legacy_calls = max((lead.call_count or 0) - recorded_calls, 0)
+    previous_day = None
     for number, contact in enumerate(contacts, start=legacy_visits + legacy_calls + 1):
         contact.number = number
         contact.ago = describe_days_ago(contact.contacted_on, today)
         contact.source_label = source_label(contact.source)
+        if contact.contact_type == LeadContact.ContactType.CALL:
+            contact.kind = {'outgoing': 'call-out', 'incoming': 'call-in'}.get(contact.call_direction, 'call')
+        else:
+            contact.kind = contact.contact_type
+        # The pause since the previous step, so the path of the client reads step by step.
+        contact.gap_label = ''
+        if previous_day:
+            gap = (contact.contacted_on - previous_day).days
+            contact.gap_label = tr('в тот же день') if gap <= 0 else tr('через {0}', f'{gap} {plural(gap, "день|дня|дней")}')
+        previous_day = contact.contacted_on
+        contact.is_last = False
         for interest in contact.car_interests.all():
             interest.colors_label = wish_colors(interest)
+    if contacts:
+        contacts[-1].is_last = True
+    total = len(contacts) + legacy_visits + legacy_calls
+    outgoing = sum(1 for c in contacts if c.call_direction == LeadContact.CallDirection.OUTGOING)
+    incoming = sum(1 for c in contacts if c.call_direction == LeadContact.CallDirection.INCOMING)
+    dates = [d for d in [lead.visit_date, lead.last_call_at] + [c.contacted_on for c in contacts] if d]
     return render(request, 'crm/_lead_history.html', {
         'lead': lead,
         'history': describe_lead_history(lead, today),
         'contacts': contacts,
+        'total_count': total,
+        'visit_total': lead.visit_count or 0,
+        'call_total': lead.call_count or 0,
+        'request_total': sum(1 for c in contacts if c.contact_type == LeadContact.ContactType.REQUEST),
+        'outgoing_calls': outgoing,
+        'incoming_calls': incoming,
+        'first_date': min(dates) if dates else None,
+        'last_date': max(dates) if dates else None,
+        'last_ago': describe_days_ago(max(dates), today) if dates else '',
         'legacy_visits': legacy_visits,
         'legacy_calls': legacy_calls,
         'legacy_visit_date': lead.visit_date if legacy_visits and not recorded_visits else None,
@@ -1464,13 +1495,40 @@ def leads(request, manager_id=None):
                             )
             return redirect(get_return_url())
         if action == 'resolve_car':
-            interest_id = request.POST.get('interest_id')
-            if interest_id:
-                LeadCarInterest.objects.filter(pk=interest_id, resolved_at__isnull=True).update(
-                    resolved_at=timezone.now()
-                )
+            interest_id = request.POST.get('interest_id', '')
+            interest = (
+                LeadCarInterest.objects.select_related('lead').filter(pk=interest_id).first()
+                if interest_id.isdigit() else None
+            )
+            if interest and not interest.resolved_at:
+                interest.resolved_at = timezone.now()
+                interest.save(update_fields=['resolved_at'])
+                # "Called" can also go into the history as our outgoing call.
+                if request.POST.get('log_call') == '1':
+                    lead = interest.lead
+                    comment = request.POST.get('comment', '').strip()
+                    employee_id = manager_id or lead.employee_id
+                    lead.call_count = (lead.call_count or 0) + 1
+                    lead.last_call_at = date.today()
+                    if comment:
+                        lead.comment = comment
+                    lead.save(update_fields=['call_count', 'last_call_at', 'comment', 'updated_at'])
+                    resolve_called(lead)
+                    LeadContact.objects.create(
+                        lead=lead,
+                        contact_type=LeadContact.ContactType.CALL,
+                        call_direction=LeadContact.CallDirection.OUTGOING,
+                        contacted_on=lead.last_call_at,
+                        employee_id=employee_id,
+                        comment=comment or tr('Позвонили: {0} в наличии', interest.vehicle_label),
+                        next_action_date=lead.next_action_date,
+                        created_by=request.user if request.user.is_authenticated else None,
+                    )
+                    notify_lead_saved(lead, 'call', created=False, call_direction='outgoing')
             if request.headers.get('x-requested-with') == 'XMLHttpRequest':
-                return JsonResponse({'ok': True})
+                if not interest:
+                    return JsonResponse({'error': tr('Запись не найдена. Обновите страницу.')}, status=404)
+                return JsonResponse({'ok': True, 'id': interest.lead_id})
             return redirect(get_return_url())
         if action == 'delete':
             lead_id = request.POST.get('lead_id')
@@ -1621,7 +1679,7 @@ def leads(request, manager_id=None):
     today = timezone.localdate()
     leads_qs = annotate_lead_priority(leads_qs, today)
     period_conditions = lead_period_conditions(today)
-    car_period_keys = ('car_ready', 'car_waiting', 'online_new')
+    car_period_keys = ('car_ready', 'car_called', 'car_waiting', 'online_new')
     period_counts = leads_qs.aggregate(
         all=Count('id'),
         **{

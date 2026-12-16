@@ -6794,5 +6794,133 @@
  "Выберите статус.": [
   "Choose a status.",
   "Holatni tanlang."
+ ],
+ "Менеджер не указан": [
+  "Manager not set",
+  "Menejer koʻrsatilmagan"
+ ],
+ "Всего обращений": [
+  "Total contacts",
+  "Jami murojaatlar"
+ ],
+ "🏢 Визитов в салон": [
+  "🏢 Showroom visits",
+  "🏢 Salonga tashriflar"
+ ],
+ "📞 Звонков": [
+  "📞 Calls",
+  "📞 Qoʻngʻiroqlar"
+ ],
+ "↗ мы: {0} · ↙ сам: {1}": [
+  "↗ we: {0} · ↙ client: {1}",
+  "↗ biz: {0} · ↙ oʻzi: {1}"
+ ],
+ "📥 Онлайн-заявок": [
+  "📥 Online requests",
+  "📥 Onlayn arizalar"
+ ],
+ "Первое обращение:": [
+  "First contact:",
+  "Birinchi murojaat:"
+ ],
+ "Последнее:": [
+  "Latest:",
+  "Soʻnggisi:"
+ ],
+ "Путь клиента по шагам": [
+  "Client journey step by step",
+  "Mijoz yoʻli bosqichma-bosqich"
+ ],
+ "Шаг {0}": [
+  "Step {0}",
+  "{0}-qadam"
+ ],
+ "Звонок · мы позвонили": [
+  "Call · we called",
+  "Qoʻngʻiroq · biz qildik"
+ ],
+ "Звонок · позвонил сам": [
+  "Call · the client called",
+  "Qoʻngʻiroq · oʻzi qildi"
+ ],
+ "Последнее": [
+  "Latest",
+  "Soʻnggi"
+ ],
+ "📅 Следующая дата: {0}": [
+  "📅 Next date: {0}",
+  "📅 Keyingi sana: {0}"
+ ],
+ "Отметили, что клиенту позвонили": [
+  "Marked as called",
+  "Mijozga qoʻngʻiroq qilingani belgilandi"
+ ],
+ "✅ Позвонили {0} · {1}": [
+  "✅ Called {0} · {1}",
+  "✅ Qoʻngʻiroq qilindi {0} · {1}"
+ ],
+ "Клиенту позвонили?": [
+  "Did you call the client?",
+  "Mijozga qoʻngʻiroq qildingizmi?"
+ ],
+ "Записать звонок в историю (мы позвонили)": [
+  "Add the call to the history (we called)",
+  "Qoʻngʻiroqni tarixga yozish (biz qildik)"
+ ],
+ "Что ответил клиент": [
+  "What the client said",
+  "Mijoz nima dedi"
+ ],
+ "(необязательно)": [
+  "(optional)",
+  "(ixtiyoriy)"
+ ],
+ "Например: приедет в субботу": [
+  "For example: will come on Saturday",
+  "Masalan: shanba kuni keladi"
+ ],
+ "Напоминание «Позвонить!» уберётся. Лид останется в списке с пометкой «✅ Позвонили», а неделю его можно будет найти по фильтру «✅ Недавно позвонили».": [
+  "The “Call!” reminder goes away. The lead stays in the list marked “✅ Called”, and for a week you can find it with the “✅ Recently called” filter.",
+  "«Qoʻngʻiroq qiling!» eslatmasi olib tashlanadi. Lid roʻyxatda «✅ Qoʻngʻiroq qilindi» belgisi bilan qoladi, bir hafta davomida uni «✅ Yaqinda qoʻngʻiroq qilinganlar» filtri orqali topish mumkin."
+ ],
+ "Ещё не звонили": [
+  "Not called yet",
+  "Hali qoʻngʻiroq qilinmagan"
+ ],
+ "✓ Да, позвонили": [
+  "✓ Yes, we called",
+  "✓ Ha, qoʻngʻiroq qildik"
+ ],
+ "{0} — в наличии": [
+  "{0} — in stock",
+  "{0} — mavjud"
+ ],
+ "Готово: {0} — отмечено «Позвонили».": [
+  "Done: {0} is marked “Called”.",
+  "Tayyor: {0} — «Qoʻngʻiroq qilindi» deb belgilandi."
+ ],
+ "Готово: {0} — отмечено «Позвонили». Лид в фильтре «Недавно позвонили».": [
+  "Done: {0} is marked “Called”. The lead is under the “Recently called” filter.",
+  "Tayyor: {0} — «Qoʻngʻiroq qilindi» deb belgilandi. Lid «Yaqinda qoʻngʻiroq qilinganlar» filtrida."
+ ],
+ "Недавно позвонили": [
+  "Recently called",
+  "Yaqinda qoʻngʻiroq qilinganlar"
+ ],
+ "в тот же день": [
+  "the same day",
+  "oʻsha kuni"
+ ],
+ "через {0}": [
+  "{0} later",
+  "{0} oʻtib"
+ ],
+ "Запись не найдена. Обновите страницу.": [
+  "Record not found. Refresh the page.",
+  "Yozuv topilmadi. Sahifani yangilang."
+ ],
+ "Позвонили: {0} в наличии": [
+  "Called: {0} is in stock",
+  "Qoʻngʻiroq qilindi: {0} mavjud"
  ]
 }

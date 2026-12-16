@@ -7,7 +7,7 @@
             data-period="{{ key }}"
             aria-pressed="{% if period_filter == key %}true{% else %}false{% endif %}"
           >
-            {% if key == 'car_ready' %}🚗 {% elif key == 'car_waiting' %}⏳ {% elif key == 'online_new' %}🔥 {% elif key == 'online' %}📸 {% endif %}{{ label }} <span class="lead-period-count">{{ count }}</span>
+            {% if key == 'car_ready' %}🚗 {% elif key == 'car_called' %}✅ {% elif key == 'car_waiting' %}⏳ {% elif key == 'online_new' %}🔥 {% elif key == 'online' %}📸 {% endif %}{{ label }} <span class="lead-period-count">{{ count }}</span>
           </button>
           {% endif %}
         {% endfor %}
@@ -57,8 +57,11 @@
                   {% for interest in lead.cars.need_call %}
                     <div class="lead-car-alert">
                       <span>📞 <strong>Позвонить!</strong> {{ interest.available_vehicle.name|default:interest.vehicle_label }}{% if interest.colors_label %} ({{ interest.colors_label }}){% endif %} в наличии{% if interest.available_vehicle %} · {{ interest.available_vehicle_price }}{% endif %}</span>
-                      <button type="button" class="lead-car-resolve" data-interest-id="{{ interest.id }}" title="Отметить, что клиенту позвонили">✓ Позвонили</button>
+                      <button type="button" class="lead-car-resolve" data-interest-id="{{ interest.id }}" data-car="{{ interest.available_vehicle.name|default:interest.vehicle_label }}{% if interest.colors_label %} ({{ interest.colors_label }}){% endif %}" data-price="{% if interest.available_vehicle %}{{ interest.available_vehicle_price }}{% endif %}" title="Отметить, что клиенту позвонили">✓ Позвонили</button>
                     </div>
+                  {% endfor %}
+                  {% for interest in lead.cars.called %}
+                    <div class="lead-car-called" title="Отметили, что клиенту позвонили">✅ Позвонили {{ interest.resolved_at|date:"d.m" }} · {{ interest.available_vehicle.name|default:interest.vehicle_label }}</div>
                   {% endfor %}
                   {% if lead.cars.waiting or lead.cars.recent %}
                     <span class="lead-tags">

@@ -8,6 +8,8 @@ import json
 import re
 from html import escape
 
+from datetime import timedelta
+
 from django.db.models import Exists, OuterRef
 from django.utils import timezone
 
@@ -19,6 +21,8 @@ from .models import LeadCarInterest, LeadEntry, Vehicle
 
 
 AVAILABLE_STATUS = Vehicle.VehicleStatus.FOR_SALE
+# How long a lead stays under the "recently called" filter after "Called" was pressed.
+CALLED_RECENT_DAYS = 7
 
 
 def normalize_name(name):
@@ -315,6 +319,8 @@ def describe_lead_cars(lead):
             current_price_label(interest.available_vehicle) if interest.available_vehicle else ''
         )
     waiting = [i for i in interests if i.is_waiting]
+    called_since = timezone.now() - timedelta(days=CALLED_RECENT_DAYS)
+    called = [i for i in interests if i.notify_when_available and i.resolved_at and i.resolved_at >= called_since]
     for interest in interests:
         interest.colors_label = wish_colors(interest)
     # Cars asked about on the last visit or call (several when the client compared models).
@@ -325,6 +331,7 @@ def describe_lead_cars(lead):
         recent = [i for i in (same_visit or [latest]) if not i.notify_when_available]
     return {
         'need_call': need_call,
+        'called': called,
         'waiting': waiting,
         'recent': recent,
     }
@@ -337,6 +344,15 @@ def car_call_due_exists():
         notify_when_available=True,
         resolved_at__isnull=True,
         available_since__isnull=False,
+    ))
+
+
+def car_called_recent_exists():
+    """Subquery: someone marked "called" about an arrived car in the last days."""
+    return Exists(LeadCarInterest.objects.filter(
+        lead=OuterRef('pk'),
+        notify_when_available=True,
+        resolved_at__gte=timezone.now() - timedelta(days=CALLED_RECENT_DAYS),
     ))
 
 
