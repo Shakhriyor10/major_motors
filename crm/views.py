@@ -11,7 +11,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
-from django.db.models import Avg, BooleanField, Case, Count, F, IntegerField, Prefetch, Q, Sum, Value, When
+from django.db.models import Avg, BooleanField, Case, Count, F, IntegerField, OuterRef, Prefetch, Q, Subquery, Sum, Value, When
 from django.db.models.functions import Coalesce, Greatest
 from django.http import HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -1720,7 +1720,16 @@ def leads(request, manager_id=None):
     elif sort == 'old':
         leads_qs = leads_qs.order_by('created_at', 'id')
     elif sort == 'contact':
-        leads_qs = leads_qs.order_by(F('last_interaction_at').desc(nulls_last=True), '-created_at')
+        # Latest day first; inside a day the client called or met most recently goes on top.
+        latest_contact = LeadContact.objects.filter(
+            lead=OuterRef('pk'),
+            contact_type__in=[LeadContact.ContactType.CALL, LeadContact.ContactType.VISIT],
+        ).order_by('-contacted_on', '-created_at').values('created_at')[:1]
+        leads_qs = leads_qs.annotate(latest_contact_at=Subquery(latest_contact)).order_by(
+            F('last_interaction_at').desc(nulls_last=True),
+            F('latest_contact_at').desc(nulls_last=True),
+            '-updated_at',
+        )
     elif sort == 'status':
         leads_qs = leads_qs.order_by('status', '-last_interaction_at', '-created_at')
     elif sort == '-status':
@@ -1739,6 +1748,7 @@ def leads(request, manager_id=None):
     paginator = Paginator(leads_qs, 50)
     page_obj = paginator.get_page(request.GET.get('page'))
     previous_day = None
+    header_shown = False
     # The latest call of today per lead on this page, so nobody calls the client twice.
     today_calls = {}
     for call in (
@@ -1759,6 +1769,13 @@ def leads(request, manager_id=None):
             if added_on != previous_day:
                 lead.day_header = lead_day_label(added_on, today)
                 previous_day = added_on
+        elif sort == 'contact':
+            # The same headers by the day of the last call or visit.
+            contact_day = lead.last_interaction_at if lead.last_interaction_at.year > 1900 else None
+            if contact_day != previous_day or not header_shown:
+                header_shown = True
+                lead.day_header = lead_day_label(contact_day, today) if contact_day else tr('Ещё не звонили и не приходили')
+                previous_day = contact_day
         lead.due = describe_lead_due(lead.next_action_date, today)
         lead.history = describe_lead_history(lead, today)
         lead.cars = describe_lead_cars(lead)
