@@ -1188,6 +1188,7 @@ LEAD_PERIOD_FILTERS = {
     'soon': tr_lazy('Ближайшие 7 дней'),
     'overdue_old': tr_lazy('Давно просроченные'),
     'car_ready': tr_lazy('Машина в наличии — позвонить'),
+    'called_today': tr_lazy('Сегодня звонили'),
     'car_called': tr_lazy('Недавно позвонили'),
     'car_waiting': tr_lazy('Ждут машину'),
     'online_new': tr_lazy('Новые заявки — позвонить'),
@@ -1208,6 +1209,7 @@ def lead_period_conditions(today):
         'soon': Q(next_action_date__gt=today, next_action_date__lte=today + timedelta(days=LEAD_SOON_DAYS)) & ~fresh,
         'overdue_old': Q(next_action_date__lt=today - timedelta(days=LEAD_RECENT_OVERDUE_DAYS)) & ~fresh,
         'car_ready': Q(car_call_due=True),
+        'called_today': Q(last_call_at=today),
         'car_called': Q(car_called=True),
         'car_waiting': Q(car_waiting=True),
         'online_new': Q(online_new=True),
@@ -1259,6 +1261,22 @@ def annotate_lead_priority(queryset, today):
         date_key_desc=Case(When(priority__in=[0, 5], then=F('next_action_date'))),
         date_key_asc=Case(When(priority__in=[1, 2, 3], then=F('next_action_date'))),
     )
+
+
+def describe_today_call(call, lead, today):
+    """Badge for a lead that was already called today: when, by whom and who dialled."""
+    if not call and lead.last_call_at != today:
+        return None
+    if not call:
+        return {'time': '', 'who': '', 'direction': ''}
+    who = str(call.employee) if call.employee_id else ''
+    if not who and call.created_by_id:
+        who = call.created_by.get_full_name() or call.created_by.get_username()
+    return {
+        'time': timezone.localtime(call.created_at).strftime('%H:%M'),
+        'who': who,
+        'direction': call.call_direction,
+    }
 
 
 def phone_tel_href(phone):
@@ -1721,7 +1739,20 @@ def leads(request, manager_id=None):
     paginator = Paginator(leads_qs, 50)
     page_obj = paginator.get_page(request.GET.get('page'))
     previous_day = None
+    # The latest call of today per lead on this page, so nobody calls the client twice.
+    today_calls = {}
+    for call in (
+        LeadContact.objects.filter(
+            lead_id__in=[lead.id for lead in page_obj],
+            contact_type=LeadContact.ContactType.CALL,
+            contacted_on=today,
+        )
+        .select_related('employee', 'created_by')
+        .order_by('created_at', 'id')
+    ):
+        today_calls[call.lead_id] = call
     for lead in page_obj:
+        lead.called_today = describe_today_call(today_calls.get(lead.id), lead, today)
         if sort in ('new', 'old'):
             # Day headers: "Сегодня", "Вчера", "5 декабря" between the rows.
             added_on = timezone.localtime(lead.created_at).date()

@@ -6922,5 +6922,53 @@
  "Позвонили: {0} в наличии": [
   "Called: {0} is in stock",
   "Qoʻngʻiroq qilindi: {0} mavjud"
+ ],
+ "Сегодня клиенту уже звонили — проверьте, прежде чем звонить снова": [
+  "The client was already called today — check before calling again",
+  "Bugun mijozga allaqachon qoʻngʻiroq qilingan — qayta qoʻngʻiroq qilishdan oldin tekshiring"
+ ],
+ "Сегодня уже звонили": [
+  "Already called today",
+  "Bugun qoʻngʻiroq qilingan"
+ ],
+ "в {0}": [
+  "at {0}",
+  "soat {0} da"
+ ],
+ "позвонил сам": [
+  "the client called",
+  "oʻzi qoʻngʻiroq qildi"
+ ],
+ "мы позвонили": [
+  "we called",
+  "biz qoʻngʻiroq qildik"
+ ],
+ "Проверьте историю, чтобы не звонить клиенту второй раз.": [
+  "Check the history so the client is not called twice.",
+  "Mijozga ikkinchi marta qoʻngʻiroq qilmaslik uchun tarixni tekshiring."
+ ],
+ "Посмотреть историю": [
+  "View history",
+  "Tarixni koʻrish"
+ ],
+ "Всё равно позвонить": [
+  "Call anyway",
+  "Baribir qoʻngʻiroq qilish"
+ ],
+ "Не звонить": [
+  "Don’t call",
+  "Qoʻngʻiroq qilmaslik"
+ ],
+ "📞 Запишите, чем закончился звонок — так коллеги увидят, что клиенту уже звонили.": [
+  "📞 Write down how the call went — so colleagues see the client was already called.",
+  "📞 Qoʻngʻiroq natijasini yozing — hamkasblar mijozga qoʻngʻiroq qilinganini koʻradi."
+ ],
+ "Последний звонок: {0}": [
+  "Last call: {0}",
+  "Soʻnggi qoʻngʻiroq: {0}"
+ ],
+ "Сегодня звонили": [
+  "Called today",
+  "Bugun qoʻngʻiroq qilinganlar"
  ]
 }

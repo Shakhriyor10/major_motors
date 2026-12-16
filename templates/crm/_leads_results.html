@@ -7,7 +7,7 @@
             data-period="{{ key }}"
             aria-pressed="{% if period_filter == key %}true{% else %}false{% endif %}"
           >
-            {% if key == 'car_ready' %}🚗 {% elif key == 'car_called' %}✅ {% elif key == 'car_waiting' %}⏳ {% elif key == 'online_new' %}🔥 {% elif key == 'online' %}📸 {% endif %}{{ label }} <span class="lead-period-count">{{ count }}</span>
+            {% if key == 'car_ready' %}🚗 {% elif key == 'called_today' %}📞 {% elif key == 'car_called' %}✅ {% elif key == 'car_waiting' %}⏳ {% elif key == 'online_new' %}🔥 {% elif key == 'online' %}📸 {% endif %}{{ label }} <span class="lead-period-count">{{ count }}</span>
           </button>
           {% endif %}
         {% endfor %}
@@ -36,8 +36,9 @@
                 <tr class="lead-day-row"><td colspan="12">📅 {{ lead.day_header }}</td></tr>
               {% endif %}
               <tr
-                class="lead-row{% if lead.cars.need_call %} lead-row-car-ready{% elif lead.online_new %} lead-row-online-new{% elif lead.due and lead.priority != 1 %} lead-row-{{ lead.due.tone }}{% endif %}"
+                class="lead-row{% if lead.cars.need_call %} lead-row-car-ready{% elif lead.online_new %} lead-row-online-new{% elif lead.due and lead.priority != 1 %} lead-row-{{ lead.due.tone }}{% endif %}{% if lead.called_today %} lead-row-called-today{% endif %}"
                 data-lead-id="{{ lead.id }}"
+                {% if lead.called_today %}data-called-today="{% if lead.called_today.time %}{{ lead.called_today.time }}{% endif %}{% if lead.called_today.who %} · {{ lead.called_today.who }}{% endif %}"{% endif %}
                 data-lead-name="{{ lead.name|escape }}"
                 data-lead-phone="{{ lead.phone|escape }}"
                 data-lead-comment="{{ lead.comment|default:''|escape }}"
@@ -48,6 +49,15 @@
               >
                 <td class="lead-name-cell">
                   <span class="lead-name">{{ lead.name }}</span>
+                  {% if lead.called_today %}
+                    <div class="lead-called-today" title="Сегодня клиенту уже звонили — проверьте, прежде чем звонить снова">
+                      <span class="lead-called-today-icon" aria-hidden="true">✓</span>
+                      <span class="lead-called-today-text">
+                        <span class="lead-called-today-main"><strong>Сегодня уже звонили</strong>{% if lead.called_today.time %} · {{ lead.called_today.time }}{% endif %}</span>
+                        {% if lead.called_today.who or lead.called_today.direction %}<span class="lead-called-today-who">{% if lead.called_today.direction == 'incoming' %}позвонил сам{% elif lead.called_today.direction == 'outgoing' %}мы позвонили{% endif %}{% if lead.called_today.who and lead.called_today.direction %} · {% endif %}{{ lead.called_today.who }}</span>{% endif %}
+                      </span>
+                    </div>
+                  {% endif %}
                   {% if lead.online_new %}
                     <div class="lead-online-alert" title="Заявка пришла сама из рекламы. Когда позвоните — внесите звонок через форму «Добавить лид» с этим номером.">🔥 <strong>Новая заявка</strong> — позвонить</div>
                   {% endif %}
