@@ -467,8 +467,8 @@ class ManagerRatingAdmin(admin.ModelAdmin):
 
 @admin.register(models.LeadContact)
 class LeadContactAdmin(admin.ModelAdmin):
-    list_display = ('lead', 'contact_type', 'source', 'contacted_on', 'employee', 'manager_rating')
-    list_filter = ('contact_type', 'source', 'contacted_on', 'employee')
+    list_display = ('lead', 'contact_type', 'call_direction', 'source', 'contacted_on', 'employee', 'manager_rating')
+    list_filter = ('contact_type', 'call_direction', 'source', 'contacted_on', 'employee')
     search_fields = ('lead__name', 'lead__phone', 'comment')
     raw_id_fields = ('lead',)
 

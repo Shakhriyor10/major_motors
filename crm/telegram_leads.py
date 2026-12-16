@@ -33,11 +33,17 @@ def format_request_message(lead, created, request_info):
     return '\n'.join(lines)
 
 
-def format_lead_message(lead, contact_type, created=True, car_interest=None, request_info=None):
+CALL_LABELS = {'outgoing': 'Звонок: мы позвонили', 'incoming': 'Звонок: позвонил сам'}
+
+
+def format_lead_message(lead, contact_type, created=True, car_interest=None, request_info=None, call_direction=''):
     if request_info is not None:
         return format_request_message(lead, created, request_info)
     employee = str(lead.employee) if lead.employee_id else 'Не указан'
-    interaction = 'Позвонил' if contact_type == 'call' else 'Посетил автосалон'
+    if contact_type == 'call':
+        interaction = CALL_LABELS.get(call_direction, 'Звонок')
+    else:
+        interaction = 'Посетил автосалон'
     heading = 'Новый лид' if created else 'Новое обращение лида'
     comment = lead.comment or '—'
     if len(comment) > 2500:
@@ -109,14 +115,19 @@ def notify_text(text):
         return False
 
 
-def notify_lead_saved(lead, contact_type, created=True, car_interest=None, request_info=None):
+def notify_lead_saved(lead, contact_type, created=True, car_interest=None, request_info=None, call_direction=''):
     """Notify Telegram without making lead creation depend on Telegram uptime."""
     if not settings.TELEGRAM_BOT_TOKEN or not settings.TELEGRAM_LEADS_CHAT_ID:
         return False
     try:
         with override('ru'):  # one group reads it, whatever language the manager works in
             text = format_lead_message(
-                lead, contact_type, created=created, car_interest=car_interest, request_info=request_info
+                lead,
+                contact_type,
+                created=created,
+                car_interest=car_interest,
+                request_info=request_info,
+                call_direction=call_direction,
             )
         async_to_sync(_send_lead_message)(text)
         return True

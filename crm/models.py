@@ -427,8 +427,20 @@ class LeadContact(models.Model):
         CALL = 'call', tr_lazy('Звонок')
         REQUEST = 'request', tr_lazy('Онлайн-заявка')
 
+    class CallDirection(models.TextChoices):
+        # Empty for visits, requests and calls saved before the split.
+        OUTGOING = 'outgoing', tr_lazy('Мы позвонили')
+        INCOMING = 'incoming', tr_lazy('Позвонил сам')
+
     lead = models.ForeignKey(LeadEntry, on_delete=models.CASCADE, related_name='contacts')
     contact_type = models.CharField(max_length=16, choices=ContactType.choices, verbose_name=tr_lazy('Тип обращения'))
+    call_direction = models.CharField(
+        max_length=16,
+        choices=CallDirection.choices,
+        blank=True,
+        default='',
+        verbose_name=tr_lazy('Кто звонил'),
+    )
     source = models.CharField(
         max_length=16,
         choices=LeadEntry.Source.choices,

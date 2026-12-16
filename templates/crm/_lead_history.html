@@ -31,7 +31,7 @@
           <div class="lead-history-body">
             <div class="lead-history-head">
               <span class="fw-semibold">{{ contact.number }}-е обращение</span>
-              <span class="lead-history-type">{% if contact.contact_type == 'call' %}📞 Звонок{% elif contact.contact_type == 'request' %}{{ contact.source_label|default:"📥" }} — онлайн-заявка{% else %}🏢 Посещение салона{% endif %}</span>
+              <span class="lead-history-type">{% if contact.contact_type == 'call' %}📞 Звонок{% if contact.call_direction %} · {{ contact.get_call_direction_display|lower }}{% endif %}{% elif contact.contact_type == 'request' %}{{ contact.source_label|default:"📥" }} — онлайн-заявка{% else %}🏢 Посещение салона{% endif %}</span>
             </div>
             <div class="small">
               <strong>{{ contact.contacted_on|date:"d.m.Y" }}</strong>

@@ -41,7 +41,8 @@
           <label class="form-label">Тип обращения</label>
           <select name="contact_type" class="form-select">
             <option value="visit" selected>Посещено</option>
-            <option value="call">Звонил</option>
+            <option value="call_outgoing">Звонок: мы позвонили</option>
+            <option value="call_incoming">Звонок: позвонил сам</option>
           </select>
         </div>
         <div class="col-md-4">
@@ -155,18 +156,47 @@
           <div class="modal-body">
             <div class="row g-3">
               <div class="col-12">
-                <div class="btn-group w-100" role="group" aria-label="Тип обращения">
+                <div class="lq-label" id="leadQuickModeLabel">Что сделать</div>
+                <div class="lq-options lq-options-3" role="radiogroup" aria-labelledby="leadQuickModeLabel">
                   <input type="radio" class="btn-check" name="contact_type" value="call" id="leadQuickCall" autocomplete="off" checked>
-                  <label class="btn btn-outline-primary" for="leadQuickCall">📞 Звонок</label>
+                  <label class="lq-option" for="leadQuickCall"><span class="lq-icon" aria-hidden="true">📞</span><span>Звонок</span></label>
                   <input type="radio" class="btn-check" name="contact_type" value="visit" id="leadQuickVisit" autocomplete="off">
-                  <label class="btn btn-outline-primary" for="leadQuickVisit">🚶 Пришёл в салон</label>
+                  <label class="lq-option" for="leadQuickVisit"><span class="lq-icon" aria-hidden="true">🚶</span><span>Пришёл в салон</span></label>
+                  <input type="radio" class="btn-check" name="contact_type" value="status" id="leadQuickStatusOnly" autocomplete="off">
+                  <label class="lq-option" for="leadQuickStatusOnly"><span class="lq-icon" aria-hidden="true">🏷️</span><span>Только статус</span></label>
+                </div>
+              </div>
+              <div class="col-12" data-quick-call>
+                <div class="lq-label" id="leadQuickDirectionLabel">Кто звонил</div>
+                <div class="lq-options" role="radiogroup" aria-labelledby="leadQuickDirectionLabel">
+                  <input type="radio" class="btn-check" name="call_direction" value="outgoing" id="leadQuickOutgoing" autocomplete="off">
+                  <label class="lq-option lq-option-row" for="leadQuickOutgoing">
+                    <span class="lq-dir lq-dir-out" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+                    <span class="lq-text"><strong>Мы позвонили</strong><small>Исходящий звонок</small></span>
+                  </label>
+                  <input type="radio" class="btn-check" name="call_direction" value="incoming" id="leadQuickIncoming" autocomplete="off">
+                  <label class="lq-option lq-option-row" for="leadQuickIncoming">
+                    <span class="lq-dir lq-dir-in" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 5 11M10 11H5V6"/></svg></span>
+                    <span class="lq-text"><strong>Позвонил сам</strong><small>Входящий звонок</small></span>
+                  </label>
                 </div>
               </div>
               <div class="col-12">
+                <div class="lq-label" id="leadQuickStatusLabel">Статус лида</div>
+                <div class="lq-options lq-options-3" role="radiogroup" aria-labelledby="leadQuickStatusLabel">
+                  <input type="radio" class="btn-check" name="status" value="open" id="leadQuickStatusOpen" autocomplete="off">
+                  <label class="lq-option lq-status lq-status-open" for="leadQuickStatusOpen"><span class="lq-dot" aria-hidden="true"></span>Открытый</label>
+                  <input type="radio" class="btn-check" name="status" value="waiting" id="leadQuickStatusWaiting" autocomplete="off">
+                  <label class="lq-option lq-status lq-status-waiting" for="leadQuickStatusWaiting"><span class="lq-dot" aria-hidden="true"></span>В ожидании</label>
+                  <input type="radio" class="btn-check" name="status" value="closed" id="leadQuickStatusClosed" autocomplete="off">
+                  <label class="lq-option lq-status lq-status-closed" for="leadQuickStatusClosed"><span class="lq-dot" aria-hidden="true"></span>Закрытый</label>
+                </div>
+              </div>
+              <div class="col-12" data-quick-contact>
                 <label class="form-label" for="leadQuickComment">Комментарий</label>
                 <textarea class="form-control" name="comment" id="leadQuickComment" rows="2" placeholder="О чём договорились"></textarea>
               </div>
-              <div class="col-md-6">
+              <div class="col-md-6" data-quick-contact>
                 <label class="form-label" for="leadQuickEmployee">Кто обслужил</label>
                 <select class="form-select" name="employee" id="leadQuickEmployee">
                   <option value="">—</option>
@@ -175,12 +205,16 @@
                   {% endfor %}
                 </select>
               </div>
-              <div class="col-md-6">
+              <div class="col-md-6" data-quick-contact>
                 <label class="form-label" for="leadQuickNextDate">Дата покупки или повторного звонка</label>
                 <input type="date" class="form-control" name="next_action_date" id="leadQuickNextDate">
                 <div class="form-text d-none" id="leadQuickDateHint"></div>
               </div>
-              {% include 'crm/_lead_car_picker.html' with prefix='quick' width='col-12' %}
+              <div class="col-12" data-quick-contact>
+                <div class="row g-3">
+                  {% include 'crm/_lead_car_picker.html' with prefix='quick' width='col-12' %}
+                </div>
+              </div>
             </div>
           </div>
           <div class="modal-footer">
@@ -757,6 +791,38 @@
     .lead-manager.is-me { text-decoration: underline; text-decoration-color: #0d6efd; text-underline-offset: 3px; }
     .lead-manager-count { font-weight: 400; color: var(--bs-secondary-color, #6c757d); font-size: .8rem; }
     .lead-day-row td { background: var(--theme-bg, #f5f6f8) !important; font-weight: 700; font-size: .85rem; padding: .45rem .75rem; color: var(--theme-text, #20242a); border-bottom: 0; }
+    /* "+" window: big tap targets for the action, who called and the status. */
+    .lq-label { margin-bottom: .45rem; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--bs-secondary-color, #6c757d); }
+    .lq-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+    .lq-options-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .lq-option { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; min-height: 64px; margin: 0; padding: .6rem .5rem; border: 1.5px solid var(--theme-border, #dee2e6); border-radius: 14px; background: var(--theme-surface, #fff); color: inherit; font-weight: 600; font-size: .92rem; text-align: center; line-height: 1.2; cursor: pointer; user-select: none; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
+    .lq-option:hover { border-color: color-mix(in srgb, var(--major-red, #b4232f) 45%, #dee2e6); }
+    .btn-check:focus-visible + .lq-option { box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--major-red, #b4232f) 25%, transparent); }
+    .btn-check:checked + .lq-option { border-color: var(--major-red, #b4232f); background: var(--major-red-soft, #fdecee); color: var(--major-red, #b4232f); }
+    .lq-icon { font-size: 1.25rem; line-height: 1; }
+    .lq-option-row { flex-direction: row; justify-content: flex-start; gap: .65rem; padding: .65rem .8rem; text-align: left; }
+    .lq-dir { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; }
+    .lq-dir-out { background: rgba(13, 110, 253, .1); color: #0d6efd; }
+    .lq-dir-in { background: rgba(25, 135, 84, .12); color: #198754; }
+    .lq-text { display: flex; flex-direction: column; min-width: 0; }
+    .lq-text small { color: var(--bs-secondary-color, #6c757d); font-weight: 500; font-size: .78rem; }
+    .btn-check:checked + .lq-option .lq-text small { color: inherit; opacity: .75; }
+    .lq-status { flex-direction: row; gap: .45rem; min-height: 46px; }
+    .lq-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+    .lq-status-open { color: #198754; }
+    .lq-status-waiting { color: #b8860b; }
+    .lq-status-closed { color: #dc3545; }
+    .btn-check:checked + .lq-status-open { border-color: #198754; background: rgba(25, 135, 84, .1); color: #198754; }
+    .btn-check:checked + .lq-status-waiting { border-color: #d39e00; background: rgba(255, 193, 7, .14); color: #9a7400; }
+    .btn-check:checked + .lq-status-closed { border-color: #dc3545; background: rgba(220, 53, 69, .1); color: #dc3545; }
+    .lq-options.is-invalid .lq-option { border-color: #dc3545; }
+    #lead-quick-modal [hidden] { display: none !important; }
+    @media (max-width: 575.98px) {
+      .lq-options-3 { gap: .4rem; }
+      .lq-option { min-height: 58px; font-size: .84rem; padding: .5rem .35rem; }
+      .lq-options:not(.lq-options-3) { grid-template-columns: 1fr; }
+      .lq-status { min-height: 44px; }
+    }
 </style>
 {% endblock %}
 
@@ -1311,6 +1377,26 @@
       quickError.classList.toggle('d-none', !message);
     };
 
+    // Call: ask who called. Status only: hide the contact fields.
+    const syncQuickMode = () => {
+      if (!quickForm) return;
+      const mode = quickForm.querySelector('input[name="contact_type"]:checked')?.value || 'call';
+      quickForm.querySelectorAll('[data-quick-call]').forEach((el) => { el.hidden = mode !== 'call'; });
+      quickForm.querySelectorAll('[data-quick-contact]').forEach((el) => { el.hidden = mode === 'status'; });
+      quickForm.querySelector('[data-quick-call] .lq-options')?.classList.remove('is-invalid');
+      quickSave.textContent = mode === 'status' ? 'Сохранить статус' : 'Сохранить';
+    };
+    quickForm?.addEventListener('change', (event) => {
+      if (event.target.name === 'contact_type') {
+        showQuickError('');
+        syncQuickMode();
+      }
+      if (event.target.name === 'call_direction') {
+        event.target.closest('.lq-options')?.classList.remove('is-invalid');
+        showQuickError('');
+      }
+    });
+
     const openQuickContact = (button) => {
       const row = button.closest('tr');
       if (!row || !quickForm) return;
@@ -1321,6 +1407,10 @@
       document.getElementById('leadQuickTitle').textContent = row.dataset.leadName || 'Новое обращение';
       document.getElementById('leadQuickSubtitle').textContent = normalizeLeadPhone(row.dataset.leadPhone || '') || row.dataset.leadPhone || '';
       document.getElementById('leadQuickEmployee').value = quickPageManagerId || row.dataset.leadEmployeeId || '';
+      const currentStatus = quickForm.querySelector(`input[name="status"][value="${row.dataset.leadStatus}"]`);
+      if (currentStatus) currentStatus.checked = true;
+      quickForm.dataset.startStatus = row.dataset.leadStatus || '';
+      syncQuickMode();
       // A date still ahead stays; one that is due is done with this contact.
       const planned = row.dataset.leadNextActionDate || '';
       const keepDate = planned > "{% now 'Y-m-d' %}";
@@ -1337,6 +1427,16 @@
       event.preventDefault();
       if (quickSave.disabled) return;
       showQuickError('');
+      const mode = quickForm.querySelector('input[name="contact_type"]:checked')?.value;
+      if (mode === 'call' && !quickForm.querySelector('input[name="call_direction"]:checked')) {
+        quickForm.querySelector('[data-quick-call] .lq-options')?.classList.add('is-invalid');
+        showQuickError('Выберите, кто звонил: мы или сам клиент.');
+        return;
+      }
+      if (mode === 'status' && quickForm.querySelector('input[name="status"]:checked')?.value === quickForm.dataset.startStatus) {
+        quickModal?.hide();
+        return;
+      }
       quickSave.disabled = true;
       quickSave.textContent = 'Сохраняю…';
       try {
@@ -1356,7 +1456,7 @@
         showQuickError(error.message);
       } finally {
         quickSave.disabled = false;
-        quickSave.textContent = 'Сохранить';
+        syncQuickMode();
       }
     });
 

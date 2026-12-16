@@ -5,6 +5,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 
+from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
@@ -1413,7 +1414,7 @@ def leads(request, manager_id=None):
             if lead_id and status_value in LeadEntry.Status.values:
                 LeadEntry.objects.filter(pk=lead_id).update(status=status_value)
             if request.headers.get('x-requested-with') == 'XMLHttpRequest':
-                return JsonResponse({'status': status_value})
+                return JsonResponse({'status': status_value, 'id': int(lead_id) if str(lead_id).isdigit() else None})
             return redirect(get_return_url())
         if action == 'edit':
             lead_id = request.POST.get('lead_id')
@@ -1491,6 +1492,27 @@ def leads(request, manager_id=None):
         phone = request.POST.get('phone', '').strip()
         comment = request.POST.get('comment', '').strip()
         contact_type = request.POST.get('contact_type', 'call' if is_quick else 'visit')
+        call_direction = request.POST.get('call_direction', '')
+        new_status = request.POST.get('status', '')
+        # "+" → "Только статус": change the status, add no call or visit.
+        if is_quick and contact_type == 'status':
+            if new_status not in LeadEntry.Status.values:
+                return JsonResponse({'error': tr('Выберите статус.')}, status=400)
+            if quick_lead.status != new_status:
+                quick_lead.status = new_status
+                quick_lead.save(update_fields=['status', 'updated_at'])
+            return JsonResponse({'id': quick_lead.id})
+        # The add form has one select: visit, "we called" or "the lead called".
+        if contact_type in ('call_outgoing', 'call_incoming'):
+            contact_type, call_direction = 'call', contact_type.split('_', 1)[1]
+        if contact_type != 'call':
+            contact_type, call_direction = 'visit', ''
+        elif call_direction not in LeadContact.CallDirection.values:
+            message = tr('Выберите, кто звонил: мы или сам клиент.')
+            if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+                return JsonResponse({'error': message}, status=400)
+            messages.error(request, message)
+            return redirect(get_return_url())
         employee_id = request.POST.get('employee') or manager_id or None
         manager_rating = parse_manager_rating(request.POST.get('manager_rating'))
         next_action_date = parse_date(request.POST.get('next_action_date', ''))
@@ -1519,6 +1541,8 @@ def leads(request, manager_id=None):
             manager_changed = bool(employee_id) and str(employee_id) != str(lead.employee_id or '')
             if employee_id:
                 lead.employee_id = employee_id
+            if is_quick and new_status in LeadEntry.Status.values:
+                lead.status = new_status
             # The quick window has no rating: keep it, unless it belongs to another manager.
             if is_quick:
                 if manager_changed:
@@ -1533,6 +1557,7 @@ def leads(request, manager_id=None):
             contact = LeadContact.objects.create(
                 lead=lead,
                 contact_type=LeadContact.ContactType.CALL if contact_type == 'call' else LeadContact.ContactType.VISIT,
+                call_direction=call_direction,
                 contacted_on=lead.last_call_at if contact_type == 'call' else lead.visit_date,
                 employee_id=employee_id,
                 comment=comment,
@@ -1555,7 +1580,7 @@ def leads(request, manager_id=None):
                 )
                 if interest and interest not in car_interests:
                     car_interests.append(interest)
-            notify_lead_saved(lead, contact_type, created=created, car_interest=car_interests)
+            notify_lead_saved(lead, contact_type, created=created, car_interest=car_interests, call_direction=call_direction)
             if is_quick and request.headers.get('x-requested-with') == 'XMLHttpRequest':
                 return JsonResponse({'id': lead.id})
         return redirect(get_return_url())

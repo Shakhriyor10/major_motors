@@ -6734,5 +6734,65 @@
  "Показать полностью": [
   "Show more",
   "Toʻliq koʻrsatish"
+ ],
+ "Звонок, визит или статус": [
+  "Call, visit or status",
+  "Qoʻngʻiroq, tashrif yoki holat"
+ ],
+ "Звонок: мы позвонили": [
+  "Call: we called",
+  "Qoʻngʻiroq: biz qildik"
+ ],
+ "Звонок: позвонил сам": [
+  "Call: the client called",
+  "Qoʻngʻiroq: mijozning oʻzi qildi"
+ ],
+ "Что сделать": [
+  "What to do",
+  "Nima qilish kerak"
+ ],
+ "Пришёл в салон": [
+  "Came to the showroom",
+  "Salonga keldi"
+ ],
+ "Только статус": [
+  "Status only",
+  "Faqat holat"
+ ],
+ "Кто звонил": [
+  "Who called",
+  "Kim qoʻngʻiroq qildi"
+ ],
+ "Мы позвонили": [
+  "We called",
+  "Biz qoʻngʻiroq qildik"
+ ],
+ "Исходящий звонок": [
+  "Outgoing call",
+  "Chiquvchi qoʻngʻiroq"
+ ],
+ "Позвонил сам": [
+  "The client called",
+  "Oʻzi qoʻngʻiroq qildi"
+ ],
+ "Входящий звонок": [
+  "Incoming call",
+  "Kiruvchi qoʻngʻiroq"
+ ],
+ "Статус лида": [
+  "Lead status",
+  "Lid holati"
+ ],
+ "Сохранить статус": [
+  "Save status",
+  "Holatni saqlash"
+ ],
+ "Выберите, кто звонил: мы или сам клиент.": [
+  "Choose who called: we did or the client.",
+  "Kim qoʻngʻiroq qilganini tanlang: biz yoki mijozning oʻzi."
+ ],
+ "Выберите статус.": [
+  "Choose a status.",
+  "Holatni tanlang."
  ]
 }

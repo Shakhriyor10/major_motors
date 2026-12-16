@@ -39,7 +39,7 @@ def _load_leads(page):
 
 def _lead_text(lead):
     if lead.last_call_at and (not lead.visit_date or lead.last_call_at >= lead.visit_date):
-        interaction = f'Позвонил ({lead.last_call_at:%d.%m.%Y})'
+        interaction = f'Звонок ({lead.last_call_at:%d.%m.%Y})'
     elif lead.visit_date:
         interaction = f'Посетил ({lead.visit_date:%d.%m.%Y})'
     else:
