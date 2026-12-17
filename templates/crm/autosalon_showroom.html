@@ -959,9 +959,19 @@
 
     .attorney-wrapper {
       display: grid;
-      grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.2fr);
+      /* The second column is a whole A4 sheet with its frame; on a narrower screen the sheet is scaled down. */
+      grid-template-columns: minmax(340px, 1fr) minmax(0, calc(var(--page-w) + 34px));
       gap: 20px;
       align-items: start;
+    }
+
+    @media (max-width: 991.98px) {
+      .attorney-wrapper { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Set by fitSheets(): an A4 sheet never sticks out of its frame on the screen. */
+    @media screen {
+      .attorney-page, .receipt-page { zoom: var(--sheet-zoom, 1); }
     }
 
     .attorney-preview {
@@ -4035,6 +4045,16 @@ OOO «MAJOR MOTORS SAM»</div>
     const attorneyPrintArea = document.getElementById('attorney-print-area');
     const attorneyIdInput = document.getElementById('attorney-id');
     const attorneyLogoImageDataInput = document.getElementById('attorney-logo-image-data');
+    // A4 sheets on the screen: shrink to the width of their frame. Printing keeps the real size.
+    const fitSheets = (entries) => entries.forEach(({ target, contentRect }) => {
+      const sheet = target.querySelector(':scope > .attorney-page, :scope > .receipt-page');
+      if (!sheet || !contentRect.width) return;
+      const sheetWidth = 210 * 96 / 25.4;
+      sheet.style.setProperty('--sheet-zoom', Math.min(1, contentRect.width / sheetWidth).toFixed(4));
+    });
+    const sheetObserver = new ResizeObserver(fitSheets);
+    document.querySelectorAll('.attorney-page, .receipt-page').forEach((sheet) => sheetObserver.observe(sheet.parentElement));
+
     const attorneyDocImageDataInput = document.getElementById('attorney-doc-image-data');
     const selectedAttorneyMarker = document.getElementById('selected-attorney-id');
     const attorneyDataScript = document.getElementById('attorney-data');
