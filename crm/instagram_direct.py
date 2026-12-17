@@ -94,8 +94,10 @@ def _env_token():
     """(token, via_page) from .env: Instagram Login first, then the Facebook page token."""
     if settings.INSTAGRAM_ACCESS_TOKEN:
         return settings.INSTAGRAM_ACCESS_TOKEN, False
-    if settings.META_PAGE_ACCESS_TOKEN:
-        return settings.META_PAGE_ACCESS_TOKEN, True
+    # Several page tokens (comma separated) are for ad leads; Direct uses the first page.
+    page_token = (settings.META_PAGE_ACCESS_TOKEN or '').split(',')[0].strip()
+    if page_token:
+        return page_token, True
     return '', False
 
 

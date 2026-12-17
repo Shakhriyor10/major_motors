@@ -3,6 +3,7 @@
 Two entry points:
 - /webhooks/meta/ — Meta Lead Ads (instant forms in Instagram and Facebook ads).
   Meta sends only the lead id; the answers are fetched from the Graph API with the page token.
+  Several pages are supported (see meta_pages): a system-user token or several page tokens.
   As a backup the Telegram bot process also pulls new form leads every minute (poll_meta_leads).
 - /webhooks/leads/<token>/ — any other service (Make, Zapier, a site form) posts name and phone.
 
@@ -210,22 +211,103 @@ def verify_meta_signature(body, header):
     )
 
 
-def _graph_get(path, params):
-    query = urllib.parse.urlencode({**params, 'access_token': settings.META_PAGE_ACCESS_TOKEN})
+GRAPH_ERROR_BAD_TOKEN = 190
+
+
+def _graph_get(path, params, token=None):
+    query = urllib.parse.urlencode({**params, 'access_token': token or settings.META_PAGE_ACCESS_TOKEN})
     url = f'https://graph.facebook.com/{settings.META_GRAPH_VERSION}/{path}?{query}'
     with urllib.request.urlopen(url, timeout=10) as response:
         return json.loads(response.read().decode('utf-8'))
 
 
-def fetch_meta_lead(leadgen_id):
-    """The answers of one instant-form lead. Ad names need extra permissions, so retry without them."""
-    full = 'created_time,field_data,platform,form_id,ad_name,adset_name,campaign_name'
+def _graph_post(path, params, token):
+    data = urllib.parse.urlencode({**params, 'access_token': token}).encode()
+    url = f'https://graph.facebook.com/{settings.META_GRAPH_VERSION}/{path}'
+    with urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=10) as response:
+        return json.loads(response.read().decode('utf-8'))
+
+
+def graph_error(error):
+    """(code, message) of a Graph API HTTPError; never contains the token."""
     try:
-        return _graph_get(leadgen_id, {'fields': full})
-    except urllib.error.HTTPError as error:
-        if error.code != 400:
-            raise
-    return _graph_get(leadgen_id, {'fields': 'created_time,field_data,platform,form_id'})
+        body = json.loads(error.read().decode('utf-8'))
+        info = body.get('error') or {}
+        return info.get('code'), info.get('message', '')
+    except Exception:  # noqa: BLE001
+        return None, str(error)
+
+
+class MetaPage:
+    def __init__(self, page_id, name, token):
+        self.id, self.name, self.token = str(page_id), name or str(page_id), token
+
+
+_pages_cache = {'at': None, 'pages': [], 'errors': []}
+PAGES_CACHE_TTL = timedelta(minutes=10)
+
+
+def _configured_page_tokens():
+    return [t.strip() for t in (settings.META_PAGE_ACCESS_TOKEN or '').split(',') if t.strip()]
+
+
+def meta_is_configured():
+    return bool(settings.META_SYSTEM_USER_TOKEN or _configured_page_tokens())
+
+
+def meta_pages(refresh=False):
+    """Every Facebook page CRM takes ad leads from.
+
+    - META_SYSTEM_USER_TOKEN: a Business Manager system-user token; every page given to that
+      user is picked up by itself (add a new page in Business Manager, nothing to change here).
+    - META_PAGE_ACCESS_TOKEN: page tokens, several separated by commas.
+    Returns (pages, errors); an error is a short text about a token that does not work.
+    """
+    now = timezone.now()
+    if not refresh and _pages_cache['at'] and now - _pages_cache['at'] < PAGES_CACHE_TTL:
+        return _pages_cache['pages'], _pages_cache['errors']
+    pages, errors = {}, []
+    if settings.META_SYSTEM_USER_TOKEN:
+        try:
+            data = _graph_get('me/accounts', {'fields': 'id,name,access_token', 'limit': 100},
+                              token=settings.META_SYSTEM_USER_TOKEN)
+            for item in data.get('data') or []:
+                if item.get('access_token'):
+                    pages[str(item['id'])] = MetaPage(item['id'], item.get('name'), item['access_token'])
+            if not data.get('data'):
+                errors.append('META_SYSTEM_USER_TOKEN: системному пользователю не выдана ни одна страница')
+        except urllib.error.HTTPError as error:
+            errors.append(f'META_SYSTEM_USER_TOKEN: {graph_error(error)[1]}')
+    for number, token in enumerate(_configured_page_tokens(), start=1):
+        try:
+            me = _graph_get('me', {'fields': 'id,name'}, token=token)
+            pages.setdefault(str(me['id']), MetaPage(me['id'], me.get('name'), token))
+        except urllib.error.HTTPError as error:
+            errors.append(f'META_PAGE_ACCESS_TOKEN №{number}: {graph_error(error)[1]}')
+    _pages_cache.update(at=now, pages=list(pages.values()), errors=errors)
+    return _pages_cache['pages'], errors
+
+
+def fetch_meta_lead(leadgen_id, page_id=None):
+    """The answers of one instant-form lead. Ad names need extra permissions, so retry without them."""
+    pages, _ = meta_pages()
+    ordered = sorted(pages, key=lambda page: page.id != str(page_id or ''))
+    tokens = [page.token for page in ordered] or [None]
+    full = 'created_time,field_data,platform,form_id,ad_name,adset_name,campaign_name'
+    last_error = None
+    for token in tokens:
+        for fields in (full, 'created_time,field_data,platform,form_id'):
+            try:
+                data = _graph_get(leadgen_id, {'fields': fields}, token=token)
+                page = next((p for p in pages if p.token == token), None)
+                if page and len(pages) > 1:
+                    data.setdefault('page_name', page.name)
+                return data
+            except urllib.error.HTTPError as error:
+                last_error = error
+                if error.code != 400:
+                    break
+    raise last_error
 
 
 def meta_lead_to_request(data):
@@ -236,21 +318,23 @@ def meta_lead_to_request(data):
     name, phone, extra = split_answers(answers)
     platform = (data.get('platform') or '').lower()
     source = LeadEntry.Source.FACEBOOK if platform == 'fb' else LeadEntry.Source.INSTAGRAM
-    detail = ' · '.join(part for part in (data.get('campaign_name'), data.get('ad_name')) if part)
+    detail = ' · '.join(
+        part for part in (data.get('page_name'), data.get('campaign_name'), data.get('ad_name')) if part
+    )
     return {'name': name, 'phone': phone, 'source': source, 'detail': detail, 'comment': '\n'.join(extra)}
 
 
 _failed_meta_leads = set()
 
 
-def handle_meta_leadgen(leadgen_id, data=None):
+def handle_meta_leadgen(leadgen_id, data=None, page_id=None):
     """Save one Meta lead; data is the Graph lead object when the caller already has it."""
     external_id = f'meta:{leadgen_id}'
     if leadgen_id in _failed_meta_leads or LeadContact.objects.filter(external_id=external_id).exists():
         return
     try:
         if data is None:
-            data = fetch_meta_lead(leadgen_id)
+            data = fetch_meta_lead(leadgen_id, page_id)
         request_data = meta_lead_to_request(data)
         lead, created, contact = save_incoming_lead(external_id=external_id, **request_data)
     except Exception as error:  # noqa: BLE001 — the group must learn about a lost request
@@ -269,7 +353,7 @@ def handle_meta_leadgen(leadgen_id, data=None):
 META_POLL_LOOKBACK = timedelta(days=3)
 
 
-def _form_leads(form_id, since):
+def _form_leads(form_id, since, token):
     params = {
         'limit': 100,
         'filtering': json.dumps([
@@ -278,29 +362,60 @@ def _form_leads(form_id, since):
     }
     full = 'id,created_time,field_data,platform,ad_name,adset_name,campaign_name'
     try:
-        return _graph_get(f'{form_id}/leads', {**params, 'fields': full}).get('data') or []
+        return _graph_get(f'{form_id}/leads', {**params, 'fields': full}, token=token).get('data') or []
     except urllib.error.HTTPError as error:
         if error.code != 400:
             raise
-    return _graph_get(f'{form_id}/leads', {**params, 'fields': 'id,created_time,field_data,platform'}).get('data') or []
+    return _graph_get(f'{form_id}/leads', {**params, 'fields': 'id,created_time,field_data,platform'},
+                      token=token).get('data') or []
+
+
+_reported_token_errors = set()
+
+
+def _report_token_problem(text):
+    """Tell the group once per bot start that ad leads stopped coming in."""
+    if text in _reported_token_errors:
+        return
+    _reported_token_errors.add(text)
+    logger.error('Meta token problem: %s', text)
+    notify_text(
+        '⚠️ <b>Заявки из рекламы Instagram/Facebook не приходят в CRM.</b>\n'
+        f'Ключ Meta не работает: {text}\n'
+        'Нужно выпустить новый ключ и вписать его на сервер.'
+    )
 
 
 def poll_meta_leads():
-    """Pull recent instant-form leads of the page; already saved ones are skipped.
+    """Pull recent instant-form leads of every page; already saved ones are skipped.
 
     Meta does not always deliver the leadgen webhook, so the bot runs this every minute.
     Returns how many leads were looked at.
     """
-    if not settings.META_PAGE_ACCESS_TOKEN:
+    if not meta_is_configured():
         return 0
     since = timezone.now() - META_POLL_LOOKBACK
-    # With a page token, "me" is the page itself.
-    forms = _graph_get('me/leadgen_forms', {'fields': 'id', 'limit': 100}).get('data') or []
+    pages, errors = meta_pages()
+    for text in errors:
+        _report_token_problem(text)
     seen = 0
-    for form in forms:
-        for item in _form_leads(form['id'], since):
-            seen += 1
-            handle_meta_leadgen(str(item['id']), data=item)
+    for page in pages:
+        try:
+            forms = _graph_get(f'{page.id}/leadgen_forms', {'fields': 'id', 'limit': 100},
+                               token=page.token).get('data') or []
+            for form in forms:
+                for item in _form_leads(form['id'], since, page.token):
+                    seen += 1
+                    if len(pages) > 1:
+                        item.setdefault('page_name', page.name)
+                    handle_meta_leadgen(str(item['id']), data=item, page_id=page.id)
+        except urllib.error.HTTPError as error:
+            code, message = graph_error(error)
+            if code == GRAPH_ERROR_BAD_TOKEN:
+                _pages_cache['at'] = None  # read the tokens again next minute
+                _report_token_problem(f'страница «{page.name}»: {message}')
+            else:
+                logger.error('Meta polling failed for page %s: %s', page.id, message)
     return seen
 
 
@@ -332,9 +447,10 @@ def meta_webhook(request):
         for change in entry.get('changes') or []:
             if change.get('field') != 'leadgen':
                 continue
-            leadgen_id = str((change.get('value') or {}).get('leadgen_id') or '')
+            value = change.get('value') or {}
+            leadgen_id = str(value.get('leadgen_id') or '')
             if leadgen_id:
-                handle_meta_leadgen(leadgen_id)
+                handle_meta_leadgen(leadgen_id, page_id=value.get('page_id') or entry.get('id'))
     # Always 200: Meta switches a webhook off after repeated errors. Failures go to the Telegram group.
     return HttpResponse('ok')
 

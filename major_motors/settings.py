@@ -180,7 +180,10 @@ TELEGRAM_REMINDER_HOUR = int(os.environ.get('TELEGRAM_REMINDER_HOUR', '9') or 9)
 # Meta Lead Ads (Instagram / Facebook instant forms) call /webhooks/meta/.
 META_VERIFY_TOKEN = os.environ.get('META_VERIFY_TOKEN', '').strip()
 META_APP_SECRET = os.environ.get('META_APP_SECRET', '').strip()
+# Page tokens for ad leads; several pages: separate them with commas.
 META_PAGE_ACCESS_TOKEN = os.environ.get('META_PAGE_ACCESS_TOKEN', '').strip()
+# Business Manager system-user token: every page given to that user is used (never expires).
+META_SYSTEM_USER_TOKEN = os.environ.get('META_SYSTEM_USER_TOKEN', '').strip()
 META_GRAPH_VERSION = os.environ.get('META_GRAPH_VERSION', 'v27.0').strip() or 'v27.0'
 # Instagram Direct in the CRM (Instagram API with Instagram Login). Webhook: /webhooks/meta/ as well.
 INSTAGRAM_ACCESS_TOKEN = os.environ.get('INSTAGRAM_ACCESS_TOKEN', '').strip()
