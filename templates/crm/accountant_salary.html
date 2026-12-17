@@ -9,9 +9,11 @@
     @media(max-width:370px){.employee-stats{grid-template-columns:1fr 1fr}.employee-stats b{font-size:12px}.toolbar h1{font-size:17px}.toolbar .primary{font-size:12px;padding:9px}}
     @media(prefers-reduced-motion:reduce){.overlay,.dialog,.employee-card{transition:none!important;animation:none!important}}
   </style>
+{% include 'crm/_new_year_head.html' %}
 </head>
 <body>
   <header class="top"><a class="back" href="{% url 'accountant' %}">← Кабинет бухгалтера</a><div style="color:#fff;margin:0 10px 0 auto">{% include 'crm/_language_switch.html' %}</div><form method="post" action="{% url 'accountant-logout' %}">{% csrf_token %}<button class="logout" type="submit">Выйти</button></form></header>
+{% include 'crm/_new_year_garland.html' %}
   <main class="wrap">
     <div class="toolbar"><h1>Зарплаты сотрудников</h1><button class="primary" id="add-employee" type="button">＋ Сотрудник</button></div><p class="muted" style="margin:-8px 0 14px">Касса общая с сертификатами: сертификаты увеличивают остаток, расходы клиентов, зарплаты и авансы уменьшают его.</p>
     <div id="notice" class="notice"></div>
@@ -52,6 +54,7 @@
     document.querySelectorAll('.money-input').forEach(input=>input.addEventListener('input',()=>formatAmount(input)));
     el('close-dialog').onclick=closeDialog;el('overlay').addEventListener('click',event=>{if(event.target===el('overlay'))closeDialog()});el('overlay').querySelectorAll('[data-cancel]').forEach(button=>button.onclick=closeDialog);document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDialog()});el('prev').onclick=()=>load(state.page-1);el('next').onclick=()=>load(state.page+1);el('month').value=today.slice(0,7);el('month').addEventListener('change',()=>load(1));el('search').addEventListener('input',()=>{clearTimeout(state.timer);state.timer=setTimeout(()=>load(1),250)});load();
   </script>
+{% include 'crm/_new_year_snow.html' %}
 {% include 'crm/_page_loader.html' %}
 </body>
 </html>

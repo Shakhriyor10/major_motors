@@ -6974,5 +6974,37 @@
  "Ещё не звонили и не приходили": [
   "No calls or visits yet",
   "Hali qoʻngʻiroq ham, tashrif ham boʻlmagan"
+ ],
+ "С Новым годом!": [
+  "Happy New Year!",
+  "Yangi yilingiz bilan!"
+ ],
+ "Пусть он принесёт счастливых клиентов, удачные сделки и тепло в каждый дом.": [
+  "May it bring happy clients, great deals and warmth to every home.",
+  "U mamnun mijozlar, omadli savdolar va har bir xonadonga iliqlik olib kelsin."
+ ],
+ "До Нового года осталось": [
+  "Time left until New Year",
+  "Yangi yilgacha qoldi"
+ ],
+ "дни": [
+  "days",
+  "kun"
+ ],
+ "часы": [
+  "hours",
+  "soat"
+ ],
+ "минуты": [
+  "minutes",
+  "daqiqa"
+ ],
+ "секунды": [
+  "seconds",
+  "soniya"
+ ],
+ "Новогоднее оформление": [
+  "New Year decoration",
+  "Yangi yil bezagi"
  ]
 }

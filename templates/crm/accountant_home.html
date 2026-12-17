@@ -7,9 +7,11 @@
 @media(prefers-reduced-motion:reduce){.link-card{transition:none!important}}
 .stats{margin-top:26px;background:#fff;border:1px solid #e5ecef;border-radius:15px;padding:17px 18px;box-shadow:0 5px 18px #193a4a08}.stats-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:12px}.stats-title{margin:0;font-size:16px;font-weight:740}.stats-period{color:#77858e;font-size:12px}.stats-table{width:100%;border-collapse:collapse;font-size:13px}.stats-table th{text-align:left;color:#77858e;font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.05em;padding:0 8px 8px;border-bottom:1px solid #e5ecef}.stats-table td{padding:10px 8px;border-bottom:1px solid #f0f3f5}.stats-table tr:last-child td{border-bottom:0}.stats-table .num{text-align:right;font-variant-numeric:tabular-nums}.stats-total{font-weight:740;color:#16728b}.stats-empty{margin:0;color:#77858e;font-size:13px}@media(max-width:600px){.stats{padding:13px}.stats-table th,.stats-table td{padding-left:5px;padding-right:5px}}
 </style>
+{% include 'crm/_new_year_head.html' %}
 </head>
 <body>
 <header class="top"><div style="color:#fff;margin:0 10px 0 auto">{% include 'crm/_language_switch.html' %}</div><form method="post" action="{% url 'accountant-logout' %}">{% csrf_token %}<button class="logout" type="submit">Выйти</button></form></header>
+{% include 'crm/_new_year_garland.html' %}
 <main class="wrap"><p class="eyebrow">Major Motors · Бухгалтерия</p><h1 class="title">Главная</h1><p class="intro">Выберите нужный раздел бухгалтерии.</p>
 <nav class="links" aria-label="Разделы бухгалтерии">
 <a class="link-card" href="{% url 'accountant-clients' %}"><span class="link-main"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><span class="link-title">Клиенты и сертификаты</span><span class="link-description">Клиенты, приход и расходы по ним</span></span></span><span class="arrow" aria-hidden="true">→</span></a>
@@ -21,5 +23,6 @@
 {% for row in rating_stats %}<tr><td>{{ row.name }}</td><td class="num stats-total">{{ row.total }}</td><td class="num">{{ row.count }}</td><td class="num">{{ row.average }}</td></tr>{% endfor %}
 </tbody></table>{% else %}<p class="stats-empty">В этом месяце оценок пока нет.</p>{% endif %}
 </section></main>
+{% include 'crm/_new_year_snow.html' %}
 {% include 'crm/_page_loader.html' %}
 </body></html>

@@ -1,0 +1,78 @@
+{# New Year decoration: styles. Shown between the dates in crm/context_processors.py; each user can turn it off. #}
+{% if new_year %}
+<script>try { if (localStorage.getItem('ny-decor') === 'off') document.documentElement.classList.add('ny-off'); } catch (e) {}</script>
+<style>
+  :root { --ny-hill-1: #d3e1ef; --ny-hill-2: #e4eef7; --ny-snow: #fff; --ny-fir: #8fb3b5; --ny-fir-2: #7ba2a6; --ny-flake: 146, 184, 224; }
+  .ny-off .ny-only { display: none !important; }
+
+  /* Behind everything: the snow never covers text or buttons. */
+  .ny-sky { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, color-mix(in srgb, #a9cdf0 34%, transparent), transparent 46%); }
+  .ny-sky canvas { width: 100%; height: 100%; display: block; }
+
+  .ny-garland { position: relative; z-index: 1; height: 40px; margin-bottom: -22px; pointer-events: none; overflow: hidden; }
+  .ny-garland svg { display: block; width: 100%; height: 40px; }
+  .ny-lights-a { animation: ny-blink 3.2s ease-in-out infinite; }
+  .ny-lights-b { animation: ny-blink 3.2s ease-in-out -1.6s infinite; }
+
+  .navbar-brand.ny-brand { position: relative; }
+  .ny-hat { position: absolute; left: -7px; top: -1px; width: 21px; height: 17px; transform: rotate(-16deg); pointer-events: none; }
+  .ny-toggle-state { float: right; margin-left: 1rem; color: var(--major-red); font-weight: 700; }
+
+  .ny-scene { position: relative; height: 128px; margin-top: 1rem; overflow: hidden; pointer-events: none; }
+  .ny-hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ny-car { position: absolute; left: -130px; bottom: 5px; width: 112px; animation: ny-drive 48s linear infinite; }
+  .ny-wheel { transform-box: fill-box; transform-origin: center; animation: ny-spin 1.1s linear infinite; }
+  html:not(.ny-off) .ny-scene + footer { background: var(--ny-snow); }
+
+  .ny-tw { animation: ny-blink 3.4s ease-in-out infinite; }
+  .ny-tw1 { animation-delay: -1.1s; }
+  .ny-tw2 { animation-delay: -2.2s; }
+
+  .ny-hero { position: relative; overflow: hidden; margin-bottom: 1.5rem; border-radius: var(--card-radius, 16px); color: #fff;
+    background: linear-gradient(180deg, #0b1a3a 0%, #1b3a70 58%, #4d6fa6 100%); box-shadow: 0 18px 44px rgba(11, 26, 58, .28); }
+  .ny-hero .ny-city, .ny-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ny-hero[hidden] { display: none; }
+  .ny-hero-close { position: absolute; top: .9rem; right: .9rem; z-index: 2; }
+  .ny-hero-text { position: relative; z-index: 1; max-width: 420px; padding: 1.5rem 0 2.75rem 1.75rem; text-shadow: 0 2px 14px rgba(6, 14, 34, .55); }
+  .ny-hero-year { font-size: .95rem; font-weight: 700; letter-spacing: .32em; color: #ffd98a; }
+  .ny-hero-title { margin: .15rem 0 .4rem; font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+  .ny-hero-text p { margin: 0 0 1rem; color: #dbe7fa; }
+  .ny-count { display: flex; gap: .5rem; margin-top: .45rem; }
+  .ny-count > div { min-width: 64px; padding: .5rem .4rem .4rem; border-radius: 12px; text-align: center; background: rgba(9, 22, 52, .62); border: 1px solid rgba(255, 255, 255, .16); }
+  .ny-count b { display: block; font-size: 1.45rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ny-count span { font-size: .72rem; color: #c3d4ee; }
+  .ny-count-label { font-size: .85rem; color: #dbe7fa; }
+  @media (max-width: 767.98px) {
+    .ny-hero-text { max-width: none; padding: 1.5rem 1.25rem 190px; }
+    .ny-hero .ny-city { top: auto; height: 200px; }
+    .ny-count > div { flex: 1; min-width: 0; }
+    .ny-scene { height: 104px; }
+  }
+
+  /* Login page: the whole screen is the winter night. */
+  .ny-night { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, #0b1a3a 0%, #1b3a70 60%, #5679b0 100%); }
+  .ny-night .ny-city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: min(62vh, 560px); }
+  .ny-night canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ny-garland.ny-top { position: absolute; top: 0; left: 0; right: 0; margin: 0; }
+
+  body.theme-midnight, body.theme-graphite { --ny-hill-1: #1c2a42; --ny-hill-2: #24354f; --ny-snow: #2c3e5a; --ny-fir: #2b5560; --ny-fir-2: #234852; --ny-flake: 225, 236, 250; }
+  body.theme-midnight .ny-sky, body.theme-graphite .ny-sky { background: linear-gradient(180deg, rgba(64, 110, 170, .2), transparent 50%); }
+  @media (min-width: 992px) {
+    body.nav-sidebar .ny-garland, body.nav-sidebar .ny-scene { margin-left: 260px; }
+    body.nav-sidebar .ny-hat { left: 4px; top: -4px; }
+  }
+  /* The loading ring becomes a snowflake. */
+  html:not(.ny-off) #mm-loader .mm-loader-ring { -webkit-mask: none; mask: none; background: none; border-radius: 0; animation-duration: 3.5s; }
+  html:not(.ny-off) #mm-loader .mm-loader-ring::before { content: '❄\FE0E'; display: block; font: 42px/42px system-ui, "Segoe UI Symbol", sans-serif; text-align: center; color: var(--mm-accent); }
+
+  @keyframes ny-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @keyframes ny-drive { to { transform: translateX(calc(100vw + 150px)); } }
+  @keyframes ny-spin { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ny-lights-a, .ny-lights-b, .ny-tw, .ny-wheel, .ny-car { animation: none; }
+    .ny-car { left: 12%; }
+  }
+  @media print { .ny-only { display: none !important; } }
+</style>
+{% endif %}

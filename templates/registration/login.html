@@ -60,8 +60,12 @@
       font-size: 0.85rem;
     }
   </style>
+  {% include 'crm/_new_year_head.html' %}
 </head>
 <body>
+{% if new_year %}<div class="ny-only ny-night" aria-hidden="true">{% include 'crm/_new_year_city.html' with align='xMidYMax' %}<canvas data-ny-snow="255, 255, 255"></canvas></div>{% endif %}
+{% include 'crm/_new_year_garland.html' with top=1 %}
+
   <div class="login-wrapper">
     <div class="card login-card">
       <div class="card-header">
@@ -110,6 +114,7 @@
       </div>
     </div>
   </div>
+{% include 'crm/_new_year_snow.html' with night=1 %}
 {% include 'crm/_page_loader.html' %}
 </body>
 </html>

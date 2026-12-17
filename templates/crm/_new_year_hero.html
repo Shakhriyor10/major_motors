@@ -1,0 +1,23 @@
+{# New Year banner on the first page after login; the cross hides it until tomorrow. #}
+<section class="ny-only ny-hero d-print-none" id="ny-hero">
+  <script>try { if (localStorage.getItem('ny-hero') === new Date().toDateString()) document.getElementById('ny-hero').hidden = true; } catch (e) {}</script>
+  {% include 'crm/_new_year_city.html' %}
+  <canvas data-ny-snow="255, 255, 255" aria-hidden="true"></canvas>
+  <button type="button" class="btn-close btn-close-white ny-hero-close" id="ny-hero-close" aria-label="Закрыть"></button>
+  <div class="ny-hero-text">
+    <div class="ny-hero-year">{{ new_year.year }}</div>
+    <h2 class="ny-hero-title">С Новым годом!</h2>
+    <p>Пусть он принесёт счастливых клиентов, удачные сделки и тепло в каждый дом.</p>
+    {% if new_year.countdown %}
+    <div data-ny-target="{{ new_year.target }}">
+      <div class="ny-count-label">До Нового года осталось</div>
+      <div class="ny-count">
+        <div><b data-ny="d">–</b><span>дни</span></div>
+        <div><b data-ny="h">–</b><span>часы</span></div>
+        <div><b data-ny="m">–</b><span>минуты</span></div>
+        <div><b data-ny="s">–</b><span>секунды</span></div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>

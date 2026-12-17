@@ -91,6 +91,7 @@ TEMPLATES = [
                 'crm.access.context',
                 'crm.context_processors.cash_account',
                 'crm.context_processors.site_theme',
+                'crm.context_processors.new_year',
                 'crm.context_processors.direct_unread',
             ],
         },
@@ -180,6 +181,9 @@ TELEGRAM_REMINDER_HOUR = int(os.environ.get('TELEGRAM_REMINDER_HOUR', '9') or 9)
 # Meta Lead Ads (Instagram / Facebook instant forms) call /webhooks/meta/.
 META_VERIFY_TOKEN = os.environ.get('META_VERIFY_TOKEN', '').strip()
 META_APP_SECRET = os.environ.get('META_APP_SECRET', '').strip()
+# New Year decoration: auto (10 December - 14 January), on or off.
+NEW_YEAR_DECOR = os.environ.get('NEW_YEAR_DECOR', 'auto').strip().lower()
+
 # Page tokens for ad leads; several pages: separate them with commas.
 META_PAGE_ACCESS_TOKEN = os.environ.get('META_PAGE_ACCESS_TOKEN', '').strip()
 # Business Manager system-user token: every page given to that user is used (never expires).

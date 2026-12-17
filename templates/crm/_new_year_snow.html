@@ -1,0 +1,103 @@
+{# Falling snow, the countdown and the on/off item of the user menu. Included at the end of <body>. #}
+{% if new_year %}
+{% if not night %}<div class="ny-only ny-sky d-print-none" aria-hidden="true"><canvas data-ny-snow></canvas></div>{% endif %}
+<script>
+  (function () {
+    const root = document.documentElement;
+    const isOff = () => root.classList.contains('ny-off');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const layers = Array.from(document.querySelectorAll('canvas[data-ny-snow]')).map((canvas) => ({
+      canvas, ctx: canvas.getContext('2d'), flakes: [], width: 0, height: 0,
+      color: canvas.dataset.nySnow || getComputedStyle(document.body).getPropertyValue('--ny-flake').trim() || '255, 255, 255',
+    }));
+    function fit(layer) {
+      const width = layer.canvas.clientWidth, height = layer.canvas.clientHeight;
+      if (!width || !height || (width === layer.width && height === layer.height)) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      layer.width = width;
+      layer.height = height;
+      layer.canvas.width = width * ratio;
+      layer.canvas.height = height * ratio;
+      layer.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.min(80, Math.round(width * height / 15000) + 12);
+      layer.flakes = Array.from({ length: count }, () => {
+        const depth = Math.random();
+        return {
+          x: Math.random() * width, y: Math.random() * height, r: 1 + depth * 2.4, speed: 14 + depth * 30,
+          sway: 8 + Math.random() * 16, phase: Math.random() * 6.28, alpha: .3 + depth * .5,
+        };
+      });
+    }
+    function draw(layer, seconds, time) {
+      const { ctx, width, height } = layer;
+      if (!width) return;
+      ctx.clearRect(0, 0, width, height);
+      layer.flakes.forEach((flake) => {
+        flake.y += flake.speed * seconds;
+        if (flake.y > height + 5) { flake.y = -5; flake.x = Math.random() * width; }
+        ctx.fillStyle = `rgba(${layer.color}, ${flake.alpha})`;
+        ctx.beginPath();
+        ctx.arc(flake.x + Math.sin(time / 1600 + flake.phase) * flake.sway, flake.y, flake.r, 0, 6.283);
+        ctx.fill();
+      });
+    }
+    let frame = 0, last = 0;
+    function tick(time) {
+      frame = requestAnimationFrame(tick);
+      if (time - last < 32) return;  // about 30 frames a second is enough for snow
+      const seconds = Math.min((time - last) / 1000, .1);
+      last = time;
+      layers.forEach((layer) => draw(layer, seconds, time));
+    }
+    function run() {
+      cancelAnimationFrame(frame);
+      if (isOff() || document.hidden) return;
+      layers.forEach(fit);
+      if (still) layers.forEach((layer) => draw(layer, 0, 0));
+      else frame = requestAnimationFrame(tick);
+    }
+    window.addEventListener('resize', run);
+    document.addEventListener('visibilitychange', run);
+    run();
+
+    const count = document.querySelector('[data-ny-target]');
+    if (count) {
+      const target = new Date(count.dataset.nyTarget).getTime();
+      const cell = (name) => count.querySelector(`[data-ny="${name}"]`);
+      const pad = (value) => String(value).padStart(2, '0');
+      const show = () => {
+        const left = Math.floor((target - Date.now()) / 1000);
+        if (left <= 0) { count.hidden = true; return; }
+        cell('d').textContent = Math.floor(left / 86400);
+        cell('h').textContent = pad(Math.floor(left / 3600) % 24);
+        cell('m').textContent = pad(Math.floor(left / 60) % 60);
+        cell('s').textContent = pad(left % 60);
+        setTimeout(show, 1000);
+      };
+      show();
+    }
+
+    document.getElementById('ny-hero-close')?.addEventListener('click', () => {
+      document.getElementById('ny-hero').hidden = true;
+      try { localStorage.setItem('ny-hero', new Date().toDateString()); } catch (e) { /* hidden until reload */ }
+    });
+
+    const toggle = document.getElementById('ny-toggle');
+    if (toggle) {
+      const state = toggle.querySelector('.ny-toggle-state');
+      const mark = () => {
+        state.textContent = isOff() ? '' : '✓';
+        toggle.setAttribute('aria-pressed', String(!isOff()));
+      };
+      toggle.addEventListener('click', () => {
+        root.classList.toggle('ny-off');
+        try { localStorage.setItem('ny-decor', isOff() ? 'off' : 'on'); } catch (e) { /* private mode: works until reload */ }
+        mark();
+        run();
+      });
+      mark();
+    }
+  })();
+</script>
+{% endif %}

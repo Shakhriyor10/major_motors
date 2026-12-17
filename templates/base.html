@@ -156,6 +156,7 @@
       body:not(.nav-sidebar) .navbar-nav { flex-wrap:wrap; }
     }
   </style>
+  {% include 'crm/_new_year_head.html' %}
 </head>
 <body class="bg-light theme-body theme-{{ site_theme.preset|default:'classic' }} nav-{{ site_theme.navigation|default:'top' }} cards-{{ site_theme.card_style|default:'elevated' }} vehicle-cards-{{ site_theme.vehicle_card_style|default:'horizontal' }}{% if site_theme.compact %} compact-ui{% endif %}" data-cash-uzs="{% if access.cash %}{{ cash_account.uzs_balance|default:0|unlocalize }}{% else %}0{% endif %}"
       data-cash-usd="{% if access.cash %}{{ cash_account.usd_balance|default:0|unlocalize }}{% else %}0{% endif %}"
@@ -165,7 +166,7 @@
       data-cash-updated="{{ cash_account.updated_at|date:'c' }}">
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark d-print-none">
     <div class="container-fluid">
-      <a class="navbar-brand fw-semibold" href="/">Major Motors</a>
+      <a class="navbar-brand fw-semibold{% if new_year %} ny-brand{% endif %}" href="/">{% if new_year %}<svg class="ny-only ny-hat" viewBox="0 0 46 38" aria-hidden="true"><path d="M6 29Q10 6 28 4Q39 4 42 19Q35 13 32 14Q37 21 37 29Z" fill="#e23b47"/><path d="M28 4Q39 4 42 19Q35 13 32 14Q31 8 28 4Z" fill="#b92530"/><rect x="2" y="26" width="39" height="10" rx="5" fill="#fff"/><circle cx="42" cy="20" r="4" fill="#fff"/></svg>{% endif %}Major Motors</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Переключить навигацию">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -209,6 +210,9 @@
                   <li><a class="dropdown-item" href="{% url 'users' %}">Пользователи и доступ</a></li>
                   <li><hr class="dropdown-divider"></li>
                 {% endif %}
+                {% if new_year %}
+                  <li><button class="dropdown-item" type="button" id="ny-toggle">Новогоднее оформление <span class="ny-toggle-state"></span></button></li>
+                {% endif %}
                 <li>
                   <form method="post" action="{% url 'logout' %}" class="m-0">{% csrf_token %}<button class="dropdown-item" type="submit">Выйти</button></form>
                 </li>
@@ -219,9 +223,12 @@
       </div>
     </div>
   </nav>
+  {% block new_year_garland %}{% include 'crm/_new_year_garland.html' %}{% endblock %}
   <main class="container py-4">
+    {% if new_year.hero %}{% include 'crm/_new_year_hero.html' %}{% endif %}
     {% block content %}{% endblock %}
   </main>
+  {% block new_year_scene %}{% if new_year %}{% include 'crm/_new_year_scene.html' %}{% endif %}{% endblock %}
   <footer class="py-3 text-center text-muted small d-print-none">
     CRM автосалона · версия демо интерфейса
   </footer>
@@ -518,6 +525,7 @@
   </script>
   {% endif %}
   {% block extra_scripts %}{% endblock %}
+{% include 'crm/_new_year_snow.html' %}
 {% include 'crm/_page_loader.html' %}
 </body>
 </html>

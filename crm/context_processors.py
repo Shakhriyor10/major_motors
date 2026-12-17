@@ -1,5 +1,10 @@
-from django.db import OperationalError, ProgrammingError
+from datetime import datetime
 
+from django.conf import settings
+from django.db import OperationalError, ProgrammingError
+from django.utils import timezone
+
+from .access import first_page
 from .models import BankAccount, CashAccount, CurrencyRate, DirectConversation, SiteTheme
 
 
@@ -33,6 +38,20 @@ def site_theme(request):
         'site_primary_color': theme.primary_color if theme else '#b4232f',
         'site_palette': palette,
     }
+
+
+def new_year(request):
+    """New Year decoration: by itself from 10 December to 14 January, or NEW_YEAR_DECOR=on/off in .env."""
+    now = timezone.localtime()
+    in_season = (now.month == 12 and now.day >= 10) or (now.month == 1 and now.day <= 14)
+    if settings.NEW_YEAR_DECOR == 'off' or (settings.NEW_YEAR_DECOR != 'on' and not in_season):
+        return {'new_year': None}
+    year = now.year if now.month == 1 else now.year + 1
+    target = timezone.make_aware(datetime(year, 1, 1))
+    user = getattr(request, 'user', None)
+    # The banner is only for the first page after login, not for its filters and other sections.
+    hero = bool(user and user.is_authenticated and not request.GET and request.path == first_page(user))
+    return {'new_year': {'year': str(year), 'target': target.isoformat(), 'countdown': now < target, 'hero': hero}}
 
 
 def direct_unread(request):
