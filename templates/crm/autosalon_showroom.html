@@ -1461,6 +1461,11 @@
         line-height: 1.2;
       }
 
+      .credit-print-area.credit-print-compact .credit-schedule-table thead th {
+        padding: 1mm 4px;
+        line-height: 1.2;
+      }
+
       .credit-schedule-table tbody tr:nth-child(even) {
         background: var(--major-red-soft);
       }
@@ -1580,6 +1585,63 @@
         margin: 0;
         border: 0;
       }
+
+      /* White paper whatever the colour theme of the site is. */
+      body.theme-body.print-receipt-active {
+        background: #fff !important;
+      }
+
+      body.print-receipt-active .credit-print-area .card {
+        box-shadow: none !important;
+        background: transparent;
+      }
+
+      /* A receipt is printed from its window: the window stops being a window, the page behind it is left out. */
+      body.print-receipt-active:has(.modal .is-print-target) main > :not(:has(.is-print-target)),
+      body.print-receipt-active:has(.modal .is-print-target) > :not(main),
+      body.print-receipt-active .modal:has(.is-print-target) :is(.modal-header, .modal-footer) {
+        display: none !important;
+      }
+
+      body.print-receipt-active .modal:has(.is-print-target),
+      body.print-receipt-active .modal:has(.is-print-target) :is(.modal-dialog, .modal-content, .modal-body) {
+        display: block !important;
+        position: static !important;
+        width: auto;
+        max-width: none;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        overflow: visible !important;
+        transform: none !important;
+      }
+
+      body.print-receipt-active:has(.modal .is-print-target) main.container {
+        padding: 0 !important;
+        margin: 0;
+      }
+
+      /* A receipt with many options is made smaller to stay on one sheet, see fitReceiptToPage. */
+      body.print-receipt-active .modal .receipt-page.is-print-target {
+        position: relative;
+        zoom: var(--print-zoom, 1);
+        width: calc(var(--page-w) / var(--print-zoom, 1));
+        padding-inline: calc(var(--pad) / var(--print-zoom, 1));
+        min-height: calc((var(--page-h) - 1mm) / var(--print-zoom, 1));
+      }
+
+      body.print-receipt-active .modal .receipt-footer {
+        left: calc(var(--pad) / var(--print-zoom, 1));
+        right: calc(var(--pad) / var(--print-zoom, 1));
+      }
+
+      .receipt-table tr,
+      .receipt-totals,
+      .receipt-signs {
+        break-inside: avoid;
+      }
     }
   </style>
 {% endblock %}
@@ -1598,6 +1660,7 @@
           </div>
           <div class="modal-body">
             <section class="receipt-page print-receipt-area" id="sale-receipt">
+              {% include 'crm/_new_year_paper.html' with part='sale' %}
               <div class="receipt-top">
                 <div class="receipt-brand">
                   <h1>Major Motors</h1>
@@ -2131,6 +2194,7 @@
 
     <div class="tab-pane fade" id="autosalon-credit" role="tabpanel" aria-labelledby="autosalon-credit-tab">
       <div id="credit-print-area" class="credit-print-area">
+        {% include 'crm/_new_year_paper.html' with part='credit' %}
         <div class="credit-print-header d-none d-print-flex">
           <div class="credit-print-brand">
             <img class="credit-print-logo" src="{% static 'img/logo_ac2.png' %}" alt="Autocenter Samarkand">
@@ -3185,6 +3249,7 @@ OOO «MAJOR MOTORS SAM»</div>
         </div>
         <div class="modal-body">
           <section class="receipt-page print-receipt-area" id="soldReceiptPrintArea">
+            {% include 'crm/_new_year_paper.html' with part='sold' %}
             <div class="receipt-top">
               <div class="receipt-brand">
                 <h1>Major Motors</h1>
@@ -6257,11 +6322,18 @@ OOO «MAJOR MOTORS SAM»</div>
       });
     }
 
+    // The sheet is always 210mm wide, so its proportions show how much of the 297mm page the receipt needs.
+    const fitReceiptToPage = (area) => {
+      const zoom = area.offsetWidth ? (295 / 210) / (area.offsetHeight / area.offsetWidth) : 1;
+      area.style.setProperty('--print-zoom', Math.max(0.55, Math.min(1, zoom)).toFixed(3));
+    };
+
     if (printButton) {
       printButton.addEventListener('click', () => {
         if (!saleReceiptArea) {
           return;
         }
+        fitReceiptToPage(saleReceiptArea);
         currentPrintTarget = saleReceiptArea;
         document.body.classList.add('print-receipt-active');
         saleReceiptArea.classList.add('is-print-target');
@@ -6278,6 +6350,8 @@ OOO «MAJOR MOTORS SAM»</div>
         applyCreditScheduleColumnVisibility();
         const months = Math.min(parseInt(creditMonthsInput?.value, 10) || 0, 60);
         creditPrintArea.classList.toggle('credit-print-compact', months > 31);
+        // A short schedule leaves a third of the sheet empty: the New Year picture is bigger there.
+        creditPrintArea.classList.toggle('ny-roomy', months <= 24);
         if (months > 31) {
           const rowHeightMm = Math.max(3.4, Math.min(5.35, 205 / months));
           const bodyFontPx = Math.max(8.5, Math.min(11.4, 16 - (months * 0.125)));
@@ -6842,6 +6916,7 @@ OOO «MAJOR MOTORS SAM»</div>
         if (!soldReceiptArea) {
           return;
         }
+        fitReceiptToPage(soldReceiptArea);
         currentPrintTarget = soldReceiptArea;
         document.body.classList.add('print-receipt-active');
         soldReceiptArea.classList.add('is-print-target');
